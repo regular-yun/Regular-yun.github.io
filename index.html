@@ -735,7 +735,6 @@
         justify-content: center;
       }
 
-      /* 所有網格在手機版強制單列 */
       .team-grid,
       .project-grid,
       .contact-grid,
@@ -753,6 +752,136 @@
         align-items: flex-start;
       }
     }
+
+    /* =========================================
+       【彩蛋】小狗跑過去
+       ========================================= */
+    .easter-dog {
+      position: fixed;
+      bottom: 8px;
+      left: -120px;               /* 初始藏在畫面左側外 */
+      width: 96px;
+      height: 64px;
+      z-index: 9999;
+      pointer-events: none;        /* 不擋住任何點擊 */
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .easter-dog.is-running {
+      animation: dog-run 5s linear forwards;
+    }
+
+    /* 小狗本體：用純 CSS 拼出簡單的側面狗形 */
+    .easter-dog .dog-body {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      width: 56px;
+      height: 28px;
+      background: #c98a4b;
+      border-radius: 40% 45% 40% 40%;
+    }
+
+    .easter-dog .dog-head {
+      position: absolute;
+      bottom: 22px;
+      left: 56px;
+      width: 30px;
+      height: 26px;
+      background: #c98a4b;
+      border-radius: 50% 55% 45% 45%;
+    }
+
+    /* 耳朵 */
+    .easter-dog .dog-ear {
+      position: absolute;
+      bottom: 40px;
+      left: 58px;
+      width: 14px;
+      height: 16px;
+      background: #a86c33;
+      border-radius: 50% 50% 40% 40%;
+      transform: rotate(-18deg);
+    }
+
+    /* 鼻子 */
+    .easter-dog .dog-nose {
+      position: absolute;
+      bottom: 28px;
+      left: 80px;
+      width: 8px;
+      height: 7px;
+      background: #3b2a1a;
+      border-radius: 50%;
+    }
+
+    /* 眼睛 */
+    .easter-dog .dog-eye {
+      position: absolute;
+      bottom: 36px;
+      left: 72px;
+      width: 5px;
+      height: 5px;
+      background: #2a1c10;
+      border-radius: 50%;
+    }
+
+    /* 四條腿 */
+    .easter-dog .dog-leg {
+      position: absolute;
+      bottom: 0;
+      width: 8px;
+      height: 16px;
+      background: #a86c33;
+      border-radius: 3px;
+      transform-origin: top center;
+    }
+
+    .easter-dog .leg-1 { left: 18px; animation: leg-swing 0.35s infinite alternate; }
+    .easter-dog .leg-2 { left: 30px; animation: leg-swing 0.35s infinite alternate-reverse; }
+    .easter-dog .leg-3 { left: 44px; animation: leg-swing 0.35s infinite alternate; }
+    .easter-dog .leg-4 { left: 56px; animation: leg-swing 0.35s infinite alternate-reverse; }
+
+    /* 尾巴 */
+    .easter-dog .dog-tail {
+      position: absolute;
+      bottom: 30px;
+      left: 4px;
+      width: 16px;
+      height: 8px;
+      background: #c98a4b;
+      border-radius: 8px;
+      transform-origin: right center;
+      animation: tail-wag 0.3s infinite alternate;
+    }
+
+    /* 整體由左跑到右，中途稍微上下浮動模擬奔跑 */
+    @keyframes dog-run {
+      0%   { left: -120px; opacity: 1; transform: translateY(0); }
+      10%  { opacity: 1; }
+      45%  { transform: translateY(-4px); }
+      60%  { transform: translateY(2px); }
+      85%  { opacity: 1; }
+      100% { left: 105vw; opacity: 0; transform: translateY(0); }
+    }
+
+    @keyframes leg-swing {
+      from { transform: rotate(18deg); }
+      to   { transform: rotate(-18deg); }
+    }
+
+    @keyframes tail-wag {
+      from { transform: rotate(-12deg); }
+      to   { transform: rotate(20deg); }
+    }
+
+    /* 尊重使用者的減少動畫偏好 */
+    @media (prefers-reduced-motion: reduce) {
+      .easter-dog.is-running { animation: none; opacity: 0; }
+      .easter-dog .dog-leg,
+      .easter-dog .dog-tail { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -767,7 +896,9 @@
         <li><a href="#about">關於</a></li>
         <li><a href="#team">團隊</a></li>
         <li><a href="#projects">專案</a></li>
+        <!-- 榮譽區目前隱藏，等有真實獎項再打開
         <li><a href="#awards">榮譽</a></li>
+        -->
         <li><a href="#contact">聯絡</a></li>
         <li><a href="#resources">資源</a></li>
       </ul>
@@ -814,7 +945,8 @@
           onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23e2e8f0%22/><circle cx=%22100%22 cy=%2276%22 r=%2236%22 fill=%22%2394a3b8%22/><path d=%22M40 180c0-33 27-56 60-56s60 23 60 56%22 fill=%22%2394a3b8%22/></svg>';"
         />
         <div>
-          <h3 class="profile-name">莊允行 Charles</h3>
+          <!-- 【改名】莊云行 -->
+          <h3 class="profile-name">莊云行 Charles</h3>
           <p class="profile-bio">
             藥學背景的跨領域實踐者，專注於生醫知識轉譯、AI 系統整合、教育陪伴、科學化健身與專業人力媒合。
           </p>
@@ -826,7 +958,7 @@
             <span class="tag">健康照護整合</span>
             <span class="tag">人才媒合</span>
           </div>
-          <a href="assets/cv.pdf" class="btn btn-outline" download>下載履歷 (CV)</a>
+          <a href="assets/cv.pdf" class="btn btn-outline" download title="請確認 assets/cv.pdf 已上傳">下載履歷 (CV)</a>
         </div>
       </div>
     </div>
@@ -845,12 +977,13 @@
         <article class="member-card">
           <img
             src="assets/1000018201.jpg"
-            alt="莊允行照片"
+            alt="莊云行照片"
             class="member-photo"
             style="object-position: center 25%;"
             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
           />
-          <h3 class="member-name">莊允行</h3>
+          <!-- 【改名】莊云行 -->
+          <h3 class="member-name">莊云行</h3>
           <p class="member-role">創辦人 / 藥學・AI 開發・健身</p>
           <p class="member-quote">以實證科學為核心，打造兼具溫度與效率的跨領域解決方案。</p>
           <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="member-link">個人頁面 ↗</a>
@@ -871,11 +1004,11 @@
           <a href="#contact" class="member-link">合作聯繫 →</a>
         </article>
 
-        <!-- 成員卡片 3 -->
+        <!-- 成員卡片 3：請注意此處目前與卡片 2 使用同一張圖，建議換圖 -->
         <article class="member-card">
           <img
             src="assets/1000020459.jpg"
-            alt="護理長照合作夥伴照片"
+            alt="護理長照合作夥伴照片（目前與職能治療夥伴使用同一張圖，建議更換）"
             class="member-photo"
             style="object-position: center 20%;"
             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
@@ -920,274 +1053,4 @@
           <div class="project-details">
             <div class="detail-block">
               <h4>攜手計劃家教</h4>
-              <p>整合多領域師資與 AI 輔助學習方法，針對學生個別需求建立自主學習系統，降低學習門檻並培養問題拆解能力。</p>
-            </div>
-            <div class="detail-block">
-              <h4>肩膀計畫藥學科目</h4>
-              <p>以系統化脈絡整理藥理學、藥物化學與臨床藥學核心觀念，協助學弟妹與考生建立清晰的臨床邏輯架構。</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- 支線 2：健身 -->
-        <article class="project-card">
-          <button type="button" class="project-header" aria-expanded="false">
-            <div class="project-header-top">
-              <span class="project-badge">支線 02</span>
-              <span class="project-toggle-icon" aria-hidden="true">+</span>
-            </div>
-            <h3 class="project-title">健身</h3>
-            <p class="project-summary">結合生醫解剖與週期化負荷原則，整理科學化訓練理念與長期實踐記錄。</p>
-            <span class="project-hint">點擊展開詳情</span>
-          </button>
-
-          <div class="project-details">
-            <div class="detail-block">
-              <h4>訓練理念</h4>
-              <p>以運動生理學與動作控制為基礎，強調漸進式超負荷、動作張力品質與恢復週期管理，打造可長期維持的體能狀態。</p>
-            </div>
-            <div class="detail-block">
-              <h4>訓練記錄與影像</h4>
-              <ul class="detail-list">
-                <li>週期化肌力與肌肥大課表追蹤</li>
-                <li>動作力學檢視與體態重組筆記</li>
-              </ul>
-              <!-- 如需嵌入 YouTube 影片，將下方 VIDEO_ID 替換為實際影片 ID（預設無自動播放） -->
-              <div class="video-wrapper">
-                <iframe
-                  src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
-                  title="健身訓練記錄影片"
-                  loading="lazy"
-                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen>
-                </iframe>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 支線 3：人力媒合 -->
-        <article class="project-card">
-          <button type="button" class="project-header" aria-expanded="false">
-            <div class="project-header-top">
-              <span class="project-badge">支線 03</span>
-              <span class="project-toggle-icon" aria-hidden="true">+</span>
-            </div>
-            <h3 class="project-title">人力媒合</h3>
-            <p class="project-summary">串聯生醫、教育與數位技術人才，提供精準透明的專業人才轉介與自我介紹。</p>
-            <span class="project-hint">點擊展開詳情</span>
-          </button>
-
-          <div class="project-details">
-            <div class="detail-block">
-              <h4>轉介專業人才自我介紹</h4>
-              <p>我們集結具備藥學、職能治療、護理長照、數理家教與 AI 工具開發背景的實務夥伴，依據合作單位或家庭需求進行精準媒合：</p>
-              <ul class="detail-list">
-                <li><strong>教育與學科指導：</strong>跨領域家教、學習策略規劃師</li>
-                <li><strong>健康與照護支持：</strong>居家長照諮詢、職能活動設計、體適能指導</li>
-                <li><strong>數位與 AI 導入：</strong>自動化工作流建置、知識庫整理協助</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 榮譽 (Award) -->
-  <section id="awards">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Award</span>
-        <h2 class="section-title">榮譽</h2>
-      </div>
-
-      <ul class="award-list">
-        <li class="award-item">
-          <div class="award-main">
-            <span class="award-year">2026</span>
-            <span class="award-title">跨領域創新應用與社會實踐獎項（範例欄位）</span>
-            <span class="award-org">主辦／頒發單位名稱</span>
-          </div>
-          <a href="assets/award-2026.pdf" target="_blank" rel="noopener noreferrer" class="award-proof">查看證明 ↗</a>
-        </li>
-
-        <li class="award-item">
-          <div class="award-main">
-            <span class="award-year">2025</span>
-            <span class="award-title">藥學與健康照護專題競賽獎項（範例欄位）</span>
-            <span class="award-org">主辦／頒發單位名稱</span>
-          </div>
-          <!-- 無證明連結時可直接省略 <a> 標籤 -->
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 聯絡 (Contact) -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Contact</span>
-        <h2 class="section-title">聯絡</h2>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">Gmail 電子信箱</div>
-            <a href="mailto:yunxingzhuang@gmail.com" class="contact-value">yunxingzhuang@gmail.com</a>
-          </div>
-          <button type="button" class="btn btn-outline" id="copy-email-btn">複製信箱</button>
-        </div>
-
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">Instagram</div>
-            <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="contact-value">@hi.charleeees</a>
-          </div>
-          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="btn btn-outline">前往 IG ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 資源 (Useful Link) -->
-  <section id="resources" style="border-bottom: none;">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Useful Link</span>
-        <h2 class="section-title">資源</h2>
-      </div>
-
-      <ul class="resource-list">
-        <li class="resource-item">
-          <a href="https://www.fda.gov.tw/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <span class="resource-name">衛生福利部食品藥物管理署</span>
-              <span class="resource-desc">藥品許可證、用藥安全與法規查詢資料庫</span>
-            </div>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-
-        <li class="resource-item">
-          <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <span class="resource-name">PubMed 實證醫學文獻庫</span>
-              <span class="resource-desc">生醫、藥理與運動科學同儕審查文獻檢索</span>
-            </div>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-
-        <li class="resource-item">
-          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer">
-            <div>
-              <span class="resource-name">工作室動態與跨領域筆記</span>
-              <span class="resource-desc">最新家教名額、藥學整理與訓練日常分享</span>
-            </div>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-
-        <li class="resource-item">
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <span class="resource-name">GitHub 開源專案庫</span>
-              <span class="resource-desc">網站原始碼與自動化工具開源維護空間</span>
-            </div>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <p>© <span id="current-year"></span> 應手建圍工作室 · 跨領域整合服務</p>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      // 1. 深色／淺色主題切換與記憶
-      const root = document.documentElement;
-      const themeToggle = document.getElementById("theme-toggle");
-      const themeIcon = document.getElementById("theme-icon");
-      const themeText = document.getElementById("theme-text");
-
-      function applyTheme(theme) {
-        root.setAttribute("data-theme", theme);
-        if (theme === "dark") {
-          themeIcon.textContent = "☀️";
-          themeText.textContent = "淺色";
-        } else {
-          themeIcon.textContent = "🌙";
-          themeText.textContent = "深色";
-        }
-      }
-
-      const savedTheme = localStorage.getItem("studio-theme");
-      if (savedTheme === "dark" || savedTheme === "light") {
-        applyTheme(savedTheme);
-      }
-
-      themeToggle.addEventListener("click", function () {
-        const current = root.getAttribute("data-theme");
-        const next = current === "dark" ? "light" : "dark";
-        applyTheme(next);
-        localStorage.setItem("studio-theme", next);
-      });
-
-      // 2. 手機版漢堡選單開合
-      const menuToggle = document.getElementById("menu-toggle");
-      const navLinks = document.getElementById("nav-links");
-
-      menuToggle.addEventListener("click", function () {
-        const isOpen = navLinks.classList.toggle("is-open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-      });
-
-      navLinks.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          navLinks.classList.remove("is-open");
-          menuToggle.setAttribute("aria-expanded", "false");
-        });
-      });
-
-      // 3. 專案卡片展開與收起
-      const projectHeaders = document.querySelectorAll(".project-header");
-      projectHeaders.forEach(function (header) {
-        header.addEventListener("click", function () {
-          const card = header.closest(".project-card");
-          const hint = header.querySelector(".project-hint");
-          const isOpen = card.classList.toggle("is-open");
-          header.setAttribute("aria-expanded", String(isOpen));
-          if (hint) {
-            hint.textContent = isOpen ? "點擊收起內容" : "點擊展開詳情";
-          }
-        });
-      });
-
-      // 4. 一鍵複製 Gmail
-      const copyBtn = document.getElementById("copy-email-btn");
-      if (copyBtn) {
-        copyBtn.addEventListener("click", function () {
-          navigator.clipboard.writeText("yunxingzhuang@gmail.com").then(function () {
-            const originalText = copyBtn.textContent;
-            copyBtn.textContent = "已複製";
-            setTimeout(function () {
-              copyBtn.textContent = originalText;
-            }, 1800);
-          });
-        });
-      }
-
-      // 5. 自動更新頁尾年份
-      document.getElementById("current-year").textContent = new Date().getFullYear();
-    })();
-  </script>
-</body>
-</html>
+              <p>整合多領域師資與 AI 輔助學習方法，針對學生個別需求建立自主學習系統，降低學習門檻並培養問題拆解能力。</p
