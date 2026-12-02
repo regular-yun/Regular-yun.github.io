@@ -193,7 +193,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       list-style: none;
     }
 
@@ -825,7 +825,7 @@
     }
 
     /* =========================================
-       7. 學校歷程 (密碼保護 + 多超連結)
+       7. 學校歷程 (一對一學生獨立密碼分流 + 多超連結)
        ========================================= */
     .lock-box {
       background: var(--bg-card);
@@ -833,7 +833,7 @@
       border-radius: var(--radius-lg);
       padding: 36px 28px;
       text-align: center;
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       box-shadow: var(--shadow);
     }
@@ -864,7 +864,7 @@
 
     .lock-input {
       flex: 1;
-      max-width: 240px;
+      max-width: 250px;
       padding: 10px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -889,56 +889,59 @@
 
     .portfolio-unlocked {
       display: none;
+      max-width: 720px;
+      margin: 0 auto;
     }
 
     .portfolio-unlocked.is-visible {
       display: block;
     }
 
-    .portfolio-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
     .portfolio-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--accent);
       border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .portfolio-card-header {
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .portfolio-subject-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-soft-text);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
     .portfolio-card h3 {
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.45rem;
       font-weight: 900;
-      margin-bottom: 6px;
     }
 
-    .portfolio-card p {
-      font-size: 0.92rem;
+    .portfolio-note {
+      font-size: 0.95rem;
       color: var(--text-secondary);
+      margin-bottom: 20px;
     }
 
     .link-pill-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 12px;
+      gap: 12px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
     }
 
@@ -946,19 +949,23 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
       font-weight: 700;
-      background: var(--accent-soft);
-      color: var(--accent-soft-text);
+      background: var(--accent);
+      color: #ffffff;
       transition: all var(--transition);
     }
 
+    [data-theme="dark"] .link-pill {
+      color: #042f2e;
+    }
+
     .link-pill:hover {
-      background: var(--accent);
+      background: var(--accent-hover);
       color: #ffffff;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     [data-theme="dark"] .link-pill:hover {
@@ -968,6 +975,7 @@
     .link-pill.folder {
       background: var(--warm-soft);
       color: var(--warm-text);
+      border: 1px solid rgba(245, 158, 11, 0.3);
     }
 
     .link-pill.folder:hover {
@@ -1125,7 +1133,46 @@
     }
 
     /* =========================================
-       11. 手機版單列響應式設計 (<= 768px)
+       11. 閒置 8 秒純 CSS 可愛柴犬彩蛋
+       ========================================= */
+    .shiba-peek {
+      position: fixed;
+      right: 22px;
+      bottom: -110px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: bottom 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .shiba-peek.is-awake {
+      bottom: 0;
+    }
+
+    .shiba-bubble {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shiba-peek {
+        transition: none;
+      }
+    }
+
+    /* =========================================
+       12. 手機版單列響應式設計 (<= 768px)
        ========================================= */
     @media (max-width: 768px) {
       .menu-btn {
@@ -1198,7 +1245,6 @@
       .services-subgrid,
       .team-grid,
       .project-grid,
-      .portfolio-grid,
       .contact-grid,
       .resource-list {
         grid-template-columns: 1fr;
@@ -1235,7 +1281,7 @@
         <li><a href="#about">關於</a></li>
         <li><a href="#team">團隊</a></li>
         <li><a href="#projects">專案</a></li>
-        <li><a href="#portfolio">學校歷程</a></li>
+        <li><a href="#portfolio">學習歷程</a></li>
         <li><a href="#awards">榮譽</a></li>
         <li><a href="#contact">聯絡</a></li>
         <li><a href="#resources">資源</a></li>
@@ -1567,75 +1613,45 @@
     </div>
   </section>
 
-  <!-- 學校歷程 (密碼保護 + Google 文件與雲端資料夾等多超連結) -->
+  <!-- 學習歷程 (一對一專屬密碼分流 + 多超連結) -->
   <section id="portfolio">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Academic Portfolio</span>
-        <h2 class="section-title">學校歷程</h2>
+        <span class="section-label">Learning Record</span>
+        <h2 class="section-title">學習歷程</h2>
       </div>
 
-      <!-- 密碼鎖定畫面 -->
-      <div class="lock-box" id="portfolio-lock">
+      <!-- 密碼輸入框 -->
+      <div class="lock-box" id="student-lock">
         <div class="lock-icon">🔒</div>
-        <h3>受保護的學習與專案檔案庫</h3>
-        <p>請輸入存取密碼以檢視完整 Google 文件、雲端資料夾與相關歷程超連結。</p>
-        <form class="lock-form" id="portfolio-form">
+        <h3>專屬學習與訓練檔案</h3>
+        <p>請輸入專屬密碼，開啟對應的課程進度 Google 文件與雲端資料夾。</p>
+        <form class="lock-form" id="student-form">
           <input
             type="password"
-            id="portfolio-password"
+            id="student-password"
             class="lock-input"
-            placeholder="請輸入密碼"
+            placeholder="請輸入專屬密碼"
             required
           />
-          <button type="submit" class="btn btn-primary">解鎖查看</button>
+          <button type="submit" class="btn btn-primary">開啟檔案</button>
         </form>
-        <p class="lock-error" id="portfolio-error">密碼錯誤，請重新輸入。</p>
+        <p class="lock-error" id="student-error">密碼錯誤，請確認後重新輸入。</p>
       </div>
 
-      <!-- 解鎖後的學校歷程多超連結內容 -->
-      <div class="portfolio-unlocked" id="portfolio-content">
-        <div class="portfolio-toolbar">
-          <span style="font-size: 0.92rem; color: var(--text-secondary); font-weight: 600;">
-            🔓 已解鎖學校歷程檔案庫（點擊按鈕可直接開啟對應文件或資料夾）
-          </span>
-          <button type="button" class="btn btn-outline btn-sm" id="portfolio-relock">重新鎖定</button>
-        </div>
-
-        <div class="portfolio-grid">
-          <!-- 歷程項目 1：秋之澤 -->
-          <article class="portfolio-card">
+      <!-- 解鎖後的個人專屬檔案卡片（依據輸入的密碼動態顯示對應學生） -->
+      <div class="portfolio-unlocked" id="student-unlocked">
+        <article class="portfolio-card">
+          <div class="portfolio-card-header">
             <div>
-              <h3>秋之澤</h3>
-              <p>收錄「秋之澤」完整專案企劃 Google 文件與雲端資料夾檔案庫，包含相關紀錄、素材與彙整資料。</p>
+              <span class="portfolio-subject-tag" id="student-subject"></span>
+              <h3 id="student-name"></h3>
             </div>
-            <div class="link-pill-group">
-              <!-- 請將下方 # 替換為你原本的秋之澤 Google 文件網址 -->
-              <a href="https://docs.google.com/" target="_blank" rel="noopener noreferrer" class="link-pill">
-                📄 秋之澤 Google 文件 ↗
-              </a>
-              <a href="https://drive.google.com/drive/folders/1z_1PvI9Aqta6Z9xp7Q08A0vsAmQfVXQ6" target="_blank" rel="noopener noreferrer" class="link-pill folder">
-                📁 秋之澤雲端資料夾 ↗
-              </a>
-            </div>
-          </article>
-
-          <!-- 歷程項目 2：臨床藥學與跨域專題歷程（可自由複製擴充） -->
-          <article class="portfolio-card">
-            <div>
-              <h3>臨床藥學與實務專題歷程</h3>
-              <p>整合社區藥局跨域創新模式、AI 輔助衛教與在學期間專題報告文件與多媒體連結。</p>
-            </div>
-            <div class="link-pill-group">
-              <a href="https://docs.google.com/" target="_blank" rel="noopener noreferrer" class="link-pill">
-                📄 專題書面文件 ↗
-              </a>
-              <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="link-pill folder">
-                📁 簡報與佐證資料夾 ↗
-              </a>
-            </div>
-          </article>
-        </div>
+            <button type="button" class="btn btn-outline btn-sm" id="student-relock">鎖定返回</button>
+          </div>
+          <p class="portfolio-note" id="student-note"></p>
+          <div class="link-pill-group" id="student-links"></div>
+        </article>
       </div>
     </div>
   </section>
@@ -1649,7 +1665,6 @@
       </div>
 
       <ul class="award-list">
-        <!-- 新增獎項 1 -->
         <li class="award-item">
           <div class="award-content">
             <div class="award-top">
@@ -1662,7 +1677,6 @@
           </div>
         </li>
 
-        <!-- 新增獎項 2 -->
         <li class="award-item">
           <div class="award-content">
             <div class="award-top">
@@ -1771,12 +1785,53 @@
     </div>
   </footer>
 
+  <!-- 閒置 8 秒可愛柴犬彩蛋 -->
+  <div class="shiba-peek" id="shiba-peek" title="點擊收起小柴犬">
+    <div class="shiba-bubble">汪！需要家教或專案協助嗎？</div>
+    <svg width="86" height="68" viewBox="0 0 120 96" aria-hidden="true">
+      <polygon points="22,42 14,10 44,28" fill="#d97706" />
+      <polygon points="25,38 20,18 39,29" fill="#fef3c7" />
+      <polygon points="98,42 106,10 76,28" fill="#d97706" />
+      <polygon points="95,38 100,18 81,29" fill="#fef3c7" />
+      <ellipse cx="60" cy="58" rx="44" ry="38" fill="#f59e0b" />
+      <path d="M22,62 Q60,48 98,62 Q96,94 60,94 Q24,94 22,62 Z" fill="#fffbeb" />
+      <circle cx="43" cy="54" r="4.5" fill="#1e293b" />
+      <circle cx="77" cy="54" r="4.5" fill="#1e293b" />
+      <circle cx="44.5" cy="52.5" r="1.5" fill="#ffffff" />
+      <circle cx="78.5" cy="52.5" r="1.5" fill="#ffffff" />
+      <ellipse cx="60" cy="65" rx="5.5" ry="4" fill="#1e293b" />
+      <path d="M53,73 Q60,79 67,73" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <ellipse cx="32" cy="66" rx="6" ry="3.5" fill="#fda4af" opacity="0.75" />
+      <ellipse cx="88" cy="66" rx="6" ry="3.5" fill="#fda4af" opacity="0.75" />
+    </svg>
+  </div>
+
   <script>
     (function () {
-      // ==========================================
-      // 學校歷程密碼設定（可在此直接修改成你的專屬密碼）
-      // ==========================================
-      const PORTFOLIO_PASSWORD = "2026";
+      // =========================================================================
+      // 【老師管理區】每位學生的獨立密碼與多個超連結（Google 文件 / 雲端資料夾）
+      // 未來招收新學生，只要複製一組 { ... } 貼進來即可，彼此密碼完全獨立！
+      // =========================================================================
+      const STUDENT_FILES = [
+        {
+          password: "chiu2026",
+          studentName: "邱之澤 · 學習檔案",
+          subject: "學科教學週計畫 × 籃球體適能訓練",
+          note: "每次下課後的學科進度、閱讀與數學練習重點及體適能訓練紀錄，皆會持續更新於以下 Google 文件與雲端資料夾中。",
+          links: [
+            {
+              label: "📄 開啟 Google 文件",
+              url: "https://docs.google.com/document/d/1x9FhT9JzjgwL9iHsNYjDUqpL7VsxgiKiPl16a13HqSw/edit?usp=drivesdk",
+              type: "doc"
+            },
+            {
+              label: "📁 開啟雲端資料夾",
+              url: "https://drive.google.com/drive/folders/1z_1PvI9Aqta6Z9xp7Q08A0vsAmQfVXQ6",
+              type: "folder"
+            }
+          ]
+        }
+      ];
 
       // 1. 深色／淺色主題切換與記憶
       const root = document.documentElement;
@@ -1837,42 +1892,69 @@
         });
       });
 
-      // 4. 學校歷程密碼驗證與解鎖
-      const portfolioLock = document.getElementById("portfolio-lock");
-      const portfolioContent = document.getElementById("portfolio-content");
-      const portfolioForm = document.getElementById("portfolio-form");
-      const portfolioInput = document.getElementById("portfolio-password");
-      const portfolioError = document.getElementById("portfolio-error");
-      const portfolioRelock = document.getElementById("portfolio-relock");
+      // 4. 一對一學生獨立密碼驗證與渲染
+      const studentLock = document.getElementById("student-lock");
+      const studentUnlocked = document.getElementById("student-unlocked");
+      const studentForm = document.getElementById("student-form");
+      const studentInput = document.getElementById("student-password");
+      const studentError = document.getElementById("student-error");
+      const studentRelock = document.getElementById("student-relock");
 
-      function unlockPortfolio() {
-        portfolioLock.style.display = "none";
-        portfolioContent.classList.add("is-visible");
-        portfolioError.style.display = "none";
+      function renderStudentFile(record) {
+        document.getElementById("student-subject").textContent = record.subject;
+        document.getElementById("student-name").textContent = record.studentName;
+        document.getElementById("student-note").textContent = record.note;
+
+        const linksContainer = document.getElementById("student-links");
+        linksContainer.innerHTML = "";
+        record.links.forEach(function (item) {
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = item.type === "folder" ? "link-pill folder" : "link-pill";
+          a.textContent = item.label + " ↗";
+          linksContainer.appendChild(a);
+        });
+
+        studentLock.style.display = "none";
+        studentUnlocked.classList.add("is-visible");
+        studentError.style.display = "none";
       }
 
-      if (sessionStorage.getItem("portfolio-unlocked") === "true") {
-        unlockPortfolio();
+      const savedStudentPwd = sessionStorage.getItem("unlocked-student-pwd");
+      if (savedStudentPwd) {
+        const matched = STUDENT_FILES.find(function (s) {
+          return s.password === savedStudentPwd;
+        });
+        if (matched) {
+          renderStudentFile(matched);
+        }
       }
 
-      if (portfolioForm) {
-        portfolioForm.addEventListener("submit", function (e) {
+      if (studentForm) {
+        studentForm.addEventListener("submit", function (e) {
           e.preventDefault();
-          if (portfolioInput.value.trim() === PORTFOLIO_PASSWORD) {
-            sessionStorage.setItem("portfolio-unlocked", "true");
-            unlockPortfolio();
-            portfolioInput.value = "";
+          const entered = studentInput.value.trim();
+          const matched = STUDENT_FILES.find(function (s) {
+            return s.password === entered;
+          });
+
+          if (matched) {
+            sessionStorage.setItem("unlocked-student-pwd", entered);
+            renderStudentFile(matched);
+            studentInput.value = "";
           } else {
-            portfolioError.style.display = "block";
+            studentError.style.display = "block";
           }
         });
       }
 
-      if (portfolioRelock) {
-        portfolioRelock.addEventListener("click", function () {
-          sessionStorage.removeItem("portfolio-unlocked");
-          portfolioContent.classList.remove("is-visible");
-          portfolioLock.style.display = "block";
+      if (studentRelock) {
+        studentRelock.addEventListener("click", function () {
+          sessionStorage.removeItem("unlocked-student-pwd");
+          studentUnlocked.classList.remove("is-visible");
+          studentLock.style.display = "block";
         });
       }
 
@@ -1894,7 +1976,29 @@
       bindCopyButton("copy-email-btn", "yunxingzhuang@gmail.com");
       bindCopyButton("copy-line-btn", "hollo11world");
 
-      // 6. 自動更新頁尾年份
+      // 6. 閒置 8 秒可愛柴犬彩蛋
+      const shiba = document.getElementById("shiba-peek");
+      let idleTimer;
+      function resetIdleTimer() {
+        clearTimeout(idleTimer);
+        if (shiba) {
+          shiba.classList.remove("is-awake");
+          idleTimer = setTimeout(function () {
+            shiba.classList.add("is-awake");
+          }, 8000);
+        }
+      }
+      ["mousemove", "keydown", "scroll", "touchstart"].forEach(function (evt) {
+        window.addEventListener(evt, resetIdleTimer, { passive: true });
+      });
+      if (shiba) {
+        shiba.addEventListener("click", function () {
+          shiba.classList.remove("is-awake");
+        });
+      }
+      resetIdleTimer();
+
+      // 7. 自動更新頁尾年份
       document.getElementById("current-year").textContent = new Date().getFullYear();
     })();
   </script>
