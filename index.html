@@ -5,64 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>應手建圍工作室 | 跨領域整合服務</title>
   <meta name="description" content="結合藥學、職能治療、護理長照、教育、健身與 AI，致力讓科技服務社會的跨領域整合團隊。" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="應手建圍工作室 | 跨領域整合服務" />
-  <meta property="og:description" content="結合藥學、職能治療、護理長照、教育、健身與 AI，致力讓科技服務社會的跨領域整合團隊。" />
-  <script>
-    if (localStorage.getItem("studio-theme") === "dark") {
-      document.documentElement.setAttribute("data-theme", "dark");
-    }
-  </script>
+  <!-- 引入活潑圓體 (Zen Maru Gothic) 與現代無襯線字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     /* =========================================
-       1. 主題變數與基礎設定 (淺色 / 深色模式)
+       1. 主題變數與基礎設定 (Figma 現代編輯風)
        ========================================= */
     :root {
-      --bg-primary: #ffffff;
-      --bg-secondary: #f8fafc;
+      --bg-primary: #fbfcfd;
+      --bg-secondary: #f3f6f9;
       --bg-card: #ffffff;
-      --bg-tag: #f1f5f9;
+      --bg-subtle: #f8fafc;
+      --bg-tag: #eef2f6;
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
-      --accent: #0f766e;
-      --accent-hover: #115e59;
-      --accent-light: #14b8a6;
-      --accent-soft: #ccfbf1;
-      --accent-soft-text: #115e59;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-secondary: #f59e0b;
+      --accent-soft: rgba(13, 148, 136, 0.1);
+      --accent-soft-text: #0f766e;
+      --warm-soft: rgba(245, 158, 11, 0.12);
+      --warm-text: #b45309;
       --border: #e2e8f0;
-      --border-hover: #99f6e4;
-      --danger: #dc2626;
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.03);
       --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-      --shadow-hover: 0 18px 36px -12px rgba(15, 118, 110, 0.16);
-      --nav-bg: rgba(255, 255, 255, 0.85);
-      --grid-dot: rgba(15, 118, 110, 0.12);
-      --radius: 16px;
-      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      --nav-bg: rgba(251, 252, 253, 0.85);
+      --radius-lg: 20px;
+      --radius: 14px;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
     }
 
     [data-theme="dark"] {
-      --bg-primary: #0b1120;
-      --bg-secondary: #0f172a;
-      --bg-card: #162033;
-      --bg-tag: #1e293b;
+      --bg-primary: #090d16;
+      --bg-secondary: #0f1623;
+      --bg-card: #151e2e;
+      --bg-subtle: #1b2538;
+      --bg-tag: #243047;
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --accent: #2dd4bf;
       --accent-hover: #5eead4;
-      --accent-light: #5eead4;
+      --accent-secondary: #fbbf24;
       --accent-soft: rgba(45, 212, 191, 0.14);
       --accent-soft-text: #5eead4;
-      --border: #263349;
-      --border-hover: rgba(45, 212, 191, 0.45);
-      --danger: #f87171;
-      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
-      --shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
-      --shadow-hover: 0 18px 38px -12px rgba(45, 212, 191, 0.18);
-      --nav-bg: rgba(11, 17, 32, 0.85);
-      --grid-dot: rgba(45, 212, 191, 0.12);
+      --warm-soft: rgba(251, 191, 36, 0.14);
+      --warm-text: #fcd34d;
+      --border: #263248;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(9, 13, 22, 0.85);
     }
 
     * {
@@ -77,18 +74,18 @@
     }
 
     body {
-      font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg-primary);
       color: var(--text-primary);
       line-height: 1.75;
-      overflow-x: hidden;
       transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
       color: var(--accent);
       text-decoration: none;
-      transition: color var(--transition);
+      transition: color var(--transition), transform var(--transition);
     }
 
     a:hover {
@@ -102,15 +99,14 @@
 
     .container {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 22px;
     }
 
     section {
-      padding: 88px 0;
+      padding: 84px 0;
       border-bottom: 1px solid var(--border);
-      position: relative;
     }
 
     section:nth-of-type(even) {
@@ -118,7 +114,7 @@
     }
 
     .section-header {
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
 
     .section-label {
@@ -126,8 +122,8 @@
       align-items: center;
       gap: 6px;
       font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      font-weight: 800;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent);
       background: var(--accent-soft);
@@ -137,31 +133,14 @@
     }
 
     .section-title {
-      font-size: 1.95rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-desc {
-      margin-top: 8px;
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-    }
-
-    /* 捲動漸顯動畫 */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
     }
 
     /* =========================================
-       2. 導覽列 (Navbar)
+       2. 導覽列 (Navbar) & 活潑字體標誌
        ========================================= */
     .navbar {
       position: sticky;
@@ -177,60 +156,58 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 66px;
+      height: 68px;
     }
 
     .brand {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      letter-spacing: 0.03em;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-weight: 800;
-      font-size: 1.06rem;
-      color: var(--text-primary);
-      letter-spacing: 0.02em;
+    }
+
+    .brand-highlight {
+      background: linear-gradient(120deg, var(--accent) 0%, #0284c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .brand:hover .brand-highlight {
+      transform: rotate(-2deg) scale(1.05);
     }
 
     .brand-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      box-shadow: 0 0 10px var(--accent);
+      background: var(--accent-secondary);
+      display: inline-block;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
       list-style: none;
     }
 
     .nav-links a {
       color: var(--text-secondary);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      padding: 6px 2px;
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      border-radius: 2px;
-      transition: width var(--transition);
+      padding: 6px 8px;
+      border-radius: 8px;
     }
 
     .nav-links a:hover {
       color: var(--accent);
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
+      background: var(--accent-soft);
     }
 
     .nav-actions {
@@ -245,15 +222,16 @@
       color: var(--text-primary);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 0.84rem;
+      padding: 7px 13px;
+      font-size: 0.85rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: border-color var(--transition), transform var(--transition);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
     }
 
     .theme-btn:hover,
@@ -267,15 +245,16 @@
     }
 
     /* =========================================
-       3. Hero 區塊
+       3. Hero 區塊 (Figma 現代編輯 + 活潑主標)
        ========================================= */
     .hero {
-      padding: 120px 0 104px;
+      padding: 104px 0 92px;
       text-align: center;
-      background-image:
-        radial-gradient(circle at 50% -10%, var(--accent-soft), transparent 62%),
-        radial-gradient(var(--grid-dot) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 15%, var(--accent-soft), transparent 45%),
+        radial-gradient(circle at 80% 25%, var(--warm-soft), transparent 45%);
     }
 
     .hero-pill {
@@ -286,28 +265,59 @@
       border: 1px solid var(--border);
       padding: 6px 16px;
       border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
       color: var(--text-secondary);
       margin-bottom: 22px;
       box-shadow: var(--shadow-sm);
     }
 
+    .hero-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
     .hero h1 {
-      font-size: 3rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-      background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent) 100%);
+      font-family: var(--font-display);
+      font-size: 3.1rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .playful-title {
+      display: inline-block;
+      position: relative;
+      background: linear-gradient(135deg, var(--accent) 0%, #0284c7 55%, #f59e0b 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      padding: 0 4px;
+    }
+
+    .playful-title::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 2px;
+      height: 10px;
+      background: var(--accent-soft);
+      border-radius: 999px;
+      z-index: -1;
+      transform: rotate(-1deg);
     }
 
     .hero-subtitle {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--text-secondary);
-      margin-bottom: 40px;
+      margin-bottom: 36px;
       font-weight: 500;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .cta-group {
@@ -321,32 +331,30 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       padding: 12px 26px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.95rem;
-      font-weight: 600;
-      font-family: inherit;
+      font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
       transition: all var(--transition);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      background-color: var(--accent);
       color: #ffffff;
-      box-shadow: 0 6px 18px -4px rgba(15, 118, 110, 0.45);
+      box-shadow: 0 6px 18px -4px rgba(13, 148, 136, 0.45);
     }
 
     [data-theme="dark"] .btn-primary {
       color: #042f2e;
-      box-shadow: 0 6px 20px -4px rgba(45, 212, 191, 0.35);
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
+      background-color: var(--accent-hover);
       color: #ffffff;
+      transform: translateY(-2px);
     }
 
     [data-theme="dark"] .btn-primary:hover {
@@ -366,76 +374,229 @@
       transform: translateY(-2px);
     }
 
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      border-radius: 10px;
+    }
+
     /* =========================================
-       4. 關於 (Profile)
+       4. 關於 (Profile & 完整履歷 Bento Grid)
        ========================================= */
     .profile-card {
       display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 40px;
+      grid-template-columns: 180px 1fr;
+      gap: 32px;
       align-items: center;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 40px;
+      border-radius: var(--radius-lg);
+      padding: 34px;
       box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .profile-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      margin-bottom: 24px;
     }
 
     .profile-photo {
-      width: 196px;
-      height: 196px;
-      border-radius: 50%;
+      width: 180px;
+      height: 180px;
+      border-radius: 28px;
       object-fit: cover;
-      border: 4px solid var(--bg-card);
-      box-shadow: 0 0 0 2px var(--accent), var(--shadow);
+      border: 3px solid var(--border);
       margin: 0 auto;
+      box-shadow: var(--shadow-sm);
     }
 
     .profile-name {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .profile-role-badge {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--warm-soft);
+      color: var(--warm-text);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
     .profile-bio {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--text-secondary);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .tag-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 26px;
     }
 
     .tag {
       background: var(--bg-tag);
       color: var(--text-secondary);
-      border: 1px solid var(--border);
-      padding: 5px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 600;
-      transition: border-color var(--transition), color var(--transition);
     }
 
-    .tag:hover {
+    /* Bento Grid 履歷細節區 */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .bento-card:hover {
       border-color: var(--accent);
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-6 { grid-column: span 6; }
+
+    .bento-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .bento-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
       color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .bento-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .story-text p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .story-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-quote {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      color: var(--text-primary) !important;
+      font-weight: 600;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .clean-list strong {
+      color: var(--text-primary);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cert-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cert-check {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* 提供服務子卡片 */
+    .services-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .service-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .service-box h4 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .service-box p,
+    .service-box li {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
     }
 
     /* =========================================
@@ -444,43 +605,38 @@
     .team-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 22px;
     }
 
     .member-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px 24px;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
 
     .member-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--accent);
-      box-shadow: var(--shadow-hover);
+      box-shadow: var(--shadow);
     }
 
     .member-photo {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
       object-fit: cover;
-      margin: 0 auto 18px;
-      border: 3px solid var(--bg-card);
-      box-shadow: 0 0 0 2px var(--border);
-      transition: box-shadow var(--transition);
-    }
-
-    .member-card:hover .member-photo {
-      box-shadow: 0 0 0 2px var(--accent);
+      margin: 0 auto 16px;
+      border: 2px solid var(--border);
     }
 
     .member-name {
-      font-size: 1.18rem;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 900;
       margin-bottom: 4px;
     }
 
@@ -494,46 +650,39 @@
     .member-quote {
       font-size: 0.92rem;
       color: var(--text-secondary);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .member-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
       font-size: 0.88rem;
       font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-soft-text);
     }
 
     /* =========================================
-       6. 專案 (Projects - 主軸 + 可展開支線卡片)
+       6. 專案 (Projects - 已隱藏支線字樣)
        ========================================= */
     .project-thesis {
-      background: linear-gradient(135deg, var(--bg-card), var(--accent-soft));
+      background: var(--bg-card);
       border-left: 4px solid var(--accent);
       border-top: 1px solid var(--border);
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 32px;
-      margin-bottom: 32px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+      padding: 26px 30px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
     }
 
     .project-thesis-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-size: 0.8rem;
+      font-weight: 800;
       color: var(--accent);
       margin-bottom: 6px;
+      letter-spacing: 0.05em;
     }
 
     .project-thesis p {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -541,23 +690,21 @@
     .project-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 22px;
       align-items: start;
     }
 
     .project-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: var(--shadow);
-      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), transform var(--transition);
     }
 
     .project-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
     }
 
     .project-card.is-open {
@@ -571,7 +718,7 @@
       color: inherit;
       font-family: inherit;
       text-align: left;
-      padding: 26px;
+      padding: 24px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -585,37 +732,29 @@
       width: 100%;
     }
 
-    .project-badge {
-      background: var(--accent-soft);
-      color: var(--accent-soft-text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
     .project-toggle-icon {
       width: 28px;
       height: 28px;
-      border-radius: 50%;
-      background: var(--bg-tag);
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 1.15rem;
       font-weight: 700;
-      color: var(--accent);
-      transition: transform var(--transition), background-color var(--transition);
+      transition: transform var(--transition);
+      flex-shrink: 0;
     }
 
     .project-card.is-open .project-toggle-icon {
       transform: rotate(45deg);
-      background: var(--accent-soft);
     }
 
     .project-title {
-      font-size: 1.28rem;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 900;
     }
 
     .project-summary {
@@ -632,11 +771,10 @@
 
     .project-details {
       display: none;
-      padding: 18px 26px 26px;
+      padding: 18px 24px 24px;
       border-top: 1px solid var(--border);
       font-size: 0.92rem;
       color: var(--text-secondary);
-      background: var(--bg-secondary);
     }
 
     .project-card.is-open .project-details {
@@ -687,284 +825,256 @@
     }
 
     /* =========================================
-       7. 獲獎榮譽 (Awards)
+       7. 學校歷程 (密碼保護 + 多超連結)
        ========================================= */
-    .award-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .award-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+    .lock-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 26px;
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .award-item:hover {
-      transform: translateX(4px);
-      border-color: var(--accent);
-      box-shadow: var(--shadow);
-    }
-
-    .award-main {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .award-year {
-      font-weight: 800;
-      background: var(--accent-soft);
-      color: var(--accent-soft-text);
-      font-size: 0.86rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .award-title {
-      font-weight: 700;
-      font-size: 1.04rem;
-      color: var(--text-primary);
-    }
-
-    .award-org {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .award-proof {
-      font-size: 0.86rem;
-      font-weight: 700;
-      white-space: nowrap;
-      padding: 6px 14px;
-      border-radius: 8px;
-      background: var(--bg-tag);
-    }
-
-    /* =========================================
-       8. 學習歷程 (Student Portfolio + Google Docs)
-       ========================================= */
-    .portfolio-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px 32px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .portfolio-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-light));
-    }
-
-    .portfolio-lock-wrap {
-      max-width: 460px;
-      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
       text-align: center;
-      padding: 12px 0;
+      max-width: 520px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
     }
 
-    .lock-icon-circle {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 16px;
+    .lock-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
     }
 
-    .portfolio-lock-title {
+    .lock-box h3 {
+      font-family: var(--font-display);
       font-size: 1.3rem;
-      font-weight: 700;
+      font-weight: 900;
       margin-bottom: 8px;
     }
 
-    .portfolio-lock-desc {
+    .lock-box p {
       font-size: 0.92rem;
       color: var(--text-secondary);
-      margin-bottom: 22px;
-    }
-
-    .pw-form-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .pw-input-wrap {
-      position: relative;
-      flex: 1;
-    }
-
-    .pw-input {
-      width: 100%;
-      padding: 12px 54px 12px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-secondary);
-      color: var(--text-primary);
-      font-size: 0.98rem;
-      font-family: inherit;
-      outline: none;
-      transition: border-color var(--transition);
-    }
-
-    .pw-input:focus {
-      border-color: var(--accent);
-    }
-
-    .pw-toggle-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 6px;
-    }
-
-    .pw-error {
-      color: var(--danger);
-      font-size: 0.88rem;
-      margin-top: 10px;
-      min-height: 1.4em;
-    }
-
-    /* 解鎖後的學生檔案區 */
-    .student-unlocked {
-      display: none;
-    }
-
-    .student-unlocked.is-active {
-      display: block;
-    }
-
-    .student-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 22px;
-    }
-
-    .student-tag {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent-soft-text);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 3px 12px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .student-title {
-      font-size: 1.45rem;
-      font-weight: 800;
-    }
-
-    .student-note {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
       margin-bottom: 20px;
     }
 
-    .doc-actions {
+    .lock-form {
       display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .lock-input {
+      flex: 1;
+      max-width: 240px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .lock-input:focus {
+      border-color: var(--accent);
+    }
+
+    .lock-error {
+      color: #ef4444;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .portfolio-unlocked {
+      display: none;
+    }
+
+    .portfolio-unlocked.is-visible {
+      display: block;
+    }
+
+    .portfolio-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    .doc-preview-frame {
-      display: none;
-      margin-top: 22px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #ffffff;
-    }
-
-    .doc-preview-frame.is-open {
-      display: block;
-    }
-
-    .doc-preview-frame iframe {
-      width: 100%;
-      height: 540px;
-      border: 0;
-      display: block;
-    }
-
-    /* =========================================
-       9. 聯絡 (Contact)
-       ========================================= */
-    .contact-grid {
+    .portfolio-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
 
+    .portfolio-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .portfolio-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .link-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-soft-text);
+      transition: all var(--transition);
+    }
+
+    .link-pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .link-pill:hover {
+      color: #042f2e;
+    }
+
+    .link-pill.folder {
+      background: var(--warm-soft);
+      color: var(--warm-text);
+    }
+
+    .link-pill.folder:hover {
+      background: var(--accent-secondary);
+      color: #ffffff;
+    }
+
+    /* =========================================
+       8. 榮譽 (Awards)
+       ========================================= */
+    .award-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .award-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .award-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .award-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .award-year {
+      font-weight: 800;
+      color: var(--accent-soft-text);
+      background: var(--accent-soft);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    .award-badge {
+      font-weight: 800;
+      color: var(--warm-text);
+      background: var(--warm-soft);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    .award-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.12rem;
+      color: var(--text-primary);
+    }
+
+    .award-detail {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       9. 聯絡 (Contact) & 10. 資源 (Useful Links)
+       ========================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
     .contact-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
+      border-radius: var(--radius-lg);
+      padding: 22px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
       gap: 14px;
       box-shadow: var(--shadow-sm);
-      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .contact-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-      box-shadow: var(--shadow);
     }
 
     .contact-label {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
 
     .contact-value {
-      font-size: 1.04rem;
+      font-size: 1rem;
       font-weight: 700;
       word-break: break-all;
+      color: var(--text-primary);
     }
 
-    /* =========================================
-       10. 資源 (Useful Links)
-       ========================================= */
     .resource-list {
       list-style: none;
       display: grid;
@@ -978,23 +1088,22 @@
       align-items: center;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       padding: 20px 24px;
       color: var(--text-primary);
       box-shadow: var(--shadow-sm);
-      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      transition: border-color var(--transition), transform var(--transition);
     }
 
     .resource-item a:hover {
       border-color: var(--accent);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
+      transform: translateY(-2px);
     }
 
     .resource-name {
       font-weight: 700;
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .resource-desc {
@@ -1004,24 +1113,21 @@
 
     .resource-arrow {
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 800;
       margin-left: 12px;
     }
 
-    /* =========================================
-       11. Footer
-       ========================================= */
     footer {
-      padding: 40px 0;
+      padding: 36px 0;
       text-align: center;
       font-size: 0.88rem;
       color: var(--text-muted);
     }
 
     /* =========================================
-       12. 響應式設計 (<= 840px)
+       11. 手機版單列響應式設計 (<= 768px)
        ========================================= */
-    @media (max-width: 840px) {
+    @media (max-width: 768px) {
       .menu-btn {
         display: inline-flex;
       }
@@ -1029,16 +1135,15 @@
       .nav-links {
         display: none;
         position: absolute;
-        top: 66px;
+        top: 68px;
         left: 0;
         right: 0;
         background: var(--bg-card);
         border-bottom: 1px solid var(--border);
         flex-direction: column;
-        padding: 18px 22px;
-        gap: 14px;
+        padding: 16px 22px;
+        gap: 10px;
         align-items: flex-start;
-        box-shadow: var(--shadow);
       }
 
       .nav-links.is-open {
@@ -1046,15 +1151,15 @@
       }
 
       .hero {
-        padding: 84px 0 76px;
+        padding: 76px 0 68px;
       }
 
       .hero h1 {
-        font-size: 2.15rem;
+        font-size: 2.25rem;
       }
 
       .hero-subtitle {
-        font-size: 1.08rem;
+        font-size: 1.05rem;
       }
 
       .cta-group {
@@ -1068,126 +1173,50 @@
       .profile-card {
         grid-template-columns: 1fr;
         text-align: center;
-        padding: 30px 22px;
+        padding: 26px 20px;
+      }
+
+      .profile-name {
+        justify-content: center;
       }
 
       .profile-photo {
-        width: 156px;
-        height: 156px;
+        width: 145px;
+        height: 145px;
       }
 
       .tag-list {
         justify-content: center;
       }
 
+      .col-6,
+      .col-12 {
+        grid-column: span 12;
+      }
+
+      .cert-grid,
+      .services-subgrid,
       .team-grid,
       .project-grid,
+      .portfolio-grid,
       .contact-grid,
       .resource-list {
         grid-template-columns: 1fr;
       }
 
-      .award-item,
-      .contact-card,
-      .pw-form-row {
+      .lock-form {
         flex-direction: column;
         align-items: stretch;
       }
 
-      .portfolio-box {
-        padding: 26px 20px;
+      .lock-input {
+        max-width: 100%;
       }
-    }
 
-    /* =========================================
-       【彩蛋】可愛柴犬小跑步經過
-       ========================================= */
-    .easter-dog {
-      position: fixed;
-      bottom: 6px;
-      left: -130px;
-      width: 112px;
-      height: 86px;
-      z-index: 9999;
-      pointer-events: none;
-      opacity: 0;
-      will-change: transform, opacity;
-    }
-
-    .easter-dog.is-running {
-      animation: cute-dog-run 5.6s linear forwards;
-    }
-
-    .easter-dog svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .dog-bounce-group {
-      animation: cute-dog-bounce 0.32s ease-in-out infinite alternate;
-      transform-origin: center bottom;
-    }
-
-    .dog-tail-svg {
-      transform-origin: 24px 48px;
-      animation: cute-tail-wag 0.22s ease-in-out infinite alternate;
-    }
-
-    .dog-paw-front {
-      transform-origin: 72px 62px;
-      animation: cute-paw-a 0.28s ease-in-out infinite alternate;
-    }
-
-    .dog-paw-back {
-      transform-origin: 34px 62px;
-      animation: cute-paw-b 0.28s ease-in-out infinite alternate;
-    }
-
-    .dog-heart {
-      animation: cute-heart-float 0.9s ease-in-out infinite alternate;
-    }
-
-    @keyframes cute-dog-run {
-      0%   { opacity: 1; transform: translate3d(0, 0, 0); }
-      8%   { opacity: 1; }
-      90%  { opacity: 1; }
-      100% { opacity: 0; transform: translate3d(calc(100vw + 260px), 0, 0); }
-    }
-
-    @keyframes cute-dog-bounce {
-      from { transform: translateY(0px); }
-      to   { transform: translateY(-5px); }
-    }
-
-    @keyframes cute-tail-wag {
-      from { transform: rotate(-16deg); }
-      to   { transform: rotate(22deg); }
-    }
-
-    @keyframes cute-paw-a {
-      from { transform: rotate(-20deg); }
-      to   { transform: rotate(22deg); }
-    }
-
-    @keyframes cute-paw-b {
-      from { transform: rotate(22deg); }
-      to   { transform: rotate(-20deg); }
-    }
-
-    @keyframes cute-heart-float {
-      from { transform: translateY(0px) scale(0.95); opacity: 0.75; }
-      to   { transform: translateY(-5px) scale(1.1); opacity: 1; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; }
-      .easter-dog.is-running { animation: none; opacity: 0; }
-      .dog-bounce-group,
-      .dog-tail-svg,
-      .dog-paw-front,
-      .dog-paw-back,
-      .dog-heart { animation: none; }
+      .award-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
@@ -1197,8 +1226,8 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#home" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>應手建圍工作室</span>
+        <span class="brand-dot"></span>
+        <span><span class="brand-highlight">應手建圍</span>工作室</span>
       </a>
 
       <ul class="nav-links" id="nav-links">
@@ -1206,8 +1235,8 @@
         <li><a href="#about">關於</a></li>
         <li><a href="#team">團隊</a></li>
         <li><a href="#projects">專案</a></li>
-        <li><a href="#awards">獲獎榮譽</a></li>
-        <li><a href="#portfolio">學習歷程</a></li>
+        <li><a href="#portfolio">學校歷程</a></li>
+        <li><a href="#awards">榮譽</a></li>
         <li><a href="#contact">聯絡</a></li>
         <li><a href="#resources">資源</a></li>
       </ul>
@@ -1227,55 +1256,168 @@
   <!-- Hero 區塊 -->
   <section id="home" class="hero">
     <div class="container">
-      <div class="hero-pill">藥學 × 照護 × 教育 × 健身 × AI</div>
-      <h1>應手建圍工作室</h1>
-      <p class="hero-subtitle">跨領域整合服務</p>
+      <div class="hero-pill">
+        <span class="hero-pill-dot"></span>
+        <span>實證科學 × 科技平權 × 跨領域實踐</span>
+      </div>
+      <h1><span class="playful-title">應手建圍</span>工作室</h1>
+      <p class="hero-subtitle">跨領域整合服務——讓科技走出高塔，溫暖且務實地服務每一個人</p>
       <div class="cta-group">
-        <a href="#about" class="btn btn-primary">關於工作室</a>
-        <a href="#projects" class="btn btn-outline">看專案</a>
-        <a href="#portfolio" class="btn btn-outline">學生學習歷程</a>
-        <a href="#contact" class="btn btn-outline">聯絡我</a>
+        <a href="#about" class="btn btn-primary">認識莊云行</a>
+        <a href="#projects" class="btn btn-outline">探索專案</a>
+        <a href="#contact" class="btn btn-outline">聯絡合作</a>
       </div>
     </div>
   </section>
 
-  <!-- 關於 (Profile) -->
-  <section id="about" class="reveal">
+  <!-- 關於 (Profile + 完整個人背景與服務項目) -->
+  <section id="about">
     <div class="container">
       <div class="section-header">
         <span class="section-label">Profile</span>
-        <h2 class="section-title">關於</h2>
+        <h2 class="section-title">關於我</h2>
       </div>
 
+      <!-- 主理人名片卡 -->
       <div class="profile-card">
         <img
-          src="assets/1000018201.jpg"
-          alt="工作室主理人照片"
+          src="assets/1790747903462.jpg"
+          alt="莊云行照片"
           class="profile-photo"
           style="object-position: center 25%;"
           onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23e2e8f0%22/><circle cx=%22100%22 cy=%2276%22 r=%2236%22 fill=%22%2394a3b8%22/><path d=%22M40 180c0-33 27-56 60-56s60 23 60 56%22 fill=%22%2394a3b8%22/></svg>';"
         />
         <div>
-          <h3 class="profile-name">莊云行 Charles</h3>
+          <h3 class="profile-name">
+            <span>莊云行</span>
+            <span class="profile-role-badge">臨床藥學組 · 跨領域斜槓實踐者</span>
+          </h3>
           <p class="profile-bio">
-            藥學背景的跨領域實踐者，專注於生醫知識轉譯、AI 系統整合、教育陪伴、科學化健身與專業人力媒合。
+            從台灣南部出發，橫跨職能治療、護理、健身運動與學科教學的臨床藥學組學生。致力縮短南北資源落差，用接地氣且負責任的策略整合，提供家教、體適能、網頁架設與專案媒合服務。
           </p>
           <div class="tag-list">
-            <span class="tag">藥學專業</span>
-            <span class="tag">AI 應用開發</span>
-            <span class="tag">跨領域家教</span>
-            <span class="tag">科學化健身</span>
-            <span class="tag">健康照護整合</span>
-            <span class="tag">人才媒合</span>
+            <span class="tag">臨床藥學</span>
+            <span class="tag">國高中數理家教</span>
+            <span class="tag">C級體適能指導</span>
+            <span class="tag">AI 與網頁架設</span>
+            <span class="tag">跨領域專案整合</span>
           </div>
-          <a href="assets/cv.pdf" class="btn btn-outline" download title="下載個人履歷 PDF">下載履歷 (CV)</a>
         </div>
+      </div>
+
+      <!-- 個人詳細經歷與服務 Bento Grid -->
+      <div class="bento-grid">
+
+        <!-- 1. 姓名與背景 -->
+        <article class="bento-card col-12">
+          <div class="bento-header">
+            <span class="bento-icon">🌱</span>
+            <h3 class="bento-title">姓名與背景</h3>
+          </div>
+          <div class="story-text">
+            <p>我是<strong>莊云行</strong>，在台灣南部長大的小孩，曾經在職能治療、護理、健身運動產業學習和發展，有著斜槓人生。</p>
+            <p>在車水馬龍的街上發過傳單、在餐廳端盤子，曾經在跨國大公司擔任勞務派遣，在工地搬過磚頭也做過籃球和健身教練。</p>
+            <p class="highlight-quote">目前重考後就讀於臨床藥學組，因應時代浪潮和南北資源差異創辦了這個網站，我們相信科技不該是高高在上，應該要能服務每個人，促進社會整體的發展。</p>
+          </div>
+        </article>
+
+        <!-- 2. 經歷與考試表現 -->
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon">📈</span>
+            <h3 class="bento-title">經歷與考試表現</h3>
+          </div>
+          <ul class="clean-list">
+            <li><strong>多益 TOEIC 800 分</strong>（從 395 分自學大幅進步）</li>
+            <li><strong>115 學測：</strong>國文 14 級分、英文 13 級分、自然 13 級分、社會 13 級分</li>
+            <li><strong>114 統測：</strong>國文 14 級分（作品獲大考中心範圍佳作）、數學 A 滿分 100 分、英文 15 級分（94.5）</li>
+            <li><strong>高中競賽：</strong>全國小論文競賽特優、全國閱讀心得競賽特優、全國高中男子乙級籃球聯賽</li>
+          </ul>
+        </article>
+
+        <!-- 3. 教學與工作經驗 -->
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon">📚</span>
+            <h3 class="bento-title">教學與工作經驗</h3>
+          </div>
+          <div class="story-text">
+            <p>曾於補習班打工數年，累積國高中課輔與一對一教學經驗，任教於 <strong>0達文理補習班、百0數學、奧林0亞補習班</strong>等。</p>
+            <p>主要輔導國、高中英文、數學、生物、理化，<strong>專精國中理化與數學</strong>，熟悉學生常見盲點與各類題型考試方向。</p>
+            <p>另曾任<strong>連鎖健身工作室巡場教練</strong>，具備體適能指導與健身教學經驗。</p>
+          </div>
+        </article>
+
+        <!-- 4. 專業證照 -->
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon">🪪</span>
+            <h3 class="bento-title">專業證照</h3>
+          </div>
+          <div class="cert-grid">
+            <div class="cert-item"><span class="cert-check">✓</span>體適能健身 C 級指導員證照</div>
+            <div class="cert-item"><span class="cert-check">✓</span>基本救命術（BLS）合格證</div>
+            <div class="cert-item"><span class="cert-check">✓</span>職業安全衛生教育訓練證書</div>
+            <div class="cert-item"><span class="cert-check">✓</span>AED 證照</div>
+          </div>
+        </article>
+
+        <!-- 5. 人格特質 -->
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon">🤝</span>
+            <h3 class="bento-title">人格特質</h3>
+          </div>
+          <div class="story-text">
+            <p>勇於接受挑戰。高中時期擔任動保志工、圖書志工、籃球校隊與體育幹部，培養出耐心、溝通協調、團隊合作與抗壓能力。</p>
+            <p>對醫藥衛生領域與生命照護領域充滿熱忱，期望在臨床藥學專業上持續精進，並將過去在教學、體適能指導與志工服務中累積的溝通力、責任感與同理心，運用在未來專業工作中，成為能讓人信任、穩定可靠的專業工作者，同時培養軟實力，在不同領域保持好奇學習，成為複合型、跨領域的人才。</p>
+          </div>
+        </article>
+
+        <!-- 6. 提供服務 -->
+        <article class="bento-card col-12">
+          <div class="bento-header">
+            <span class="bento-icon">🛠️</span>
+            <h3 class="bento-title">提供服務</h3>
+          </div>
+          <div class="services-subgrid">
+            <div class="service-box">
+              <h4>✏️ 學科家教</h4>
+              <p style="margin-bottom: 8px; font-weight: 600; color: var(--text-primary);">教學上我重視：</p>
+              <ul class="clean-list">
+                <li><strong>快速搶分：</strong>以自身兼顧課業、重考與工作的經驗，幫助學生用最有效率的方式掌握考試重點。</li>
+                <li><strong>確實學會：</strong>針對錯誤題目設計延伸練習，確認真正理解，而非只是背答案。</li>
+                <li><strong>邏輯引導：</strong>自然組背景，跨考社會科亦取得頂標，擅長引導學生看懂題目、建立正確思維。</li>
+                <li><strong>良好溝通：</strong>課後預留時間與家長討論學習狀況，依學生需求調整教學方式與進度。</li>
+              </ul>
+            </div>
+
+            <div class="service-box">
+              <h4>💪 健身指導</h4>
+              <ul class="clean-list">
+                <li>確保不受傷的前提，改善體態和提升運動表現。</li>
+                <li>確實記錄，掌握進步成就感，超越過去的自己。</li>
+              </ul>
+            </div>
+
+            <div class="service-box">
+              <h4>💻 網頁架設</h4>
+              <p>為個人品牌、工作室或專題團隊打造輕量化、高質感、免高額維護費的靜態與互動式網站。</p>
+            </div>
+
+            <div class="service-box">
+              <h4>🧭 其他服務（策略與專案整合）</h4>
+              <p>只提供有效且負責的策略：會先評估一件事現在做是否划算，不符合期望的直接說明。整合的意思是，沒有人可以說「那不是我負責的」，透過負責任地安排計畫讓團隊發揮專長，完成委派任務。</p>
+            </div>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
 
   <!-- 團隊 (Members) -->
-  <section id="team" class="reveal">
+  <section id="team">
     <div class="container">
       <div class="section-header">
         <span class="section-label">Members</span>
@@ -1283,28 +1425,25 @@
       </div>
 
       <div class="team-grid">
-        <!-- 成員卡片 1 -->
         <article class="member-card">
           <img
-            src="assets/1000018201.jpg"
+            src="assets/1790747903462.jpg"
             alt="莊云行照片"
             class="member-photo"
             style="object-position: center 25%;"
             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
           />
           <h3 class="member-name">莊云行</h3>
-          <p class="member-role">創辦人 / 藥學・AI 開發・健身</p>
+          <p class="member-role">創辦人 / 臨床藥學・家教・健身・AI</p>
           <p class="member-quote">以實證科學為核心，打造兼具溫度與效率的跨領域解決方案。</p>
           <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="member-link">個人頁面 ↗</a>
         </article>
 
-        <!-- 成員卡片 2 -->
         <article class="member-card">
           <img
-            src="assets/1000020459.jpg"
+            src="assets/member-2.jpg"
             alt="職能治療合作夥伴照片"
             class="member-photo"
-            style="object-position: center 20%;"
             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
           />
           <h3 class="member-name">職能治療夥伴</h3>
@@ -1313,13 +1452,11 @@
           <a href="#contact" class="member-link">合作聯繫 →</a>
         </article>
 
-        <!-- 成員卡片 3（日後若有新夥伴照片，將下方檔名換掉即可） -->
         <article class="member-card">
           <img
-            src="assets/1000020459.jpg"
+            src="assets/member-3.jpg"
             alt="護理長照合作夥伴照片"
             class="member-photo"
-            style="object-position: center 20%;"
             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
           />
           <h3 class="member-name">護理長照夥伴</h3>
@@ -1331,30 +1468,27 @@
     </div>
   </section>
 
-  <!-- 專案 (Projects) -->
-  <section id="projects" class="reveal">
+  <!-- 專案 (Projects - 已隱藏「支線」字樣，僅留內容) -->
+  <section id="projects">
     <div class="container">
       <div class="section-header">
         <span class="section-label">Projects</span>
         <h2 class="section-title">專案</h2>
       </div>
 
-      <!-- 主軸 -->
       <div class="project-thesis">
         <div class="project-thesis-label">核心主軸</div>
         <p>結合藥學、職能治療、護理長照、教育、健身與 AI，致力讓科技服務社會的跨領域整合團隊</p>
       </div>
 
-      <!-- 三張可點擊展開的支線卡片 -->
       <div class="project-grid">
-        <!-- 支線 1：理念 -->
+        <!-- 卡片 1：理念 -->
         <article class="project-card">
           <button type="button" class="project-header" aria-expanded="false">
             <div class="project-header-top">
-              <span class="project-badge">支線 01</span>
+              <h3 class="project-title">理念</h3>
               <span class="project-toggle-icon" aria-hidden="true">+</span>
             </div>
-            <h3 class="project-title">理念</h3>
             <p class="project-summary">透過教育陪伴與知識架構轉譯，包含「攜手計劃家教」與「肩膀計畫藥學科目」。</p>
             <span class="project-hint">點擊展開詳情</span>
           </button>
@@ -1371,14 +1505,13 @@
           </div>
         </article>
 
-        <!-- 支線 2：健身 -->
+        <!-- 卡片 2：健身 -->
         <article class="project-card">
           <button type="button" class="project-header" aria-expanded="false">
             <div class="project-header-top">
-              <span class="project-badge">支線 02</span>
+              <h3 class="project-title">健身</h3>
               <span class="project-toggle-icon" aria-hidden="true">+</span>
             </div>
-            <h3 class="project-title">健身</h3>
             <p class="project-summary">結合生醫解剖與週期化負荷原則，整理科學化訓練理念與長期實踐記錄。</p>
             <span class="project-hint">點擊展開詳情</span>
           </button>
@@ -1394,7 +1527,6 @@
                 <li>週期化肌力與肌肥大課表追蹤</li>
                 <li>動作力學檢視與體態重組筆記</li>
               </ul>
-              <!-- 日後有真實 YouTube 影片 ID，把下方這段註解打開並替換 VIDEO_ID
               <div class="video-wrapper">
                 <iframe
                   src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
@@ -1404,19 +1536,17 @@
                   allowfullscreen>
                 </iframe>
               </div>
-              -->
             </div>
           </div>
         </article>
 
-        <!-- 支線 3：人力媒合 -->
+        <!-- 卡片 3：人力媒合 -->
         <article class="project-card">
           <button type="button" class="project-header" aria-expanded="false">
             <div class="project-header-top">
-              <span class="project-badge">支線 03</span>
+              <h3 class="project-title">人力媒合</h3>
               <span class="project-toggle-icon" aria-hidden="true">+</span>
             </div>
-            <h3 class="project-title">人力媒合</h3>
             <p class="project-summary">串聯生醫、教育與數位技術人才，提供精準透明的專業人才轉介與自我介紹。</p>
             <span class="project-hint">點擊展開詳情</span>
           </button>
@@ -1437,130 +1567,154 @@
     </div>
   </section>
 
-  <!-- 獲獎榮譽 (Awards) -->
-  <section id="awards" class="reveal">
+  <!-- 學校歷程 (密碼保護 + Google 文件與雲端資料夾等多超連結) -->
+  <section id="portfolio">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Honors & Awards</span>
+        <span class="section-label">Academic Portfolio</span>
+        <h2 class="section-title">學校歷程</h2>
+      </div>
+
+      <!-- 密碼鎖定畫面 -->
+      <div class="lock-box" id="portfolio-lock">
+        <div class="lock-icon">🔒</div>
+        <h3>受保護的學習與專案檔案庫</h3>
+        <p>請輸入存取密碼以檢視完整 Google 文件、雲端資料夾與相關歷程超連結。</p>
+        <form class="lock-form" id="portfolio-form">
+          <input
+            type="password"
+            id="portfolio-password"
+            class="lock-input"
+            placeholder="請輸入密碼"
+            required
+          />
+          <button type="submit" class="btn btn-primary">解鎖查看</button>
+        </form>
+        <p class="lock-error" id="portfolio-error">密碼錯誤，請重新輸入。</p>
+      </div>
+
+      <!-- 解鎖後的學校歷程多超連結內容 -->
+      <div class="portfolio-unlocked" id="portfolio-content">
+        <div class="portfolio-toolbar">
+          <span style="font-size: 0.92rem; color: var(--text-secondary); font-weight: 600;">
+            🔓 已解鎖學校歷程檔案庫（點擊按鈕可直接開啟對應文件或資料夾）
+          </span>
+          <button type="button" class="btn btn-outline btn-sm" id="portfolio-relock">重新鎖定</button>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- 歷程項目 1：秋之澤 -->
+          <article class="portfolio-card">
+            <div>
+              <h3>秋之澤</h3>
+              <p>收錄「秋之澤」完整專案企劃 Google 文件與雲端資料夾檔案庫，包含相關紀錄、素材與彙整資料。</p>
+            </div>
+            <div class="link-pill-group">
+              <!-- 請將下方 # 替換為你原本的秋之澤 Google 文件網址 -->
+              <a href="https://docs.google.com/" target="_blank" rel="noopener noreferrer" class="link-pill">
+                📄 秋之澤 Google 文件 ↗
+              </a>
+              <a href="https://drive.google.com/drive/folders/1z_1PvI9Aqta6Z9xp7Q08A0vsAmQfVXQ6" target="_blank" rel="noopener noreferrer" class="link-pill folder">
+                📁 秋之澤雲端資料夾 ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 歷程項目 2：臨床藥學與跨域專題歷程（可自由複製擴充） -->
+          <article class="portfolio-card">
+            <div>
+              <h3>臨床藥學與實務專題歷程</h3>
+              <p>整合社區藥局跨域創新模式、AI 輔助衛教與在學期間專題報告文件與多媒體連結。</p>
+            </div>
+            <div class="link-pill-group">
+              <a href="https://docs.google.com/" target="_blank" rel="noopener noreferrer" class="link-pill">
+                📄 專題書面文件 ↗
+              </a>
+              <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="link-pill folder">
+                📁 簡報與佐證資料夾 ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 榮譽 (Awards) -->
+  <section id="awards">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Award</span>
         <h2 class="section-title">獲獎榮譽</h2>
       </div>
 
       <ul class="award-list">
+        <!-- 新增獎項 1 -->
         <li class="award-item">
-          <div class="award-main">
-            <span class="award-year">2026</span>
-            <span class="award-title">跨領域創新應用與社會實踐紀錄（持續累積中）</span>
-            <span class="award-org">應手建圍工作室</span>
+          <div class="award-content">
+            <div class="award-top">
+              <span class="award-year">115 年度</span>
+              <span class="award-badge">特別獎</span>
+              <span class="award-title">115年度實務專題暨創新創業競賽</span>
+            </div>
+            <p class="award-detail"><strong>領域：</strong>數位科技與人文創新</p>
+            <p class="award-detail"><strong>作品名稱：</strong>靜聽藥語節制用AI——社區藥局跨域整合助聽器服務之創新模式結合護理長照、地方經濟與永續發展</p>
           </div>
-          <!-- 若有證明 PDF 放在 assets/，可取消下方註解
-          <a href="assets/award-2026.pdf" target="_blank" rel="noopener noreferrer" class="award-proof">查看證明 ↗</a>
-          -->
         </li>
 
+        <!-- 新增獎項 2 -->
         <li class="award-item">
-          <div class="award-main">
-            <span class="award-year">2025</span>
-            <span class="award-title">生醫知識轉譯與跨領域教學實務專案</span>
-            <span class="award-org">攜手計劃 × 肩膀計畫</span>
+          <div class="award-content">
+            <div class="award-top">
+              <span class="award-year">115 學年</span>
+              <span class="award-badge">籃球亞軍</span>
+              <span class="award-title">大仁科技大學「115學年“仁”者風範運動風氣提升計畫一系列活動II-班際球類競賽」</span>
+            </div>
+            <p class="award-detail"><strong>競賽項目：</strong>班際籃球賽亞軍</p>
           </div>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- 學習歷程 (Student Portfolio + Google Docs) -->
-  <section id="portfolio" class="reveal">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Learning Portfolio</span>
-        <h2 class="section-title">學習歷程</h2>
-        <p class="section-desc">專屬於每位學生的累積學習檔案，請輸入專屬密碼以開啟對應的 Google 文件紀錄。</p>
-      </div>
-
-      <div class="portfolio-box">
-        <!-- 1. 未解鎖時的密碼輸入畫面 -->
-        <div class="portfolio-lock-wrap" id="portfolio-lock-wrap">
-          <div class="lock-icon-circle" aria-hidden="true">🔒</div>
-          <h3 class="portfolio-lock-title">學生專屬檔案查詢</h3>
-          <p class="portfolio-lock-desc">請輸入家長／學生專屬密碼，驗證後即可開啟 Google 文件累積學習日誌。</p>
-
-          <form id="portfolio-form">
-            <div class="pw-form-row">
-              <div class="pw-input-wrap">
-                <input
-                  type="password"
-                  id="student-pw-input"
-                  class="pw-input"
-                  placeholder="請輸入專屬密碼"
-                  required
-                />
-                <button type="button" class="pw-toggle-btn" id="pw-toggle-btn">顯示</button>
-              </div>
-              <button type="submit" class="btn btn-primary">進入檔案</button>
-            </div>
-            <p class="pw-error" id="pw-error" role="alert"></p>
-          </form>
-        </div>
-
-        <!-- 2. 解鎖後的學生檔案與 Google 文件入口 -->
-        <div class="student-unlocked" id="student-unlocked">
-          <div class="student-banner">
-            <div>
-              <span class="student-tag" id="unlocked-subject"></span>
-              <h3 class="student-title" id="unlocked-name"></h3>
-            </div>
-            <button type="button" class="btn btn-outline" id="portfolio-logout-btn">登出 / 切換學生</button>
-          </div>
-
-          <p class="student-note" id="unlocked-note"></p>
-
-          <div class="doc-actions">
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="open-gdoc-btn">
-              開啟 Google 文件學習日誌 ↗
-            </a>
-            <button type="button" class="btn btn-outline" id="toggle-doc-preview-btn">
-              在網頁內直接預覽
-            </button>
-          </div>
-
-          <div class="doc-preview-frame" id="doc-preview-frame">
-            <iframe id="gdoc-iframe" title="學生學習歷程 Google 文件預覽" loading="lazy"></iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 聯絡 (Contact) -->
-  <section id="contact" class="reveal">
+  <section id="contact">
     <div class="container">
       <div class="section-header">
         <span class="section-label">Contact</span>
-        <h2 class="section-title">聯絡</h2>
+        <h2 class="section-title">聯絡方式</h2>
       </div>
 
       <div class="contact-grid">
         <div class="contact-card">
           <div>
-            <div class="contact-label">Gmail 電子信箱</div>
+            <div class="contact-label">📧 Gmail 電子信箱</div>
             <a href="mailto:yunxingzhuang@gmail.com" class="contact-value">yunxingzhuang@gmail.com</a>
           </div>
-          <button type="button" class="btn btn-outline" id="copy-email-btn">複製信箱</button>
+          <button type="button" class="btn btn-outline btn-sm" id="copy-email-btn">複製信箱</button>
         </div>
 
         <div class="contact-card">
           <div>
-            <div class="contact-label">Instagram</div>
+            <div class="contact-label">💬 LINE ID</div>
+            <div class="contact-value">hollo11world</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="copy-line-btn">複製 LINE ID</button>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="contact-label">📸 Instagram</div>
             <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="contact-value">@hi.charleeees</a>
           </div>
-          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="btn btn-outline">前往 IG ↗</a>
+          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">前往 IG ↗</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 資源 (Useful Link) -->
-  <section id="resources" class="reveal" style="border-bottom: none;">
+  <section id="resources" style="border-bottom: none;">
     <div class="container">
       <div class="section-header">
         <span class="section-label">Useful Link</span>
@@ -1617,83 +1771,13 @@
     </div>
   </footer>
 
-  <!-- 【彩蛋】可愛柴犬向量插畫 -->
-  <div class="easter-dog" id="easter-dog" aria-hidden="true">
-    <svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg">
-      <!-- 漂浮小愛心 -->
-      <path class="dog-heart" d="M98 16 C98 12, 92 10, 90 15 C88 10, 82 12, 82 16 C82 21, 90 26, 90 26 C90 26, 98 21, 98 16 Z" fill="#fb7185"/>
-      <g class="dog-bounce-group">
-        <!-- 捲捲尾巴 -->
-        <path class="dog-tail-svg" d="M26 52 C14 48, 12 35, 22 34 C28 33, 30 41, 24 44" fill="none" stroke="#e09145" stroke-width="7" stroke-linecap="round"/>
-        <!-- 後腳 -->
-        <rect class="dog-paw-back" x="30" y="62" width="10" height="18" rx="5" fill="#c97a32"/>
-        <rect x="42" y="63" width="10" height="17" rx="5" fill="#e09145"/>
-        <!-- 身體 -->
-        <rect x="24" y="44" width="56" height="28" rx="14" fill="#e09145"/>
-        <!-- 肚子白色毛毛 -->
-        <path d="M36 68 Q54 73 72 68" fill="none" stroke="#fff7ed" stroke-width="5" stroke-linecap="round"/>
-        <!-- 前腳 -->
-        <rect x="60" y="63" width="10" height="17" rx="5" fill="#c97a32"/>
-        <rect class="dog-paw-front" x="70" y="62" width="10" height="18" rx="5" fill="#e09145"/>
-        <!-- 左耳（後側） -->
-        <polygon points="68,26 73,10 83,24" fill="#c97a32"/>
-        <!-- 圓滾滾頭部 -->
-        <circle cx="84" cy="36" r="20" fill="#e09145"/>
-        <!-- 臉頰與嘴巴白色區塊 -->
-        <ellipse cx="91" cy="42" rx="14" ry="11" fill="#fff7ed"/>
-        <!-- 右耳（前側） -->
-        <polygon points="78,24 85,8 94,23" fill="#e09145"/>
-        <polygon points="81,22 85,12 90,21" fill="#fecdd3"/>
-        <!-- 紅色小項圈 -->
-        <path d="M67 48 Q78 56 88 50" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="83" cy="54" r="3" fill="#fbbf24"/>
-        <!-- 水汪汪大眼睛 + 白色反光 -->
-        <circle cx="88" cy="33" r="3.4" fill="#1e1b18"/>
-        <circle cx="89.2" cy="31.8" r="1.2" fill="#ffffff"/>
-        <!-- 粉紅腮紅 -->
-        <ellipse cx="83" cy="40" rx="4" ry="2.4" fill="#fda4af" opacity="0.8"/>
-        <!-- 黑鼻子 -->
-        <ellipse cx="102" cy="39" rx="3.5" ry="2.6" fill="#1e1b18"/>
-        <!-- 開心微笑嘴巴 -->
-        <path d="M96 44 Q99 47 102 44" fill="none" stroke="#1e1b18" stroke-width="1.8" stroke-linecap="round"/>
-      </g>
-    </svg>
-  </div>
-
   <script>
-    // =========================================================================
-    // 【老師管理區】每位學生的密碼與 Google 文件連結只要寫在這裡即可！
-    // =========================================================================
-    const STUDENT_FILES = [
-      {
-        password: "demo123",
-        studentName: "範例同學 · 學習檔案",
-        subject: "跨領域家教 × AI 學習系統",
-        docUrl: "https://docs.google.com/",
-        note: "每次下課後的課程進度、觀念重點與課後回饋都會即時更新在這份 Google 文件中。"
-      },
-      {
-        password: "chiu2026",
-        studentName: "邱之澤 · 學習檔案",
-        subject: "學科教學週計畫 × 籃球體適能訓練",
-        docUrl: "https://docs.google.com/document/d/1x9FhT9JzjgwL9iHsNYjDUqpL7VsxgiKiPl16a13HqSw/edit?usp=drivesdk",
-        note: "每次下課後的學科進度、閱讀與數學練習重點及體適能訓練紀錄，皆會持續更新於此份 Google 文件中。"
-      }
-      // -----------------------------------------------------------------------
-      // 日後要新增其他學生時，複製下面這段取消註解並修改內容即可：
-      // ,{
-      //   password: "學生專屬密碼",
-      //   studentName: "王同學 · 學習檔案",
-      //   subject: "教學科目",
-      //   docUrl: "貼上 Google 文件共用連結",
-      //   note: "給家長的說明文字"
-      // }
-    ];
-
-    // =========================================================================
-    // 以下為網站互動功能，日常更新不需修改
-    // =========================================================================
     (function () {
+      // ==========================================
+      // 學校歷程密碼設定（可在此直接修改成你的專屬密碼）
+      // ==========================================
+      const PORTFOLIO_PASSWORD = "2026";
+
       // 1. 深色／淺色主題切換與記憶
       const root = document.documentElement;
       const themeToggle = document.getElementById("theme-toggle");
@@ -1753,155 +1837,65 @@
         });
       });
 
-      // 4. 學習歷程密碼解鎖與 Google 文件連結
+      // 4. 學校歷程密碼驗證與解鎖
+      const portfolioLock = document.getElementById("portfolio-lock");
+      const portfolioContent = document.getElementById("portfolio-content");
       const portfolioForm = document.getElementById("portfolio-form");
-      const pwInput = document.getElementById("student-pw-input");
-      const pwToggleBtn = document.getElementById("pw-toggle-btn");
-      const pwError = document.getElementById("pw-error");
-      const lockWrap = document.getElementById("portfolio-lock-wrap");
-      const unlockedWrap = document.getElementById("student-unlocked");
-      const openGdocBtn = document.getElementById("open-gdoc-btn");
-      const togglePreviewBtn = document.getElementById("toggle-doc-preview-btn");
-      const previewFrameBox = document.getElementById("doc-preview-frame");
-      const gdocIframe = document.getElementById("gdoc-iframe");
+      const portfolioInput = document.getElementById("portfolio-password");
+      const portfolioError = document.getElementById("portfolio-error");
+      const portfolioRelock = document.getElementById("portfolio-relock");
 
-      if (pwToggleBtn) {
-        pwToggleBtn.addEventListener("click", function () {
-          const isHidden = pwInput.type === "password";
-          pwInput.type = isHidden ? "text" : "password";
-          pwToggleBtn.textContent = isHidden ? "隱藏" : "顯示";
-        });
+      function unlockPortfolio() {
+        portfolioLock.style.display = "none";
+        portfolioContent.classList.add("is-visible");
+        portfolioError.style.display = "none";
       }
 
-      function toEmbedUrl(url) {
-        if (!url) return "";
-        return url.replace(/\/edit(\?.*)?$/, "/preview");
-      }
-
-      function showStudentFile(student) {
-        document.getElementById("unlocked-subject").textContent = student.subject || "專屬學習檔案";
-        document.getElementById("unlocked-name").textContent = student.studentName;
-        document.getElementById("unlocked-note").textContent = student.note || "";
-        openGdocBtn.href = student.docUrl;
-        gdocIframe.src = "";
-        previewFrameBox.classList.remove("is-open");
-        togglePreviewBtn.textContent = "在網頁內直接預覽";
-
-        lockWrap.style.display = "none";
-        unlockedWrap.classList.add("is-active");
-        pwError.textContent = "";
+      if (sessionStorage.getItem("portfolio-unlocked") === "true") {
+        unlockPortfolio();
       }
 
       if (portfolioForm) {
         portfolioForm.addEventListener("submit", function (e) {
           e.preventDefault();
-          const entered = pwInput.value.trim();
-          const matched = STUDENT_FILES.find(item => item.password === entered);
-
-          if (matched) {
-            pwInput.value = "";
-            sessionStorage.setItem("unlocked-student-pw", matched.password);
-            showStudentFile(matched);
+          if (portfolioInput.value.trim() === PORTFOLIO_PASSWORD) {
+            sessionStorage.setItem("portfolio-unlocked", "true");
+            unlockPortfolio();
+            portfolioInput.value = "";
           } else {
-            pwError.textContent = "密碼不正確，請重新確認後再試。";
+            portfolioError.style.display = "block";
           }
         });
       }
 
-      if (togglePreviewBtn) {
-        togglePreviewBtn.addEventListener("click", function () {
-          const isOpen = previewFrameBox.classList.toggle("is-open");
-          if (isOpen) {
-            if (!gdocIframe.src || gdocIframe.src === window.location.href) {
-              gdocIframe.src = toEmbedUrl(openGdocBtn.href);
-            }
-            togglePreviewBtn.textContent = "收起網頁預覽";
-          } else {
-            togglePreviewBtn.textContent = "在網頁內直接預覽";
-          }
+      if (portfolioRelock) {
+        portfolioRelock.addEventListener("click", function () {
+          sessionStorage.removeItem("portfolio-unlocked");
+          portfolioContent.classList.remove("is-visible");
+          portfolioLock.style.display = "block";
         });
       }
 
-      const logoutBtn = document.getElementById("portfolio-logout-btn");
-      if (logoutBtn) {
-        logoutBtn.addEventListener("click", function () {
-          sessionStorage.removeItem("unlocked-student-pw");
-          gdocIframe.src = "";
-          previewFrameBox.classList.remove("is-open");
-          unlockedWrap.classList.remove("is-active");
-          lockWrap.style.display = "block";
-        });
-      }
-
-      const savedPw = sessionStorage.getItem("unlocked-student-pw");
-      if (savedPw) {
-        const found = STUDENT_FILES.find(item => item.password === savedPw);
-        if (found) showStudentFile(found);
-      }
-
-      // 5. 一鍵複製 Gmail
-      const copyBtn = document.getElementById("copy-email-btn");
-      if (copyBtn) {
-        copyBtn.addEventListener("click", function () {
-          navigator.clipboard.writeText("yunxingzhuang@gmail.com").then(function () {
-            const originalText = copyBtn.textContent;
-            copyBtn.textContent = "已複製";
+      // 5. 一鍵複製信箱與 LINE ID
+      function bindCopyButton(btnId, textToCopy) {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          navigator.clipboard.writeText(textToCopy).then(function () {
+            const originalText = btn.textContent;
+            btn.textContent = "已複製 ✓";
             setTimeout(function () {
-              copyBtn.textContent = originalText;
+              btn.textContent = originalText;
             }, 1800);
           });
         });
       }
 
-      // 6. 區塊捲動漸顯動畫
-      const reveals = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08 });
-        reveals.forEach(el => observer.observe(el));
-      } else {
-        reveals.forEach(el => el.classList.add("is-visible"));
-      }
+      bindCopyButton("copy-email-btn", "yunxingzhuang@gmail.com");
+      bindCopyButton("copy-line-btn", "hollo11world");
 
-      // 7. 自動更新頁尾年份
+      // 6. 自動更新頁尾年份
       document.getElementById("current-year").textContent = new Date().getFullYear();
-
-      // 8. 【彩蛋】閒置 8 秒後可愛柴犬小跑步經過
-      const dog = document.getElementById("easter-dog");
-      const IDLE_DELAY = 8000;
-      let idleTimer = null;
-      let running = false;
-
-      function runDog() {
-        if (running || !dog) return;
-        running = true;
-        dog.classList.add("is-running");
-
-        dog.addEventListener("animationend", function handler() {
-          dog.classList.remove("is-running");
-          running = false;
-          dog.removeEventListener("animationend", handler);
-          resetIdleTimer();
-        });
-      }
-
-      function resetIdleTimer() {
-        clearTimeout(idleTimer);
-        if (running) return;
-        idleTimer = setTimeout(runDog, IDLE_DELAY);
-      }
-
-      ["mousemove", "mousedown", "keydown", "scroll", "touchstart", "wheel"].forEach(function (evt) {
-        window.addEventListener(evt, resetIdleTimer, { passive: true });
-      });
-
-      resetIdleTimer();
     })();
   </script>
 </body>
