@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     /* =========================================
-1. 主題變數與基礎設定 (Figma 現代編輯風)
+       1. 主題變數與基礎設定 (Figma 現代編輯風)
        ========================================= */
     :root {
       --bg-primary: #fbfcfd;
@@ -140,7 +140,7 @@
     }
 
     /* =========================================
-2. 導覽列 (Navbar) & 活潑字體標誌
+       2. 導覽列 (Navbar) & 下拉分支選單
        ========================================= */
     .navbar {
       position: sticky;
@@ -210,6 +210,40 @@
       background: var(--accent-soft);
     }
 
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 150px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: var(--shadow);
+      list-style: none;
+      z-index: 120;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-dropdown-menu a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
     .nav-actions {
       display: flex;
       align-items: center;
@@ -245,7 +279,7 @@
     }
 
     /* =========================================
-3. Hero 區塊 (Figma 現代編輯 + 活潑主標)
+       3. Hero 區塊 (Figma 現代編輯 + 活潑主標)
        ========================================= */
     .hero {
       padding: 104px 0 92px;
@@ -381,7 +415,7 @@
     }
 
     /* =========================================
-4. 關於 (Profile & 完整履歷 Bento Grid)
+       4. 關於我 & 關於工作室 (Bento Grid)
        ========================================= */
     .profile-card {
       display: grid;
@@ -448,7 +482,6 @@
       font-weight: 600;
     }
 
-    /* Bento Grid 履歷細節區 */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -567,7 +600,6 @@
       font-weight: 800;
     }
 
-    /* 提供服務子卡片 */
     .services-subgrid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -599,8 +631,14 @@
       color: var(--text-secondary);
     }
 
+    .about-studio-divider {
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
     /* =========================================
-5. 團隊 (Members - 2x2 對稱排列)
+       5. 團隊 (Members - 2x2 對稱排列)
        ========================================= */
     @keyframes techFlow {
       0% { background-position: 0% 50%; }
@@ -738,7 +776,7 @@
     }
 
     /* =========================================
-6. 專案 (Projects)
+       6. 專案 (Projects)
        ========================================= */
     .project-thesis {
       background: var(--bg-card);
@@ -884,7 +922,7 @@
     }
 
     /* =========================================
-7. 學習歷程 (Learning Record)
+       7. 學習歷程 (一對一專屬密碼分流 + 多超連結)
        ========================================= */
     .lock-box {
       max-width: 520px;
@@ -1043,7 +1081,7 @@
     }
 
     /* =========================================
-8. 榮譽 (Awards)
+       8. 榮譽 (Awards + 競賽圖片與個資備註)
        ========================================= */
     .award-list {
       list-style: none;
@@ -1068,6 +1106,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      width: 100%;
     }
 
     .award-top {
@@ -1107,8 +1146,28 @@
       color: var(--text-secondary);
     }
 
+    .award-photo {
+      margin-top: 12px;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .award-privacy-note {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
     /* =========================================
-9. 聯絡 (Contact) & 10. 資源 (Useful Links)
+       9. 聯絡 (Contact) & 10. 資源 (Useful Links)
        ========================================= */
     .contact-grid {
       display: grid;
@@ -1192,7 +1251,7 @@
     }
 
     /* =========================================
-11. 閒置 8 秒純 CSS 可愛柴犬彩蛋
+       11. 閒置 8 秒純 CSS 可愛柴犬彩蛋
        ========================================= */
     .shiba-peek {
       position: fixed;
@@ -1231,7 +1290,7 @@
     }
 
     /* =========================================
-12. 手機版單列響應式設計 (<= 768px)
+       12. 手機版單列響應式設計 (<= 768px)
        ========================================= */
     @media (max-width: 768px) {
       .menu-btn {
@@ -1254,6 +1313,16 @@
 
       .nav-links.is-open {
         display: flex;
+      }
+
+      .nav-dropdown-menu {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        padding: 4px 0 4px 16px;
       }
 
       .hero {
@@ -1341,7 +1410,13 @@
 
       <ul class="nav-links" id="nav-links">
         <li><a href="#home">首頁</a></li>
-        <li><a href="#about">關於</a></li>
+        <li class="nav-dropdown">
+          <a href="#about">關於 ▾</a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="#about-me">關於我</a></li>
+            <li><a href="#about-studio">關於工作室</a></li>
+          </ul>
+        </li>
         <li><a href="#team">團隊</a></li>
         <li><a href="#projects">專案</a></li>
         <li><a href="#portfolio">學習歷程</a></li>
@@ -1372,17 +1447,19 @@
       <h1><span class="playful-title">應手建圍</span>工作室</h1>
       <p class="hero-subtitle">跨領域整合服務——讓科技走出高塔，溫暖且務實地服務每一個人</p>
       <div class="cta-group">
-        <a href="#about" class="btn btn-primary">認識莊云行</a>
+        <a href="#about-me" class="btn btn-primary">認識莊云行</a>
+        <a href="#about-studio" class="btn btn-outline">認識工作室</a>
         <a href="#projects" class="btn btn-outline">探索專案</a>
         <a href="#contact" class="btn btn-outline">聯絡合作</a>
       </div>
     </div>
   </section>
 
-  <!-- 關於 (Profile + 完整個人背景與服務項目) -->
+  <!-- 關於 (關於我 + 關於工作室) -->
   <section id="about">
     <div class="container">
-      <div class="section-header">
+      <!-- 分支 1：關於我 -->
+      <div class="section-header" id="about-me">
         <span class="section-label">Profile</span>
         <h2 class="section-title">關於我</h2>
       </div>
@@ -1483,11 +1560,11 @@
           </div>
         </article>
 
-        <!-- 6. 提供服務 -->
+        <!-- 6. 個人提供服務 -->
         <article class="bento-card col-12">
           <div class="bento-header">
             <span class="bento-icon">🛠️</span>
-            <h3 class="bento-title">提供服務</h3>
+            <h3 class="bento-title">個人專長與服務</h3>
           </div>
           <div class="services-subgrid">
             <div class="service-box">
@@ -1515,13 +1592,54 @@
             </div>
 
             <div class="service-box">
-              <h4>🧭 其他服務（策略與專案整合）</h4>
+              <h4>🧭 策略與專案整合</h4>
               <p>只提供有效且負責的策略：會先評估一件事現在做是否划算，不符合期望的直接說明。整合的意思是，沒有人可以說「那不是我負責的」，透過負責任地安排計畫讓團隊發揮專長，完成委派任務。</p>
             </div>
           </div>
         </article>
 
       </div>
+
+      <!-- 分支 2：關於工作室 -->
+      <div id="about-studio" class="about-studio-divider">
+        <div class="section-header">
+          <span class="section-label">About Studio</span>
+          <h2 class="section-title">關於工作室</h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- 工作室核心理念 -->
+          <article class="bento-card col-12">
+            <div class="bento-header">
+              <span class="bento-icon">🏛️</span>
+              <h3 class="bento-title">建圍理念與服務承諾</h3>
+            </div>
+            <div class="story-text">
+              <p>我們只提供有效且負責任的方案，會先評估一件事目標和預期結果；團隊若無力承攬或分析不符合期望會直接說明。</p>
+              <p class="highlight-quote">建圍工作室的理念是，「建」造「圍」繞需求的服務；整合的意思是沒有人可以說「那不是我負責的」，透過負責任地安排計畫借重每個人的專長，跨領域完成各類委託。</p>
+            </div>
+          </article>
+
+          <!-- 本工作室提供服務 -->
+          <article class="bento-card col-12">
+            <div class="bento-header">
+              <span class="bento-icon">✨</span>
+              <h3 class="bento-title">本工作室提供以下服務</h3>
+            </div>
+            <div class="cert-grid">
+              <div class="cert-item"><span class="cert-check">✓</span>各類學科教學</div>
+              <div class="cert-item"><span class="cert-check">✓</span>接案派遣</div>
+              <div class="cert-item"><span class="cert-check">✓</span>健身指導</div>
+              <div class="cert-item"><span class="cert-check">✓</span>網頁架設</div>
+              <div class="cert-item"><span class="cert-check">✓</span>各種跨領域合作交流</div>
+              <div class="cert-item"><span class="cert-check">✓</span>地方創生和產業互助</div>
+              <div class="cert-item"><span class="cert-check">✓</span>策略與專案整合</div>
+              <div class="cert-item"><span class="cert-check">✓</span>各式各樣客製化服務</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -1773,7 +1891,54 @@
             <p class="award-detail"><strong>競賽項目：</strong>班際籃球賽亞軍</p>
           </div>
         </li>
+
+        <li class="award-item">
+          <div class="award-content">
+            <div class="award-top">
+              <span class="award-year">全國競賽</span>
+              <span class="award-badge">全國特優</span>
+              <span class="award-title">全國高級中等學校小論文寫作比賽</span>
+            </div>
+            <p class="award-detail"><strong>作品：</strong>高中學生對新冠肺炎突破性感染的認知與探討－莊云行</p>
+            <img
+              src="assets/競賽1.jpg"
+              alt="全國高級中等學校小論文寫作比賽獲獎證明"
+              class="award-photo"
+              onerror="this.style.display='none';"
+            />
+          </div>
+        </li>
+
+        <li class="award-item">
+          <div class="award-content">
+            <div class="award-top">
+              <span class="award-year">全國競賽</span>
+              <span class="award-badge">全國特優</span>
+              <span class="award-title">全國高級中等學校閱讀心得寫作比賽</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="award-item">
+          <div class="award-content">
+            <div class="award-top">
+              <span class="award-year">教育部競賽</span>
+              <span class="award-badge">全國高中職組第一名</span>
+              <span class="award-title">教育部校園實施動物保護教育活動：「用寵愛記錄生命篇章」校園動物故事競賽</span>
+            </div>
+            <img
+              src="assets/競賽2.jpg"
+              alt="教育部校園動物故事競賽第一名獲獎證明"
+              class="award-photo"
+              onerror="this.style.display='none';"
+            />
+          </div>
+        </li>
       </ul>
+
+      <p class="award-privacy-note">
+        備註：為保障團隊成員個資，詳細獲獎資訊證明有需要請聯絡我們索取
+      </p>
     </div>
   </section>
 
