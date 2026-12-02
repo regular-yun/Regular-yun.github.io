@@ -600,11 +600,22 @@
     }
 
     /* =========================================
-       5. 團隊 (Members)
+       5. 團隊 (Members - 2x2 對稱排列)
        ========================================= */
+    @keyframes techFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 22px;
     }
 
@@ -644,13 +655,81 @@
       font-size: 0.85rem;
       color: var(--accent);
       font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .dynamic-coding-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: "Plus Jakarta Sans", monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #0d9488, #0284c7, #8b5cf6, #0d9488);
+      background-size: 250% 250%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      border: 1px solid rgba(13, 148, 136, 0.35);
+      animation: techFlow 4s ease infinite;
       margin-bottom: 12px;
+    }
+
+    .dynamic-coding-badge::after {
+      content: "_";
+      -webkit-text-fill-color: var(--accent);
+      animation: cursorBlink 1s step-end infinite;
     }
 
     .member-quote {
       font-size: 0.92rem;
       color: var(--text-secondary);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .member-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .member-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-tag);
+      color: var(--text-secondary);
+    }
+
+    .member-honors {
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .member-honors strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+    }
+
+    .member-honors ul {
+      padding-left: 16px;
+      margin: 0;
+    }
+
+    .member-honors li {
+      margin-bottom: 2px;
     }
 
     .member-link {
@@ -659,7 +738,7 @@
     }
 
     /* =========================================
-       6. 專案 (Projects - 已隱藏支線字樣)
+       6. 專案 (Projects)
        ========================================= */
     .project-thesis {
       background: var(--bg-card);
@@ -789,268 +868,52 @@
       margin-bottom: 0;
     }
 
-   <!-- 團隊 (Members) -->
-  <section id="team">
-    <style>
-      @keyframes techFlow {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-      }
-      @keyframes cursorBlink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
-      }
-      .dynamic-coding-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        font-family: "Plus Jakarta Sans", monospace;
-        font-size: 0.8rem;
-        font-weight: 800;
-        padding: 3px 10px;
-        border-radius: 999px;
-        background: linear-gradient(120deg, #0d9488, #0284c7, #8b5cf6, #0d9488);
-        background-size: 250% 250%;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        border: 1px solid rgba(13, 148, 136, 0.35);
-        animation: techFlow 4s ease infinite;
-        margin-bottom: 10px;
-      }
-      .dynamic-coding-badge::after {
-        content: "_";
-        -webkit-text-fill-color: var(--accent);
-        animation: cursorBlink 1s step-end infinite;
-      }
-      .member-tags {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 6px;
-        margin-bottom: 14px;
-      }
-      .member-tag {
-        font-size: 0.76rem;
-        font-weight: 600;
-        padding: 3px 9px;
-        border-radius: 999px;
-        background: var(--bg-tag);
-        color: var(--text-secondary);
-      }
-      .member-honors {
-        text-align: left;
-        background: var(--bg-subtle);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 10px 14px;
-        margin-bottom: 14px;
-        font-size: 0.8rem;
-        color: var(--text-secondary);
-      }
-      .member-honors strong {
-        display: block;
-        color: var(--accent);
-        margin-bottom: 4px;
-        font-size: 0.82rem;
-      }
-      .member-honors ul {
-        padding-left: 16px;
-        margin: 0;
-      }
-      .member-honors li {
-        margin-bottom: 2px;
-      }
-    </style>
+    .detail-block h4 {
+      color: var(--text-primary);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
 
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Members</span>
-        <h2 class="section-title">團隊</h2>
-      </div>
+    .detail-list {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
 
-      <div class="team-grid">
-        <article class="member-card">
-          <img
-            src="assets/1790747903462.jpg"
-            alt="莊云行照片"
-            class="member-photo"
-            style="object-position: center 25%;"
-            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
-          />
-          <h3 class="member-name">莊云行</h3>
-          <p class="member-role">創辦人 / 臨床藥學・家教・健身・AI</p>
-          <p class="member-quote">以實證科學為核心，打造兼具溫度與效率的跨領域解決方案。</p>
-          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="member-link">個人頁面 ↗</a>
-        </article>
+    .detail-list li {
+      margin-bottom: 4px;
+    }
 
-        <article class="member-card">
-          <img
-            src="assets/小唐.jpg"
-            alt="楊巧薇照片"
-            class="member-photo"
-            style="object-position: center 45%;"
-            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
-          />
-          <h3 class="member-name">楊巧薇</h3>
-          <p class="member-role">AI 領域・數位科技領域工程師</p>
-          <div class="dynamic-coding-badge">&lt;Python / Web Coding / AI Tech /&gt;</div>
-          <p class="member-quote">
-            就讀應用外語暨智慧商務系，斜槓零售門市與傳產實務，具備良好溝通協調力。以親切細心的態度協助網站升級、技術支援與日常軟硬體數位操作需求。
-          </p>
-          <div class="member-tags">
-            <span class="member-tag">Python 程式編程</span>
-            <span class="member-tag">網頁美工與架構</span>
-            <span class="member-tag">HTML 外接互動整合</span>
-            <span class="member-tag">數位工具應用</span>
-          </div>
-          <div class="member-honors">
-            <strong>🏅 榮譽與獎學金</strong>
-            <ul>
-              <li>115 品學兼優助學金</li>
-              <li>114 陽光青年真善美獎學金</li>
-              <li>114 學年度入學深耕園區獎學金</li>
-            </ul>
-          </div>
-          <a href="#contact" class="member-link">技術合作聯繫 →</a>
-        </article>
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 12px;
+      background: #000;
+    }
 
-        <article class="member-card">
-          <img
-            src="assets/member-2.jpg"
-            alt="職能治療合作夥伴照片"
-            class="member-photo"
-            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
-          />
-          <h3 class="member-name">職能治療夥伴</h3>
-          <p class="member-role">職能治療・生活功能重建顧問</p>
-          <p class="member-quote">從日常活動分析出發，協助不同年齡層找回自主生活能力。</p>
-          <a href="#contact" class="member-link">合作聯繫 →</a>
-        </article>
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
 
-        <article class="member-card">
-          <img
-            src="assets/member-3.jpg"
-            alt="護理長照合作夥伴照片"
-            class="member-photo"
-            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
-          />
-          <h3 class="member-name">護理長照夥伴</h3>
-          <p class="member-role">臨床護理・長期照護與衛教</p>
-          <p class="member-quote">串聯居家照護與家庭支持系統，讓專業照護走進日常生活。</p>
-          <a href="#contact" class="member-link">合作聯繫 →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-        background: var(--bg-tag);
-        color: var(--text-secondary);
-      }
-      .member-honors {
-        text-align: left;
-        background: var(--bg-subtle);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 10px 14px;
-        margin-bottom: 14px;
-        font-size: 0.8rem;
-        color: var(--text-secondary);
-      }
-      .member-honors strong {
-        display: block;
-        color: var(--accent);
-        margin-bottom: 4px;
-        font-size: 0.82rem;
-      }
-      .member-honors ul {
-        padding-left: 16px;
-        margin: 0;
-      }
-      .member-honors li {
-        margin-bottom: 2px;
-      }
-    </style>
-
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Members</span>
-        <h2 class="section-title">團隊</h2>
-      </div>
-
-      <div class="team-grid">
-        <article class="member-card">
-          <img
-            src="assets/1790747903462.jpg"
-            alt="莊云行照片"
-            class="member-photo"
-            style="object-position: center 25%;"
-            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
-          />
-          <h3 class="member-name">莊云行</h3>
-          <p class="member-role">創辦人 / 臨床藥學・家教・健身・AI</p>
-          <p class="member-quote">以實證科學為核心，打造兼具溫度與效率的跨領域解決方案。</p>
-          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="member-link">個人頁面 ↗</a>
-        </article>
-
-        <article class="member-card">
-          <img
-            src="assets/小唐.jpg"
-            alt="楊巧薇照片"
-            class="member-photo"
-            style="object-position: center 45%;"
-            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
-          />
-          <h3 class="member-name">楊巧薇</h3>
-          <p class="member-role">AI 領域・數位科技領域工程師</p>
-          <div class="dynamic-coding-badge">&lt;Python / Web Coding / AI Tech /&gt;</div>
-          <p class="member-quote">
-            就讀應用外語暨智慧商務系，斜槓零售門市與傳產實務，具備良好溝通協調力。以親切細心的態度協助網站升級、技術支援與日常軟硬體數位操作需求。
-          </p>
-          <div class="member-tags">
-            <span class="member-tag">Python 程式編程</span>
-            <span class="member-tag">網頁美工與架構</span>
-            <span class="member-tag">HTML 外接互動整合</span>
-            <span class="member-tag">數位工具應用</span>
-          </div>
-          <div class="member-honors">
-            <strong>🏅 榮譽與獎學金</strong>
-            <ul>
-              <li>115 品學兼優助學金</li>
-              <li>114 陽光青年真善美獎學金</li>
-              <li>114 學年度入學深耕園區獎學金</li>
-            </ul>
-          </div>
-          <a href="#contact" class="member-link">技術合作聯繫 →</a>
-        </article>
-
-        <article class="member-card">
-          <img
-            src="assets/member-2.jpg"
-            alt="職能治療合作夥伴照片"
-            class="member-photo"
-            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
-          />
-          <h3 class="member-name">職能治療夥伴</h3>
-          <p class="member-role">職能治療・生活功能重建顧問</p>
-          <p class="member-quote">從日常活動分析出發，協助不同年齡層找回自主生活能力。</p>
-          <a href="#contact" class="member-link">合作聯繫 →</a>
-        </article>
-
-        <article class="member-card">
-          <img
-            src="assets/member-3.jpg"
-            alt="護理長照合作夥伴照片"
-            class="member-photo"
-            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
-          />
-          <h3 class="member-name">護理長照夥伴</h3>
-          <p class="member-role">臨床護理・長期照護與衛教</p>
-          <p class="member-quote">串聯居家照護與家庭支持系統，讓專業照護走進日常生活。</p>
-          <a href="#contact" class="member-link">合作聯繫 →</a>
-        </article>
-      </div>
-    </div>
-  </section>
+    /* =========================================
+       7. 學習歷程 (Learning Record)
+       ========================================= */
+    .lock-box {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
       box-shadow: var(--shadow);
     }
 
@@ -1699,6 +1562,37 @@
           <p class="member-role">創辦人 / 臨床藥學・家教・健身・AI</p>
           <p class="member-quote">以實證科學為核心，打造兼具溫度與效率的跨領域解決方案。</p>
           <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="member-link">個人頁面 ↗</a>
+        </article>
+
+        <article class="member-card">
+          <img
+            src="assets/小唐.jpg"
+            alt="楊巧薇照片"
+            class="member-photo"
+            style="object-position: center 45%;"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
+          />
+          <h3 class="member-name">楊巧薇</h3>
+          <p class="member-role">AI 領域・數位科技領域工程師</p>
+          <div class="dynamic-coding-badge">&lt;Python / Web Coding / AI Tech /&gt;</div>
+          <p class="member-quote">
+            就讀應用外語暨智慧商務系，斜槓零售門市與傳產實務，具備良好溝通協調力。以親切細心的態度協助網站升級、技術支援與日常軟硬體數位操作需求。
+          </p>
+          <div class="member-tags">
+            <span class="member-tag">Python 程式編程</span>
+            <span class="member-tag">網頁美工與架構</span>
+            <span class="member-tag">HTML 外接互動整合</span>
+            <span class="member-tag">數位工具應用</span>
+          </div>
+          <div class="member-honors">
+            <strong>🏅 榮譽與獎學金</strong>
+            <ul>
+              <li>115 品學兼優助學金</li>
+              <li>114 陽光青年真善美獎學金</li>
+              <li>114 學年度入學深耕園區獎學金</li>
+            </ul>
+          </div>
+          <a href="#contact" class="member-link">技術合作聯繫 →</a>
         </article>
 
         <article class="member-card">
