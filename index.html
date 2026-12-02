@@ -1165,37 +1165,77 @@
     .resource-list {
       list-style: none;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
+      <ul class="award-list">
+        <li class="award-item">
+          <div class="award-content">
+            <div class="award-top">
+              <span class="award-year">115 年度</span>
+              <span class="award-badge">特別獎</span>
+              <span class="award-title">115年度實務專題暨創新創業競賽</span>
+            </div>
+            <p class="award-detail"><strong>領域：</strong>數位科技與人文創新</p>
+            <p class="award-detail"><strong>作品名稱：</strong>靜聽藥語節制用AI——社區藥局跨域整合助聽器服務之創新模式結合護理長照、地方經濟與永續發展</p>
+          </div>
+        </li>
 
-    .resource-item a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px 24px;
-      color: var(--text-primary);
-      box-shadow: var(--shadow-sm);
-      transition: border-color var(--transition), transform var(--transition);
-    }
+        <li class="award-item">
+          <div class="award-content">
+            <div class="award-top">
+              <span class="award-year">115 學年</span>
+              <span class="award-badge">籃球亞軍</span>
+              <span class="award-title">大仁科技大學「115學年“仁”者風範運動風氣提升計畫一系列活動II-班際球類競賽」</span>
+            </div>
+            <p class="award-detail"><strong>競賽項目：</strong>班際籃球賽亞軍</p>
+          </div>
+        </li>
 
-    .resource-item a:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
+        <li class="award-item">
+          <div class="award-content">
+            <div class="award-top">
+              <span class="award-year">全國競賽</span>
+              <span class="award-badge">全國特優</span>
+              <span class="award-title">全國高級中等學校小論文寫作比賽</span>
+            </div>
+            <p class="award-detail"><strong>作品名稱：</strong>高中學生對新冠肺炎突破性感染的認知與探討－莊云行</p>
+            <img
+              src="assets/award-1.jpg"
+              alt="全國高級中等學校小論文寫作比賽全國特優紀錄"
+              class="award-photo"
+              onerror="this.style.display='none';"
+            />
+          </div>
+        </li>
 
-    .resource-name {
-      font-weight: 700;
-      display: block;
-      margin-bottom: 2px;
-    }
+        <li class="award-item">
+          <div class="award-content">
+            <div class="award-top">
+              <span class="award-year">全國競賽</span>
+              <span class="award-badge">全國特優</span>
+              <span class="award-title">全國高級中等學校閱讀心得寫作比賽</span>
+            </div>
+          </div>
+        </li>
 
-    .resource-desc {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
+        <li class="award-item">
+          <div class="award-content">
+            <div class="award-top">
+              <span class="award-year">全國競賽</span>
+              <span class="award-badge">全國高中職組第一名</span>
+              <span class="award-title">教育部校園實施動物保護教育活動：「用寵愛記錄生命篇章」校園動物故事競賽</span>
+            </div>
+            <img
+              src="assets/award-2.jpg"
+              alt="教育部校園動物故事競賽全國高中職組第一名紀錄"
+              class="award-photo"
+              onerror="this.style.display='none';"
+            />
+          </div>
+        </li>
+      </ul>
+
+      <p class="award-privacy-note">
+        備註：為保障團隊成員個資，詳細獲獎資訊證明有需要請聯絡我們索取。
+      </p>
     }
 
     .resource-arrow {
