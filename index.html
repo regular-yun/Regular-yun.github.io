@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     /* =========================================
-       1. 主題變數與基礎設定 (Figma 現代編輯風)
+1. 主題變數與基礎設定 (Figma 現代編輯風)
        ========================================= */
     :root {
       --bg-primary: #fbfcfd;
@@ -140,7 +140,7 @@
     }
 
     /* =========================================
-       2. 導覽列 (Navbar) & 下拉分支選單
+2. 導覽列 (Navbar) & 下拉分支選單
        ========================================= */
     .navbar {
       position: sticky;
@@ -279,14 +279,7 @@
     }
 
     /* =========================================
-       3. Hero 區塊 (Figma 現代編輯 + 活潑主標)
-       ========================================= */
-    /* =========================================
-  /* =========================================
-       3. Hero 區塊（完整整張背景圖・高透明度・每 10 秒循環）
-       ========================================= */
-    /* =========================================
-       3. Hero 區塊（文字在上、完整照片輪播在下・每 10 秒循環）
+3. Hero 區塊（文字在上、完整照片輪播在下・每 10 秒循環）
        ========================================= */
     .hero {
       padding: 96px 0 84px;
@@ -400,7 +393,7 @@
       transform: rotate(-1deg);
     }
 
-    .hero-subtitle.hero-subtitle-group {
+    .hero-subtitle-group {
       margin: 0 auto 36px;
       max-width: 680px;
     }
@@ -485,7 +478,7 @@
     }
 
     /* =========================================
-       4. 關於我 & 關於工作室 (Bento Grid)
+4. 關於我 & 關於工作室 (Bento Grid)
        ========================================= */
     .profile-card {
       display: grid;
@@ -708,7 +701,7 @@
     }
 
     /* =========================================
-       5. 團隊 (Members - 2x2 對稱排列)
+5. 團隊 (Members)
        ========================================= */
     @keyframes techFlow {
       0% { background-position: 0% 50%; }
@@ -844,6 +837,7 @@
       font-size: 0.88rem;
       font-weight: 700;
     }
+
     /* 團隊枝幹分類標題與夥伴履歷卡片 */
     .team-branch {
       margin-bottom: 44px;
@@ -981,10 +975,10 @@
       left: 0;
       color: var(--accent-secondary);
       font-weight: 900;
-    }v
+    }
 
     /* =========================================
-       6. 專案 (Projects)
+6. 專案 (Projects)
        ========================================= */
     .project-thesis {
       background: var(--bg-card);
@@ -1130,7 +1124,7 @@
     }
 
     /* =========================================
-       7. 學習歷程 (一對一專屬密碼分流 + 多超連結)
+7. 學習歷程 (一對一專屬密碼分流 + 多超連結)
        ========================================= */
     .lock-box {
       max-width: 520px;
@@ -1289,7 +1283,7 @@
     }
 
     /* =========================================
-       8. 榮譽 (Awards + 競賽圖片與個資備註)
+8. 榮譽 (Awards + 競賽圖片與個資備註)
        ========================================= */
     .award-list {
       list-style: none;
@@ -1375,7 +1369,7 @@
     }
 
     /* =========================================
-       9. 聯絡 (Contact) & 10. 資源 (Useful Links)
+9. 聯絡 (Contact) & 10. 資源 (Useful Links)
        ========================================= */
     .contact-grid {
       display: grid;
@@ -1459,7 +1453,7 @@
     }
 
     /* =========================================
-       11. 閒置 8 秒純 CSS 可愛柴犬彩蛋
+11. 閒置 8 秒可愛柴犬彩蛋
        ========================================= */
     .shiba-peek {
       position: fixed;
@@ -1498,7 +1492,7 @@
     }
 
     /* =========================================
-       12. 手機版單列響應式設計 (<= 768px)
+12. 手機版單列響應式設計 (<= 768px)
        ========================================= */
     @media (max-width: 768px) {
       .menu-btn {
@@ -1541,8 +1535,12 @@
         font-size: 2.25rem;
       }
 
-      .hero-subtitle {
-        font-size: 1.05rem;
+      .hero-tagline-en {
+        font-size: 1.3rem;
+      }
+
+      .hero-tagline-zh {
+        font-size: 1rem;
       }
 
       .cta-group {
@@ -1646,7 +1644,6 @@
     </div>
   </header>
 
- <!-- Hero 區塊 -->
   <!-- Hero 區塊 -->
   <section id="home" class="hero">
     <div class="container">
@@ -1864,7 +1861,6 @@
   </section>
 
   <!-- 團隊 (Members) -->
- <!-- 團隊 (Members) -->
   <section id="team">
     <div class="container">
       <div class="section-header">
@@ -1875,7 +1871,6 @@
       <!-- 枝幹 1：團隊成員 -->
       <div class="team-branch">
         <div class="branch-header">
-        
           <h3 class="branch-title">團隊成員</h3>
         </div>
 
@@ -1901,12 +1896,30 @@
               src="assets/小唐.jpg"
               alt="楊巧薇照片"
               class="member-photo"
+              style="object-position: center 45%;"
               onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
             />
             <h3 class="member-name">楊巧薇</h3>
-            <p class="member-role">團隊核心成員</p>
-            <p class="member-quote">跨領域專案協作與實務推進，連結專業資源與日常需求。</p>
-            <a href="#contact" class="member-link">合作聯繫 →</a>
+            <p class="member-role">AI 領域・數位科技領域工程師</p>
+            <div class="dynamic-coding-badge">&lt;Python / Web Coding / AI Tech /&gt;</div>
+            <p class="member-quote">
+              就讀應用外語暨智慧商務系，斜槓零售門市與傳產實務，具備良好溝通協調力。以親切細心的態度協助網站升級、技術支援與日常軟硬體數位操作需求。
+            </p>
+            <div class="member-tags">
+              <span class="member-tag">Python 程式編程</span>
+              <span class="member-tag">網頁美工與架構</span>
+              <span class="member-tag">HTML 外接互動整合</span>
+              <span class="member-tag">數位工具應用</span>
+            </div>
+            <div class="member-honors">
+              <strong>🏅 榮譽與獎學金</strong>
+              <ul>
+                <li>115 品學兼優助學金</li>
+                <li>114 陽光青年真善美獎學金</li>
+                <li>114 學年度入學深耕園區獎學金</li>
+              </ul>
+            </div>
+            <a href="#contact" class="member-link">技術合作聯繫 →</a>
           </article>
         </div>
       </div>
@@ -1914,7 +1927,6 @@
       <!-- 枝幹 2：合作夥伴 -->
       <div class="team-branch">
         <div class="branch-header">
-          
           <h3 class="branch-title">合作夥伴</h3>
         </div>
 
@@ -2272,8 +2284,7 @@
     </div>
   </footer>
 
-  <!-- 閒置 8 秒可愛柴犬彩蛋 -->
- <!-- 閒置 8 秒可愛小狗照片彩蛋 -->
+  <!-- 閒置 8 秒可愛小狗照片彩蛋 -->
   <div class="shiba-peek" id="shiba-peek" title="點擊收起小狗">
     <div class="shiba-bubble">汪！需要家教或專案協助嗎？</div>
     <img
