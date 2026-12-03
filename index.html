@@ -1028,7 +1028,7 @@
 
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 22px;
       align-items: start;
     }
@@ -1386,6 +1386,26 @@
       font-size: 0.9rem;
       color: var(--text-muted);
       text-align: center;
+    }
+    .award-sub-block {
+      margin-bottom: 36px;
+    }
+
+    .award-sub-block:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .award-sub-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     /* =========================================
@@ -2048,6 +2068,7 @@
   </section>
 
   <!-- 專案 (Projects) -->
+ <!-- 專案 (Projects) -->
   <section id="projects">
     <div class="container">
       <div class="section-header">
@@ -2057,79 +2078,111 @@
 
       <div class="project-thesis">
         <div class="project-thesis-label">核心主軸</div>
-        <p>結合藥學、職能治療、護理長照、教育、健身與 AI，致力讓科技服務社會的跨領域整合團隊</p>
+        <p>只提供有效且負責的策略：會先評估一件事是否划算，不符合期望會直接說明；跨域整合的意思是，參與成員沒有人可以說「這不是我負責的」，透過負責任的安排讓參與團隊成員發揮專長，完成委派任務。</p>
       </div>
 
       <div class="project-grid">
-        <!-- 卡片 1：理念 -->
+        <!-- 卡片 01：研究資料分析 -->
         <article class="project-card">
           <button type="button" class="project-header" aria-expanded="false">
             <div class="project-header-top">
-              <h3 class="project-title">理念</h3>
+              <h3 class="project-title">研究資料分析</h3>
               <span class="project-toggle-icon" aria-hidden="true">+</span>
             </div>
-            <p class="project-summary">透過教育陪伴與知識架構轉譯，包含「攜手計劃家教」與「肩膀計畫藥學科目」。</p>
             <span class="project-hint">點擊展開詳情</span>
           </button>
 
           <div class="project-details">
             <div class="detail-block">
-              <h4>攜手計劃家教</h4>
-              <p>整合多領域師資與 AI 輔助學習方法，針對學生個別需求建立自主學習系統，降低學習門檻並培養問題拆解能力。</p>
+              <ul class="detail-list">
+                <li>文獻搜尋</li>
+                <li>市長調查研究</li>
+                <li>問題分析</li>
+                <li>顧問服務</li>
+              </ul>
             </div>
             <div class="detail-block">
-              <h4>肩膀計畫藥學科目</h4>
-              <p>以系統化脈絡整理藥理學、藥物化學與臨床藥學核心觀念，協助學弟妹與考生建立清晰的臨床邏輯架構。</p>
+              <p><strong>交付成果：</strong>研究摘要、分析報告、意見諮詢</p>
             </div>
           </div>
         </article>
 
-        <!-- 卡片 2：健身 -->
+        <!-- 卡片 02：專案承攬和商業提案 -->
         <article class="project-card">
           <button type="button" class="project-header" aria-expanded="false">
             <div class="project-header-top">
-              <h3 class="project-title">健身</h3>
+              <h3 class="project-title">專案承攬和商業提案</h3>
               <span class="project-toggle-icon" aria-hidden="true">+</span>
             </div>
-            <p class="project-summary">結合生醫解剖與週期化負荷原則，整理科學化訓練理念與長期實踐記錄。</p>
             <span class="project-hint">點擊展開詳情</span>
           </button>
 
           <div class="project-details">
             <div class="detail-block">
-              <h4>訓練理念</h4>
-              <p>以運動生理學與動作控制為基礎，強調漸進式超負荷、動作張力品質與恢復週期管理，打造可長期維持的體能狀態。</p>
+              <ul class="detail-list">
+                <li>企劃與內容製作</li>
+                <li>短影音製作剪輯</li>
+                <li>美工和產品優化</li>
+                <li>網站架構</li>
+                <li>想法落地執行</li>
+              </ul>
             </div>
             <div class="detail-block">
-              <h4>訓練記錄與影像</h4>
-              <ul class="detail-list">
-                <li>週期化肌力與肌肥大課表追蹤</li>
-                <li>動作力學檢視與體態重組筆記</li>
-              </ul>
+              <p><strong>交付成果：</strong>完整企劃書、實際作品、執行您的想法和創意</p>
             </div>
           </div>
         </article>
 
-        <!-- 卡片 3：人力媒合 -->
+        <!-- 卡片 03：教育和知識服務 -->
         <article class="project-card">
           <button type="button" class="project-header" aria-expanded="false">
             <div class="project-header-top">
-              <h3 class="project-title">人力媒合</h3>
+              <h3 class="project-title">教育和知識服務</h3>
               <span class="project-toggle-icon" aria-hidden="true">+</span>
             </div>
-            <p class="project-summary">串聯生醫、教育與數位技術人才，提供精準透明的專業人才轉介與自我介紹。</p>
             <span class="project-hint">點擊展開詳情</span>
           </button>
 
           <div class="project-details">
             <div class="detail-block">
-              <h4>轉介專業人才自我介紹</h4>
-              <p>我們集結具備藥學、職能治療、護理長照、數理家教與 AI 工具開發背景的實務夥伴，依據合作單位或家庭需求進行精準媒合：</p>
               <ul class="detail-list">
-                <li><strong>教育與學科指導：</strong>跨領域家教、學習策略規劃師</li>
-                <li><strong>健康與照護支持：</strong>居家長照諮詢、職能活動設計、體適能指導</li>
-                <li><strong>數位與 AI 導入：</strong>自動化工作流建置、知識庫整理協助</li>
+                <li>學科教學</li>
+                <li>客製化學習</li>
+                <li>教材和課程內容設計</li>
+                <li>學習歷程與後續追蹤記錄</li>
+                <li>健身教學指導</li>
+                <li>競技運動</li>
               </ul>
+            </div>
+            <div class="detail-block">
+              <p><strong>交付成果：</strong>完整教案、主題式且可追蹤進步的課程教學、提升運動表現</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 04：其他內容 -->
+        <article class="project-card">
+          <button type="button" class="project-header" aria-expanded="false">
+            <div class="project-header-top">
+              <h3 class="project-title">其他內容</h3>
+              <span class="project-toggle-icon" aria-hidden="true">+</span>
+            </div>
+            <span class="project-hint">點擊展開詳情</span>
+          </button>
+
+          <div class="project-details">
+            <div class="detail-block">
+              <ul class="detail-list">
+                <li>衛教宣導</li>
+                <li>動物保定</li>
+                <li>活動佈置</li>
+                <li>勞務派遣媒合</li>
+                <li>皇室戰爭代打</li>
+                <li>草本科植物種植</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p><strong>交付成果：</strong>依照您的需求服務</p>
             </div>
           </div>
         </article>
@@ -2182,6 +2235,7 @@
   </section>
 
   <!-- 榮譽 (Awards) -->
+ <!-- 榮譽 (Awards) -->
   <section id="awards">
     <div class="container">
       <div class="section-header">
@@ -2189,80 +2243,89 @@
         <h2 class="section-title">獲獎榮譽</h2>
       </div>
 
-      <ul class="award-list">
-        <li class="award-item">
-          <div class="award-content">
-            <div class="award-top">
-              <span class="award-year">115 年度</span>
-              <span class="award-badge">特別獎</span>
-              <span class="award-title">115年度實務專題暨創新創業競賽</span>
+      <!-- 子區塊一：獎項 -->
+      <div class="award-sub-block">
+        <h3 class="award-sub-title">🏅 獎項</h3>
+        <ul class="award-list">
+          <li class="award-item">
+            <div class="award-content">
+              <div class="award-top">
+                <span class="award-year">115 年度</span>
+                <span class="award-badge">特別獎</span>
+                <span class="award-title">115年度實務專題暨創新創業競賽</span>
+              </div>
+              <p class="award-detail"><strong>領域：</strong>數位科技與人文創新</p>
+              <p class="award-detail"><strong>作品名稱：</strong>靜聽藥語節制用AI——社區藥局跨域整合助聽器服務之創新模式結合護理長照、地方經濟與永續發展</p>
             </div>
-            <p class="award-detail"><strong>領域：</strong>數位科技與人文創新</p>
-            <p class="award-detail"><strong>作品名稱：</strong>靜聽藥語節制用AI——社區藥局跨域整合助聽器服務之創新模式結合護理長照、地方經濟與永續發展</p>
-          </div>
-        </li>
+          </li>
 
-        <li class="award-item">
-          <div class="award-content">
-            <div class="award-top">
-              <span class="award-year">115 學年</span>
-              <span class="award-badge">籃球亞軍</span>
-              <span class="award-title">大仁科技大學「115學年“仁”者風範運動風氣提升計畫一系列活動II-班際球類競賽」</span>
+          <li class="award-item">
+            <div class="award-content">
+              <div class="award-top">
+                <span class="award-year">全國競賽</span>
+                <span class="award-badge">全國特優</span>
+                <span class="award-title">全國高級中等學校小論文寫作比賽</span>
+              </div>
+              <p class="award-detail"><strong>作品：</strong>高中學生對新冠肺炎突破性感染的認知與探討－莊云行</p>
+              <img
+                src="assets/競賽1.jpg"
+                alt="全國高級中等學校小論文寫作比賽獲獎證明"
+                class="award-photo"
+                onerror="this.style.display='none';"
+              />
             </div>
-            <p class="award-detail"><strong>競賽項目：</strong>班際籃球賽亞軍</p>
-          </div>
-        </li>
+          </li>
 
-        <li class="award-item">
-          <div class="award-content">
-            <div class="award-top">
-              <span class="award-year">全國競賽</span>
-              <span class="award-badge">全國特優</span>
-              <span class="award-title">全國高級中等學校小論文寫作比賽</span>
+          <li class="award-item">
+            <div class="award-content">
+              <div class="award-top">
+                <span class="award-year">全國競賽</span>
+                <span class="award-badge">全國特優</span>
+                <span class="award-title">全國高級中等學校閱讀心得寫作比賽</span>
+              </div>
             </div>
-            <p class="award-detail"><strong>作品：</strong>高中學生對新冠肺炎突破性感染的認知與探討－莊云行</p>
-            <img
-              src="assets/競賽1.jpg"
-              alt="全國高級中等學校小論文寫作比賽獲獎證明"
-              class="award-photo"
-              onerror="this.style.display='none';"
-            />
-          </div>
-        </li>
+          </li>
 
-        <li class="award-item">
-          <div class="award-content">
-            <div class="award-top">
-              <span class="award-year">全國競賽</span>
-              <span class="award-badge">全國特優</span>
-              <span class="award-title">全國高級中等學校閱讀心得寫作比賽</span>
+          <li class="award-item">
+            <div class="award-content">
+              <div class="award-top">
+                <span class="award-year">教育部競賽</span>
+                <span class="award-badge">全國高中職組第一名</span>
+                <span class="award-title">教育部校園實施動物保護教育活動：「用寵愛記錄生命篇章」校園動物故事競賽</span>
+              </div>
+              <img
+                src="assets/競賽2.jpg"
+                alt="教育部校園動物故事競賽第一名獲獎證明"
+                class="award-photo"
+                onerror="this.style.display='none';"
+              />
             </div>
-          </div>
-        </li>
+          </li>
+        </ul>
+      </div>
 
-        <li class="award-item">
-          <div class="award-content">
-            <div class="award-top">
-              <span class="award-year">教育部競賽</span>
-              <span class="award-badge">全國高中職組第一名</span>
-              <span class="award-title">教育部校園實施動物保護教育活動：「用寵愛記錄生命篇章」校園動物故事競賽</span>
+      <!-- 子區塊二：合作紀錄 -->
+      <div class="award-sub-block">
+        <h3 class="award-sub-title">🤝 合作紀錄</h3>
+        <ul class="award-list">
+          <li class="award-item">
+            <div class="award-content">
+              <div class="award-top">
+                <span class="award-year">115 學年</span>
+                <span class="award-badge">籃球亞軍</span>
+                <span class="award-title">大仁科技大學「115學年“仁”者風範運動風氣提升計畫一系列活動II-班際球類競賽」</span>
+              </div>
+              <p class="award-detail"><strong>競賽項目：</strong>班際籃球賽亞軍</p>
             </div>
-            <img
-              src="assets/競賽2.jpg"
-              alt="教育部校園動物故事競賽第一名獲獎證明"
-              class="award-photo"
-              onerror="this.style.display='none';"
-            />
-          </div>
-        </li>
-      </ul>
+          </li>
+        </ul>
+      </div>
 
       <p class="award-privacy-note">
         備註：為保障團隊成員個資，詳細獲獎資訊證明有需要請聯絡我們索取
       </p>
     </div>
   </section>
-
   <!-- 聯絡 (Contact) -->
   <section id="contact">
     <div class="container">
