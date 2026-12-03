@@ -2437,26 +2437,44 @@
       // 【老師管理區】每位學生的獨立密碼與多個超連結（Google 文件 / 雲端資料夾）
       // 未來招收新學生，只要複製一組 { ... } 貼進來即可，彼此密碼完全獨立！
       // =========================================================================
-      const STUDENT_FILES = [
-        {
-          password: "chiu2026",
-          studentName: "邱之澤 · 學習檔案",
-          subject: "學科教學週計畫 × 籃球體適能訓練",
-          note: "每次下課後的學科進度、閱讀與數學練習重點及體適能訓練紀錄，皆會持續更新於以下 Google 文件與雲端資料夾中。",
-          links: [
-            {
-              label: "📄 開啟 Google 文件",
-              url: "https://docs.google.com/document/d/1x9FhT9JzjgwL9iHsNYjDUqpL7VsxgiKiPl16a13HqSw/edit?usp=drivesdk",
-              type: "doc"
-            },
-            {
-              label: "📁 開啟雲端資料夾",
-              url: "https://drive.google.com/drive/folders/1z_1PvI9Aqta6Z9xp7Q08A0vsAmQfVXQ6",
-              type: "folder"
-            }
-          ]
-        }
-      ];
+      const STUDENT_FILES = const STUDENT_FILES = [
+     {
+       password: "chiu2026",
+       studentName: "邱之澤 · 學習檔案",
+       subject: "學科教學週計畫 × 籃球體適能訓練",
+       note: "每次下課後的學科進度、閱讀與數學練習重點及體適能訓練紀錄，皆會持續更新於以下 Google 文件與雲端資料夾中。",
+       links: [
+         {
+           label: "📄 開啟 Google 文件",
+           url: "https://docs.google.com/document/d/1x9FhT9JzjgwL9iHsNYjDUqpL7VsxgiKiPl16a13HqSw/edit?usp=drivesdk",
+           type: "doc"
+         },
+         {
+           label: "📁 開啟雲端資料夾",
+           url: "https://drive.google.com/drive/folders/1z_1PvI9Aqta6Z9xp7Q08A0vsAmQfVXQ6",
+           type: "folder"
+         }
+       ]
+     },
+     {
+       password: "baba",
+       studentName: "楊斐雅 · 學習檔案",
+       subject: "專屬學習歷程與相關資源",
+       note: "相關學習資料、雲端資料夾與參考資源連結已整理如下，點擊即可開啟查看。",
+       links: [
+         {
+           label: "📁 開啟雲端資料夾",
+           url: "https://drive.google.com/drive/folders/1Xsq0YpkJrPfLWB6g2vVkGLIerUkCmGXL?usp=sharing",
+           type: "folder"
+         },
+         {
+           label: "🔗 中華民國唐氏症基金會",
+           url: "https://www.rocdown-syndrome.org.tw/",
+           type: "doc"
+         }
+       ]
+     }
+   ];;
 
       // 1. 深色／淺色主題切換與記憶
       const root = document.documentElement;
