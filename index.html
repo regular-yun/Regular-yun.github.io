@@ -339,6 +339,26 @@
         opacity: 0;
       }
     }
+    /* 首頁四大核心卡片網格（沿用 Bento Grid 樣式） */
+    .hero-bento-grid {
+      margin-top: 44px;
+      text-align: left;
+    }
+
+    .hero-bento-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-bento-note {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
 
     .hero-pill {
       display: inline-flex;
@@ -1645,6 +1665,7 @@
   </header>
 
   <!-- Hero 區塊 -->
+<!-- Hero 區塊 -->
   <section id="home" class="hero">
     <div class="container">
       <div class="hero-pill">
@@ -1653,8 +1674,7 @@
       </div>
       <h1><span class="playful-title">應手建圍</span>工作室</h1>
       <div class="hero-subtitle-group">
-        <p class="hero-tagline-en">Build Around Needs. Connect Across Disciplines.</p>
-        <p class="hero-tagline-zh">以需求為中心，以專業為基礎，讓跨領域合作真正產生價值。</p>
+        <p class="hero-tagline-zh">由莊云行和其團隊的跨領域創新研究工作室全方位協助您</p>
       </div>
       <div class="cta-group">
         <a href="#about-me" class="btn btn-primary">認識莊云行</a>
@@ -1668,6 +1688,59 @@
         <img src="assets/背景1.jpg" alt="工作室展示照片 1" class="hero-showcase-slide" />
         <img src="assets/背景2.jpg" alt="工作室展示照片 2" class="hero-showcase-slide" />
         <img src="assets/背景3.jpg" alt="工作室展示照片 3" class="hero-showcase-slide" />
+      </div>
+
+      <!-- 首頁四大核心卡片（Bento Grid 排版） -->
+      <div class="bento-grid hero-bento-grid">
+        <!-- 1. 起源 -->
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon">🌱</span>
+            <h2 class="bento-title">起源</h2>
+          </div>
+          <div class="story-text">
+            <p>因緣際會下創辦了這個平臺。我們曉得萬事都互相效力，讓每個人能得益處。</p>
+          </div>
+        </article>
+
+        <!-- 2. 使命 -->
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon">🎯</span>
+            <h2 class="bento-title">使命</h2>
+          </div>
+          <div class="story-text">
+            <p>科技不應該高高在上，應該服務每一個有需要的人；建圍工作室讓專業知識理論能夠落地，產出實際價值。</p>
+          </div>
+        </article>
+
+        <!-- 3. 願景 -->
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon">🔭</span>
+            <h2 class="bento-title">願景</h2>
+          </div>
+          <div class="story-text">
+            <p>連結人材 學術 產業需求 成為具有研究能力企劃和創新思維的跨越工作室</p>
+          </div>
+        </article>
+
+        <!-- 4. 業務 -->
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon">💼</span>
+            <h2 class="bento-title">業務</h2>
+          </div>
+          <div class="story-text">
+            <ul class="hero-bento-list">
+              <li>研究計畫策略思考</li>
+              <li>跨域整合實務執行</li>
+              <li>數位科技AI應用</li>
+              <li>人文創新地方創生</li>
+            </ul>
+            <p class="hero-bento-note">（詳細資訊請查看project的服務內容）</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
