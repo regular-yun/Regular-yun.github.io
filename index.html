@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-#個人工作室
+個人工作室
 <html lang="zh-Hant" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -283,91 +283,102 @@
        3. Hero 區塊 (Figma 現代編輯 + 活潑主標)
        ========================================= */
     /* =========================================
-   3. Hero 區塊（三張淡化背景圖・每 10 秒循環）
-   ========================================= */
-.hero {
-  position: relative;
-  overflow: hidden;
-  padding: 110px 0 96px;
-  text-align: center;
-  background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 65%);
-}
+  /* =========================================
+       3. Hero 區塊（完整整張背景圖・高透明度・每 10 秒循環）
+       ========================================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 104px;
+      text-align: center;
+      background-color: var(--bg-primary);
+    }
 
-.hero-bg-slider {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
+    .hero-bg-slider {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
 
-.hero-bg-slide {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 0;
-  animation: heroFadeCycle 30s infinite ease-in-out;
-}
+    .hero-bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      animation: heroFadeCycle 30s infinite ease-in-out;
+    }
 
-.hero-bg-slide:nth-child(1) {
-  background-image: url("assets/背景1.jpg");
-  animation-delay: 0s;
-}
+    /* 三張圖片路徑（請確認與 assets/ 內檔名與副檔名完全一致） */
+    .hero-bg-slide:nth-child(1) {
+      background-image: url("assets/背景1.jpg");
+      animation-delay: 0s;
+    }
 
-.hero-bg-slide:nth-child(2) {
-  background-image: url("assets/背景2.jpg");
-  animation-delay: 10s;
-}
+    .hero-bg-slide:nth-child(2) {
+      background-image: url("assets/背景2.jpg");
+      animation-delay: 10s;
+    }
 
-.hero-bg-slide:nth-child(3) {
-  background-image: url("assets/背景3.jpg");
-  animation-delay: 20s;
-}
+    .hero-bg-slide:nth-child(3) {
+      background-image: url("assets/背景3.jpg");
+      animation-delay: 20s;
+    }
 
-/* 淡化遮罩：確保標題與按鈕清晰易讀 */
-.hero-bg-slider::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(255, 255, 255, 0.88) 100%
-  );
-}
+    /* 淡化遮罩：調高照片可見度，同時保留文字對比 */
+    .hero-bg-slider::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(255, 255, 255, 0.52) 100%
+      );
+    }
 
-[data-theme="dark"] .hero-bg-slider::after {
-  background: linear-gradient(
-    180deg,
-    rgba(11, 17, 32, 0.78) 0%,
-    rgba(11, 17, 32, 0.88) 100%
-  );
-}
+    [data-theme="dark"] .hero-bg-slider::after {
+      background: linear-gradient(
+        180deg,
+        rgba(9, 13, 22, 0.45) 0%,
+        rgba(9, 13, 22, 0.62) 100%
+      );
+    }
 
-@keyframes heroFadeCycle {
-  0% {
-    opacity: 0;
-    transform: scale(1.03);
-  }
-  6% {
-    opacity: 1;
-  }
-  33.33% {
-    opacity: 1;
-  }
-  39.33% {
-    opacity: 0;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-  }
-}
+    @keyframes heroFadeCycle {
+      0% {
+        opacity: 0;
+      }
+      6% {
+        opacity: 1;
+      }
+      33.33% {
+        opacity: 1;
+      }
+      39.33% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
 
-.hero .container {
-  position: relative;
-  z-index: 1;
-}
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1,
+    .hero-subtitle {
+      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
+    }
+
+    [data-theme="dark"] .hero h1,
+    [data-theme="dark"] .hero-subtitle {
+      text-shadow: 0 2px 14px rgba(9, 13, 22, 0.95);
+    }
 
     .hero-pill {
       display: inline-flex;
@@ -1654,14 +1665,15 @@
     </div>
   </header>
 
-  <!-- Hero 區塊 -->
+ <!-- Hero 區塊 -->
   <section id="home" class="hero">
+    <div class="hero-bg-slider" aria-hidden="true">
+      <div class="hero-bg-slide"></div>
+      <div class="hero-bg-slide"></div>
+      <div class="hero-bg-slide"></div>
+    </div>
+
     <div class="container">
-      <div class="hero-bg-slider" aria-hidden="true">
-  <div class="hero-bg-slide"></div>
-  <div class="hero-bg-slide"></div>
-  <div class="hero-bg-slide"></div>
-</div>
       <div class="hero-pill">
         <span class="hero-pill-dot"></span>
         <span>實證科學 × 科技平權 × 跨領域實踐</span>
