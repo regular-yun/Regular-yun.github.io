@@ -281,15 +281,92 @@
     /* =========================================
        3. Hero 區塊 (Figma 現代編輯 + 活潑主標)
        ========================================= */
-    .hero {
-      padding: 104px 0 92px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 20% 15%, var(--accent-soft), transparent 45%),
-        radial-gradient(circle at 80% 25%, var(--warm-soft), transparent 45%);
-    }
+    /* =========================================
+   3. Hero 區塊（三張淡化背景圖・每 10 秒循環）
+   ========================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 0 96px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 65%);
+}
+
+.hero-bg-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-bg-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: heroFadeCycle 30s infinite ease-in-out;
+}
+
+.hero-bg-slide:nth-child(1) {
+  background-image: url("assets/背景1.jpg");
+  animation-delay: 0s;
+}
+
+.hero-bg-slide:nth-child(2) {
+  background-image: url("assets/背景2.jpg");
+  animation-delay: 10s;
+}
+
+.hero-bg-slide:nth-child(3) {
+  background-image: url("assets/背景3.jpg");
+  animation-delay: 20s;
+}
+
+/* 淡化遮罩：確保標題與按鈕清晰易讀 */
+.hero-bg-slider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
+}
+
+[data-theme="dark"] .hero-bg-slider::after {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 17, 32, 0.78) 0%,
+    rgba(11, 17, 32, 0.88) 100%
+  );
+}
+
+@keyframes heroFadeCycle {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  6% {
+    opacity: 1;
+  }
+  33.33% {
+    opacity: 1;
+  }
+  39.33% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
 
     .hero-pill {
       display: inline-flex;
