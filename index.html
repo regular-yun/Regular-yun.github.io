@@ -286,65 +286,48 @@
   /* =========================================
        3. Hero 區塊（完整整張背景圖・高透明度・每 10 秒循環）
        ========================================= */
+    /* =========================================
+       3. Hero 區塊（文字在上、完整照片輪播在下・每 10 秒循環）
+       ========================================= */
     .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 120px 0 104px;
+      padding: 96px 0 84px;
       text-align: center;
-      background-color: var(--bg-primary);
+      background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 65%);
     }
 
-    .hero-bg-slider {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
+    .hero-showcase {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      aspect-ratio: 16 / 9;
+      margin: 44px auto 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
 
-    .hero-bg-slide {
+    .hero-showcase-slide {
       position: absolute;
       inset: 0;
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       opacity: 0;
       animation: heroFadeCycle 30s infinite ease-in-out;
     }
 
-    /* 三張圖片路徑（請確認與 assets/ 內檔名與副檔名完全一致） */
-    .hero-bg-slide:nth-child(1) {
-      background-image: url("assets/背景1.jpg");
+    .hero-showcase-slide:nth-child(1) {
       animation-delay: 0s;
     }
 
-    .hero-bg-slide:nth-child(2) {
-      background-image: url("assets/背景2.jpg");
+    .hero-showcase-slide:nth-child(2) {
       animation-delay: 10s;
     }
 
-    .hero-bg-slide:nth-child(3) {
-      background-image: url("assets/背景3.jpg");
+    .hero-showcase-slide:nth-child(3) {
       animation-delay: 20s;
-    }
-
-    /* 淡化遮罩：調高照片可見度，同時保留文字對比 */
-    .hero-bg-slider::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.38) 0%,
-        rgba(255, 255, 255, 0.52) 100%
-      );
-    }
-
-    [data-theme="dark"] .hero-bg-slider::after {
-      background: linear-gradient(
-        180deg,
-        rgba(9, 13, 22, 0.45) 0%,
-        rgba(9, 13, 22, 0.62) 100%
-      );
     }
 
     @keyframes heroFadeCycle {
@@ -363,21 +346,6 @@
       100% {
         opacity: 0;
       }
-    }
-
-    .hero .container {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero h1,
-    .hero-subtitle {
-      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
-    }
-
-    [data-theme="dark"] .hero h1,
-    [data-theme="dark"] .hero-subtitle {
-      text-shadow: 0 2px 14px rgba(9, 13, 22, 0.95);
     }
 
     .hero-pill {
@@ -1666,13 +1634,8 @@
   </header>
 
  <!-- Hero 區塊 -->
+  <!-- Hero 區塊 -->
   <section id="home" class="hero">
-    <div class="hero-bg-slider" aria-hidden="true">
-      <div class="hero-bg-slide"></div>
-      <div class="hero-bg-slide"></div>
-      <div class="hero-bg-slide"></div>
-    </div>
-
     <div class="container">
       <div class="hero-pill">
         <span class="hero-pill-dot"></span>
@@ -1685,6 +1648,13 @@
         <a href="#about-studio" class="btn btn-outline">認識工作室</a>
         <a href="#projects" class="btn btn-outline">探索專案</a>
         <a href="#contact" class="btn btn-outline">聯絡合作</a>
+      </div>
+
+      <!-- 文字下方的完整照片輪播框 -->
+      <div class="hero-showcase">
+        <img src="assets/背景1.jpg" alt="工作室展示照片 1" class="hero-showcase-slide" />
+        <img src="assets/背景2.jpg" alt="工作室展示照片 2" class="hero-showcase-slide" />
+        <img src="assets/背景3.jpg" alt="工作室展示照片 3" class="hero-showcase-slide" />
       </div>
     </div>
   </section>
