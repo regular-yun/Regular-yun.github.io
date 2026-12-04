@@ -1496,17 +1496,121 @@
       color: var(--text-secondary);
     }
 
-    .resource-arrow {
-      color: var(--accent);
-      font-weight: 800;
-      margin-left: 12px;
+    .resource-arrow /* 資源三大分支標題與排版 */
+    .resource-branch {
+      margin-bottom: 44px;
     }
 
-    footer {
-      padding: 36px 0;
-      text-align: center;
-      font-size: 0.88rem;
+    .resource-branch:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 專欄部落格列表與展開閱讀介面 */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .blog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .blog-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .blog-category {
+      color: var(--accent-soft-text);
+      background: var(--accent-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .blog-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .blog-excerpt {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .blog-full-content {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+    }
+
+    .blog-full-content p {
+      margin-bottom: 12px;
+    }
+
+    .blog-card.is-expanded .blog-full-content {
+      display: block;
+    }
+
+    /* 贊助商廣告卡片 */
+    .sponsor-box {
+      background: var(--bg-card);
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sponsor-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--warm-text);
+      background: var(--warm-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .sponsor-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .sponsor-desc {
+      max-width: 580px;
+      margin: 0 auto 20px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
     }
 
     /* =========================================
@@ -1610,6 +1714,7 @@
 
       .profile-card {
         grid-template-columns: 1fr;
+        .blog-grid,
         text-align: center;
         padding: 26px 20px;
       }
@@ -1686,7 +1791,14 @@
         <li><a href="#portfolio">學習歷程</a></li>
         <li><a href="#awards">榮譽</a></li>
         <li><a href="#contact">聯絡</a></li>
-        <li><a href="#resources">資源</a></li>
+       <li class="nav-dropdown">
+          <a href="#resources">資源 ▾</a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="#resource-links">連結</a></li>
+            <li><a href="#resource-blog">專欄</a></li>
+            <li><a href="#resource-sponsors">贊助商廣告</a></li>
+          </ul>
+        </li>
       </ul>
 
       <div class="nav-actions">
@@ -2541,54 +2653,120 @@
   </section>
 
   <!-- 資源 (Useful Link) -->
+  <!-- 資源 (Useful Link / 專欄 / 贊助商廣告) -->
   <section id="resources" style="border-bottom: none;">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Useful Link</span>
+        <span class="section-label">Resources</span>
         <h2 class="section-title">資源</h2>
       </div>
 
-      <ul class="resource-list">
-        <li class="resource-item">
-          <a href="https://www.fda.gov.tw/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <span class="resource-name">衛生福利部食品藥物管理署</span>
-              <span class="resource-desc">藥品許可證、用藥安全與法規查詢資料庫</span>
-            </div>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
+      <!-- 分支一：連結 -->
+      <div class="resource-branch" id="resource-links">
+        <div class="branch-header">
+          <h3 class="branch-title">🔗 連結</h3>
+        </div>
 
-        <li class="resource-item">
-          <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <span class="resource-name">PubMed 實證醫學文獻庫</span>
-              <span class="resource-desc">生醫、藥理與運動科學同儕審查文獻檢索</span>
-            </div>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
+        <ul class="resource-list">
+          <li class="resource-item">
+            <a href="https://www.fda.gov.tw/" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="resource-name">衛生福利部食品藥物管理署</span>
+                <span class="resource-desc">藥品許可證、用藥安全與法規查詢資料庫</span>
+              </div>
+              <span class="resource-arrow">↗</span>
+            </a>
+          </li>
 
-        <li class="resource-item">
-          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer">
-            <div>
-              <span class="resource-name">工作室動態與跨領域筆記</span>
-              <span class="resource-desc">最新家教名額、藥學整理與訓練日常分享</span>
-            </div>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
+          <li class="resource-item">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="resource-name">PubMed 實證醫學文獻庫</span>
+                <span class="resource-desc">生醫、藥理與運動科學同儕審查文獻檢索</span>
+              </div>
+              <span class="resource-arrow">↗</span>
+            </a>
+          </li>
 
-        <li class="resource-item">
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <span class="resource-name">GitHub 開源專案庫</span>
-              <span class="resource-desc">網站原始碼與自動化工具開源維護空間</span>
+          <li class="resource-item">
+            <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="resource-name">工作室動態與跨領域筆記</span>
+                <span class="resource-desc">最新家教名額、藥學整理與訓練日常分享</span>
+              </div>
+              <span class="resource-arrow">↗</span>
+            </a>
+          </li>
+
+          <li class="resource-item">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="resource-name">GitHub 開源專案庫</span>
+                <span class="resource-desc">網站原始碼與自動化工具開源維護空間</span>
+              </div>
+              <span class="resource-arrow">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 分支二：專欄（部落格文章模板） -->
+      <div class="resource-branch" id="resource-blog">
+        <div class="branch-header">
+          <h3 class="branch-title">✍️ 專欄</h3>
+        </div>
+
+        <div class="blog-grid">
+          <!-- 文章模板 1（日後新增文章直接複製此 <article> 區塊） -->
+          <article class="blog-card">
+            <div class="blog-meta">
+              <span class="blog-category">藥學 × 跨領域觀察</span>
+              <span>2026.12.04</span>
             </div>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-      </ul>
+            <h4 class="blog-title">【專欄預告】當臨床藥學遇見 AI：我們如何打造接地氣的社區健康服務</h4>
+            <p class="blog-excerpt">從專題競賽與實務觀察出發，分享我們如何串聯藥局、長照與數位工具，讓專業知識真正走進生活。</p>
+            <button type="button" class="btn btn-outline btn-sm" onclick="const card = this.closest('.blog-card'); const open = card.classList.toggle('is-expanded'); this.textContent = open ? '收起文章 ↑' : '閱讀全文 ↓';">
+              閱讀全文 ↓
+            </button>
+            <div class="blog-full-content">
+              <p>（這裡放你的第一篇文章完整內文，每一個段落用 &lt;p&gt;...&lt;/p&gt; 包起來即可。）</p>
+              <p>未來只要複製這張文章卡片並修改日期、分類、標題與內文，就能持續累積你的個人專欄文章庫。</p>
+            </div>
+          </article>
+
+          <!-- 文章模板 2 -->
+          <article class="blog-card">
+            <div class="blog-meta">
+              <span class="blog-category">學習策略 × 教學隨筆</span>
+              <span>2026.12.04</span>
+            </div>
+            <h4 class="blog-title">【專欄預告】從自學多益到跨科頂標：高效拆解考題的底層邏輯</h4>
+            <p class="blog-excerpt">整理多年教學與重考實戰經驗，談談如何跳脫死背框架，建立真正屬於自己的知識網路。</p>
+            <button type="button" class="btn btn-outline btn-sm" onclick="const card = this.closest('.blog-card'); const open = card.classList.toggle('is-expanded'); this.textContent = open ? '收起文章 ↑' : '閱讀全文 ↓';">
+              閱讀全文 ↓
+            </button>
+            <div class="blog-full-content">
+              <p>（這裡放你的第二篇文章完整內文，點擊按鈕即可在原頁面直接展開閱讀，不需額外開新網頁。）</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 分支三：贊助商廣告 -->
+      <div class="resource-branch" id="resource-sponsors">
+        <div class="branch-header">
+          <h3 class="branch-title">🤝 贊助商廣告</h3>
+        </div>
+
+        <div class="sponsor-box">
+          <span class="sponsor-badge">夥伴招募中 · Coming Soon</span>
+          <h4 class="sponsor-title">敬請期待，也歡迎小額贊助支持青年工作室</h4>
+          <p class="sponsor-desc">
+            我們是一群結合醫藥健康、教育與數位科技的青年跨領域團隊。若您認同我們的理念，歡迎品牌合作洽談或小額贊助，支持我們持續產出優質內容與社會實踐專案！
+          </p>
+          <a href="#contact" class="btn btn-primary btn-sm">洽談贊助與合作 →</a>
+        </div>
+      </div>
     </div>
   </section>
 
