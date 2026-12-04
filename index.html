@@ -418,7 +418,8 @@
       margin: 0 auto 36px;
       max-width: 680px;
     }
-/* 首頁高級英文標語 */
+
+    /* 首頁高級英文標語 */
     .hero-motto-en {
       font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
       font-size: clamp(1.35rem, 2.8vw, 1.85rem);
@@ -426,7 +427,7 @@
       font-style: italic;
       letter-spacing: 0.06em;
       color: var(--text-primary);
-      margin: -18px auto 36px;
+      margin: 18px auto 0;
       padding: 12px 24px;
       max-width: 720px;
       display: inline-block;
@@ -434,6 +435,7 @@
       border-bottom: 1px solid var(--border);
       line-height: 1.4;
     }
+
     .hero-tagline-en {
       font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
       font-size: 1.55rem;
@@ -1496,7 +1498,13 @@
       color: var(--text-secondary);
     }
 
-    .resource-arrow /* 資源三大分支標題與排版 */
+    .resource-arrow {
+      color: var(--accent);
+      font-weight: 800;
+      margin-left: 12px;
+    }
+
+    /* 資源三大分支標題與排版 */
     .resource-branch {
       margin-bottom: 44px;
     }
@@ -1613,6 +1621,13 @@
       color: var(--text-secondary);
     }
 
+    footer {
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
     /* =========================================
        11. 閒置 8 秒可愛柴犬彩蛋
        ========================================= */
@@ -1714,7 +1729,6 @@
 
       .profile-card {
         grid-template-columns: 1fr;
-        .blog-grid,
         text-align: center;
         padding: 26px 20px;
       }
@@ -1747,7 +1761,8 @@
       .member-grid-2,
       .project-grid,
       .contact-grid,
-      .resource-list {
+      .resource-list,
+      .blog-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1791,7 +1806,7 @@
         <li><a href="#portfolio">學習歷程</a></li>
         <li><a href="#awards">榮譽</a></li>
         <li><a href="#contact">聯絡</a></li>
-       <li class="nav-dropdown">
+        <li class="nav-dropdown">
           <a href="#resources">資源 ▾</a>
           <ul class="nav-dropdown-menu">
             <li><a href="#resource-links">連結</a></li>
@@ -1818,12 +1833,12 @@
     <div class="container">
       <div class="hero-pill">
         <span class="hero-pill-dot"></span>
-        <span>得心應手 ×圍繞需求 × 跨領域實踐</span>
+        <span>得心應手 × 圍繞需求 × 跨領域實踐</span>
       </div>
       <h1><span class="playful-title">應手建圍</span>工作室</h1>
       <div class="hero-subtitle-group">
-        <p class="hero-subtitle">由莊云行和其團隊的跨領域創新研究工作室全方位協助您</p>
-      <p class="hero-motto-en">Build Around Needs. Connect Across Disciplines.</p>
+        <p class="hero-tagline-zh">由莊云行和其團隊的跨領域創新研究工作室全方位協助您</p>
+        <p class="hero-motto-en">Build Around Needs. Connect Across Disciplines.</p>
       </div>
       <div class="cta-group">
         <a href="#about-me" class="btn btn-primary">關於創辦人</a>
@@ -2205,8 +2220,7 @@
         <h2 class="section-title">專案</h2>
       </div>
 
-      
-   <div class="project-thesis">
+      <div class="project-thesis">
         <div class="project-thesis-label">核心主軸</div>
         <p>只提供有效且負責的策略：會先評估一件事是否划算，不符合期望會直接說明；跨域整合的意思是，參與成員沒有人可以說「這不是我負責的」，透過負責任的安排讓參與團隊成員發揮專長，完成委派任務。<br><br>我們只接我們有能力做好的案子。如果評估後覺得無力承攬，我們會直接跟你說，並推薦更適合的人給您。</p>
       </div>
@@ -2289,7 +2303,6 @@
                 </a>
               </div>
             </div>
-          </div>
 
             <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
               <h4>📁 實作案例參考</h4>
@@ -2304,7 +2317,7 @@
                 </a>
               </p>
               <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">
-                ※ 備註：由工作室完全出品，在專題競賽中取得特別獎並獲得餐與學校創業計畫講習活動資格。
+                ※ 備註：由工作室完全出品，在專題競賽中取得特別獎並獲得參與學校創業計畫講習活動資格。
               </p>
             </div>
           </div>
@@ -2347,10 +2360,6 @@
               </div>
             </div>
           </div>
-            <div class="detail-block">
-              <p><strong>交付成果：</strong>完整教案、主題式且可追蹤進步的課程教學、提升運動表現</p>
-            </div>
-          </div>
         </article>
 
         <!-- 卡片 04：其他內容 -->
@@ -2380,7 +2389,7 @@
 
             <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
               <h4>🎨 實作案例參考</h4>
-              <p style="margin-top: 10px;">
+              <p style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
                 <a
                   href="https://drive.google.com/file/d/1VIuA_zc9D1bxtpmAWM59bDh0LSXkPZif/view?usp=drive_link"
                   target="_blank"
@@ -2404,6 +2413,9 @@
             </div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
 
   <!-- 學習歷程 (一對一專屬密碼分流 + 多超連結) -->
   <section id="portfolio">
@@ -2535,7 +2547,7 @@
         </ul>
       </div>
 
-     <!-- 榮譽展示照片（榮譽1、榮譽2、榮譽3） -->
+      <!-- 榮譽展示照片（榮譽1、榮譽2、榮譽3） -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px;">
         <img
           src="assets/榮譽1.jpg"
@@ -2563,14 +2575,10 @@
       <p class="award-privacy-note">
         備註：為保障團隊成員個資，詳細獲獎資訊證明有需要請聯絡我們索取
       </p>
-        備註：為保障團隊成員個資，詳細獲獎資訊證明有需要請聯絡我們索取
-      </p>
     </div>
   </section>
 
-   <!-- 聯絡 (Contact) -->
-  <section id="contact">
-    <!-- 聯絡 (Contact) -->
+  <!-- 聯絡 (Contact) -->
   <section id="contact">
     <div class="container">
       <div class="section-header">
@@ -2628,31 +2636,6 @@
     </div>
   </section>
 
-      <!-- 工作室理念結語與署名 -->
-      <article class="bento-card" style="margin-top: 32px; border-left: 4px solid var(--accent);">
-        <div class="story-text">
-          <p>
-            對於個體工作室這是最壞的時代，在有了 AI，似乎大部分的任務客戶都能生成、模仿，甚至取代我們；<br />
-            然而，現在也是我們最好的時代，站在巨人的肩膀，使我們能夠有效率打造更高水準的產品和更精確的替委託人實踐理想。
-          </p>
-          <p>
-            我們以「建圍」為名，建立一個以需求為核心、以專業為基礎，並以真誠與責任為理念的工作室。<br />
-            「建」，是建立、建構，也是對理想的實踐和創新；<br />
-            「圍」，是圍繞需求、凝聚團隊成員專業串聯不同領域的力量。
-          </p>
-          <p>
-            我們相信，我們的專案，不只是交付一份成果，而是理解您的問題、確實執行需求，並對每一份承諾負責。<br />
-            建有所本，圍有所需，謹代表全體成員希望能有機會替您服務。
-          </p>
-          <p style="text-align: right; font-weight: 700; font-size: 1.05rem; color: var(--text-primary); margin-top: 20px; margin-bottom: 0;">
-            應手建圍工作室 創辦人 莊云行
-          </p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 資源 (Useful Link) -->
   <!-- 資源 (Useful Link / 專欄 / 贊助商廣告) -->
   <section id="resources" style="border-bottom: none;">
     <div class="container">
