@@ -1458,44 +1458,90 @@
     /* =========================================
        9. 聯絡 (Contact) & 10. 資源 (Useful Links)
        ========================================= */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
+   .contact-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+}
 
-    .contact-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: var(--shadow-sm);
-    }
+.contact-card {
+  grid-column: span 2;
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
 
-    .contact-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
+.contact-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
 
-    .contact-value {
-      font-size: 1rem;
-      font-weight: 700;
-      word-break: break-all;
-      color: var(--text-primary);
-    }
+.contact-card.is-featured {
+  grid-column: span 3;
+  background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--bg-card);
+  border-color: var(--accent);
+}
 
-    .resource-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+}
+
+.contact-card.is-featured .contact-icon {
+  background: var(--accent);
+}
+
+.contact-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.contact-value {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 800;
+  word-break: break-all;
+  color: var(--text-primary);
+}
+
+a.contact-value:hover {
+  color: var(--accent);
+}
+
+.contact-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.contact-card .btn {
+  align-self: flex-start;
+}
+
+.contact-closing {
+  margin-top: 32px;
+  border-left: 4px solid var(--accent);
+}
 
     .resource-item a {
       display: flex;
@@ -2649,151 +2695,94 @@
   </section>
 
   <!-- 聯絡 (Contact) -->
-  <!-- 聯絡 (Contact) -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Contact</span>
-        <h2 class="section-title">聯絡方式</h2>
-      </div>
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title">聯絡方式</h2>
+    </div>
 
     <div class="contact-grid">
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">📝 專案與合作諮詢表單</div>
-            <div class="contact-value">線上填寫需求表單</div>
-          </div>
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSdaau-kkzvh5MTMRxlrd01HRqwuFoUoJOqEPdz6kNXDAfcnpw/viewform?usp=header"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-sm"
-          >
-            填寫表單 ↗
-          </a>
+      <!-- 主要:專案表單 -->
+      <div class="contact-card is-featured">
+        <div>
+          <div class="contact-icon">📝</div>
+          <div class="contact-label">專案與合作諮詢</div>
+          <div class="contact-value">線上填寫需求表單</div>
+          <p class="contact-desc">告訴我們您的想法與需求,我們會先評估可行性,再與您聯繫。</p>
         </div>
-
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">🏋️ 健身諮詢表單</div>
-            <div class="contact-value">體態調整與運動表現評估</div>
-          </div>
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSd3vxE8TIZ_pdagvDwpLh4L0L1x1wT0a0hIZdaOMau2U8hh5A/viewform?usp=sharing&ouid=116890475969416604977"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-sm"
-          >
-            填寫健身表單 ↗
-          </a>
-        </div>
-
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">📧 Gmail 電子信箱</div>
-            <a href="mailto:yunxingzhuang@gmail.com" class="contact-value">yunxingzhuang@gmail.com</a>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm" id="copy-email-btn">複製信箱</button>
-        </div>
-
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">💬 LINE ID</div>
-            <div class="contact-value">hollo11world</div>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm" id="copy-line-btn">複製 LINE ID</button>
-        </div>
-
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">📸 Instagram</div>
-            <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="contact-value">@hi.charleeees</a>
-          </div>
-          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">前往 IG ↗</a>
-        </div>
-      </div>
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSdaau-kkzvh5MTMRxlrd01HRqwuFoUoJOqEPdz6kNXDAfcnpw/viewform?usp=header"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-sm"
-          >
-            填寫表單 ↗
-          </a>
-        </div>
-
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">📧 Gmail 電子信箱</div>
-            <a href="mailto:yunxingzhuang@gmail.com" class="contact-value">yunxingzhuang@gmail.com</a>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm" id="copy-email-btn">複製信箱</button>
-        </div>
-
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">💬 LINE ID</div>
-            <div class="contact-value">hollo11world</div>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm" id="copy-line-btn">複製 LINE ID</button>
-        </div>
-
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">📸 Instagram</div>
-            <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="contact-value">@hi.charleeees</a>
-          </div>
-          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">前往 IG ↗</a>
-        </div>
-      </div>
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">📧 Gmail 電子信箱</div>
-            <a href="mailto:yunxingzhuang@gmail.com" class="contact-value">yunxingzhuang@gmail.com</a>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm" id="copy-email-btn">複製信箱</button>
-        </div>
-
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">💬 LINE ID</div>
-            <div class="contact-value">hollo11world</div>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm" id="copy-line-btn">複製 LINE ID</button>
-        </div>
-
-        <div class="contact-card">
-          <div>
-            <div class="contact-label">📸 Instagram</div>
-            <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="contact-value">@hi.charleeees</a>
-          </div>
-          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">前往 IG ↗</a>
-        </div>
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdaau-kkzvh5MTMRxlrd01HRqwuFoUoJOqEPdz6kNXDAfcnpw/viewform?usp=header"
+          target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">填寫表單 ↗</a>
       </div>
 
-      <!-- 工作室理念結語與署名 -->
-      <article class="bento-card" style="margin-top: 32px; border-left: 4px solid var(--accent);">
-        <div class="story-text">
-          <p>
-            對於個體工作室這是最壞的時代，在有了 AI，似乎大部分的任務客戶都能生成、模仿，甚至取代我們；<br />
-            然而，現在也是我們最好的時代，站在巨人的肩膀，使我們能夠有效率打造更高水準的產品和更精確的替委託人實踐理想。
-          </p>
-          <p>
-            我們以「建圍」為名，建立一個以需求為核心、以專業為基礎，並以真誠與責任為理念的工作室。<br />
-            「建」，是建立、建構，也是對理想的實踐和創新；<br />
-            「圍」，是圍繞需求、凝聚團隊成員專業串聯不同領域的力量。
-          </p>
-          <p>
-            我們相信，我們的專案，不只是交付一份成果，而是理解您的問題、確實執行需求，並對每一份承諾負責。<br />
-            建有所本，圍有所需，謹代表全體成員希望能有機會替您服務。
-          </p>
-          <p style="text-align: right; font-weight: 700; font-size: 1.05rem; color: var(--text-primary); margin-top: 20px; margin-bottom: 0;">
-            應手建圍工作室 創辦人 莊云行
-          </p>
+      <!-- 主要:健身表單 -->
+      <div class="contact-card is-featured">
+        <div>
+          <div class="contact-icon">🏋️</div>
+          <div class="contact-label">健身諮詢</div>
+          <div class="contact-value">體態調整與運動表現評估</div>
+          <p class="contact-desc">提供目前狀況與目標,協助規劃安全、可追蹤進步的訓練方向。</p>
         </div>
-      </article>
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSd3vxE8TIZ_pdagvDwpLh4L0L1x1wT0a0hIZdaOMau2U8hh5A/viewform?usp=sharing&ouid=116890475969416604977"
+          target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">填寫健身表單 ↗</a>
+      </div>
+
+      <!-- Email -->
+      <div class="contact-card">
+        <div>
+          <div class="contact-icon">📧</div>
+          <div class="contact-label">Gmail 電子信箱</div>
+          <a href="mailto:yunxingzhuang@gmail.com" class="contact-value">yunxingzhuang@gmail.com</a>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="copy-email-btn">複製信箱</button>
+      </div>
+
+      <!-- LINE -->
+      <div class="contact-card">
+        <div>
+          <div class="contact-icon">💬</div>
+          <div class="contact-label">LINE ID</div>
+          <div class="contact-value">hollo11world</div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="copy-line-btn">複製 LINE ID</button>
+      </div>
+
+      <!-- Instagram -->
+      <div class="contact-card">
+        <div>
+          <div class="contact-icon">📸</div>
+          <div class="contact-label">Instagram</div>
+          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="contact-value">@hi.charleeees</a>
+        </div>
+        <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">前往 IG ↗</a>
+      </div>
     </div>
-  </section>
+
+    <!-- 工作室理念結語與署名 -->
+    <article class="bento-card contact-closing">
+      <div class="story-text">
+        <p>
+          對於個體工作室這是最壞的時代,在有了 AI,似乎大部分的任務客戶都能生成、模仿,甚至取代我們;<br />
+          然而,現在也是我們最好的時代,站在巨人的肩膀,使我們能夠有效率打造更高水準的產品和更精確的替委託人實踐理想。
+        </p>
+        <p>
+          我們以「建圍」為名,建立一個以需求為核心、以專業為基礎,並以真誠與責任為理念的工作室。<br />
+          「建」,是建立、建構,也是對理想的實踐和創新;<br />
+          「圍」,是圍繞需求、凝聚團隊成員專業串聯不同領域的力量。
+        </p>
+        <p>
+          我們相信,我們的專案,不只是交付一份成果,而是理解您的問題、確實執行需求,並對每一份承諾負責。<br />
+          建有所本,圍有所需,謹代表全體成員希望能有機會替您服務。
+        </p>
+        <p style="text-align: right; font-weight: 700; font-size: 1.05rem; color: var(--text-primary); margin-top: 20px; margin-bottom: 0;">
+          應手建圍工作室 創辦人 莊云行
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
 
   <!-- 資源 (Useful Link / 專欄 / 贊助商廣告) -->
   <section id="resources" style="border-bottom: none;">
