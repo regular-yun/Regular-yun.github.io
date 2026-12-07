@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>屏東・長治・鹽埔｜健康生活圈互動地圖</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Sans TC & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS & JS (無需付費 API Key 之開源互動地圖) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Phosphor Icons (清爽現代圖示庫) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 全域捲軸美化與防溢位設定 */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Noto Sans TC', 'Inter', sans-serif;
+        }
+
+        /* 自訂左側清單捲軸 */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Leaflet 地圖與 Popup 視覺優化 */
+        .leaflet-container {
+            font-family: 'Noto Sans TC', 'Inter', sans-serif !important;
+            z-index: 10;
+        }
+        .leaflet-popup-content-wrapper {
+            border-radius: 16px !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+            padding: 2px !important;
+            border: 1px solid #f1f5f9;
+        }
+        .leaflet-popup-content {
+            margin: 14px 16px !important;
+            line-height: 1.5 !important;
+            min-width: 240px;
+            max-width: 280px;
+        }
+        .leaflet-popup-tip {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        /* 自訂地圖標記水滴圖釘樣式 */
+        .custom-pin {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            border: 2.5px solid #ffffff;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .custom-pin:hover, .custom-pin.active-pin {
+            transform: rotate(-45deg) scale(1.18);
+            z-index: 999 !important;
+        }
+        .custom-pin i {
+            transform: rotate(45deg);
+            color: #ffffff;
+            font-size: 18px;
+        }
+
+        /* 隱藏横向捲軸但保留滑動功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col md:flex-row h-screen w-screen overflow-hidden">
+
+    <!-- 左側控制與據點清單面板 (行動版位於下方 52%，桌面版位於左側固定寬度) -->
+    <aside class="w-full md:w-[400px] lg:w-[430px] h-[54%] md:h-full bg-white border-t md:border-t-0 md:border-r border-slate-200 flex flex-col order-2 md:order-1 z-20 shadow-lg md:shadow-none">
+        
+        <!-- 頂部標題與專案定位說明 -->
+        <div class="p-4 pb-3 border-b border-slate-100 bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/40 shrink-0">
+            <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+                        <i class="ph-fill ph-heartbeat text-lg"></i>
+                    </span>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-tight">
+                            屏北健康生活圈地圖
+                        </h1>
+                        <p class="text-xs text-slate-500">屏東市・長治鄉・鹽埔鄉 跨領域照護據點</p>
+                    </div>
+                </div>
+                <!-- 重設視角按鈕 -->
+                <button id="resetViewBtn" title="重置地圖視野" class="p-2 rounded-xl text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 border border-slate-200/80 bg-white transition-all text-xs font-medium flex items-center gap-1 shrink-0">
+                    <i class="ph ph-compass text-base"></i>
+                    <span class="hidden sm:inline">全區視角</span>
+                </button>
+            </div>
+
+            <!-- 搜尋輸入框 -->
+            <div class="relative mt-3">
+                <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="搜尋據點名稱、路名或服務（如：聽力篩檢、低GI）..." 
+                    class="w-full pl-10 pr-9 py-2 bg-slate-100/80 hover:bg-slate-100 focus:bg-white text-sm rounded-xl border border-transparent focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all placeholder:text-slate-400"
+                >
+                <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                    <i class="ph-fill ph-x-circle text-base"></i>
+                </button>
+            </div>
+
+            <!-- 類別篩選標籤 (橫向可滑動) -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-3 pb-0.5" id="categoryTabs">
+                <button data-category="all" class="cat-btn active px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 bg-slate-800 text-white shadow-sm">
+                    <i class="ph-fill ph-squares-four"></i>
+                    <span>全部</span>
+                </button>
+                <button data-category="pharmacy" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>社區藥局</span>
+                </button>
+                <button data-category="meal" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-amber-50 hover:text-amber-700">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <span>健康餐盒</span>
+                </button>
+                <button data-category="gym" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-sky-50 hover:text-sky-700">
+                    <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                    <span>銀髮友善健身房</span>
+                </button>
+            </div>
+
+            <!-- 鄉鎮市區篩選列 & 結果計數 -->
+            <div class="flex items-center justify-between gap-2 mt-2.5 pt-2 border-t border-slate-100">
+                <div class="flex items-center gap-1 overflow-x-auto no-scrollbar" id="regionTabs">
+                    <button data-region="all" class="reg-btn active px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100/80 text-emerald-800 transition-colors shrink-0">全部區域</button>
+                    <button data-region="屏東市" class="reg-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-100 transition-colors shrink-0">屏東市</button>
+                    <button data-region="長治鄉" class="reg-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-100 transition-colors shrink-0">長治鄉</button>
+                    <button data-region="鹽埔鄉" class="reg-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-100 transition-colors shrink-0">鹽埔鄉</button>
+                </div>
+                <span id="resultCount" class="text-[11px] font-medium text-slate-400 shrink-0">共 10 處</span>
+            </div>
+        </div>
+
+        <!-- 據點卡片捲動列表 -->
+        <div id="locationList" class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2.5 bg-slate-50/60">
+            <!-- 由 JavaScript 動態渲染卡片 -->
+        </div>
+
+        <!-- 底部極簡永續標章說明 (SDGs 連結) -->
+        <div class="px-4 py-2 bg-white border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between shrink-0">
+            <span class="flex items-center gap-1">
+                <i class="ph-fill ph-leaf text-emerald-500"></i>
+                串聯 AI 輔具・藥事護理・營養運動
+            </span>
+            <span class="font-medium text-slate-500">SDGs 3 · 8 · 11 · 12</span>
+        </div>
+    </aside>
+
+    <!-- 右側主要互動地圖區域 (保持畫面純淨，無多餘側邊抽屜面板) -->
+    <main class="relative flex-1 h-[46%] md:h-full w-full order-1 md:order-2 bg-slate-200">
+        <div id="map" class="w-full h-full"></div>
+
+        <!-- 左上角輕量化圖例懸浮膠囊 (不遮擋地圖操作) -->
+        <div class="hidden sm:flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur-md shadow-md border border-slate-200/80 absolute top-4 left-4 z-[400] text-xs font-medium text-slate-700 pointer-events-none">
+            <span class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>社區藥局
+            </span>
+            <span class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>健康餐盒
+            </span>
+            <span class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>銀髮健身
+            </span>
+        </div>
+    </main>
+
+    <script>
+        /**
+         * 屏東市、長治鄉、鹽埔鄉健康生活圈據點資料庫
+         * 整合跨領域概念：社區藥事諮詢、AI聽力初篩、低GI永續餐飲、銀髮肌力預防醫學
+         */
+        const locationsData = [
+            // --- 鹽埔鄉 (近大仁科技大學、維新路生活圈) ---
+            {
+                id: 'yp-01',
+                name: '大仁社區合作藥局',
+                category: 'pharmacy',
+                categoryLabel: '社區藥局',
+                region: '鹽埔鄉',
+                address: '屏東縣鹽埔鄉維新路 26 號（近大仁科技大學）',
+                lat: 22.7558,
+                lng: 120.5412,
+                hours: '08:30 - 21:30',
+                tags: ['AI助聽器初篩', '跨領域用藥整合', '長照輔具諮詢'],
+                summary: '結合大仁藥學與聽力照護資源，提供長者慢性病處方箋調劑、血壓量測及非侵入式聽力健康初篩服務。'
+            },
+            {
+                id: 'yp-02',
+                name: '鹽埔活力銀髮運動據點',
+                category: 'gym',
+                categoryLabel: '銀髮友善健身房',
+                region: '鹽埔鄉',
+                address: '屏東縣鹽埔鄉勝利路 118 號',
+                lat: 22.7512,
+                lng: 120.5695,
+                hours: '09:00 - 18:00',
+                tags: ['等速肌力訓練', '防跌平衡評估', '護理師駐點'],
+                summary: '專為屏北高齡長者設計的低衝擊油壓式肌力訓練空間，搭配物理治療與護理背景教練指導，預防肌少症。'
+            },
+            {
+                id: 'yp-03',
+                name: '輕食光健康餐盒－鹽埔店',
+                category: 'meal',
+                categoryLabel: '健康餐盒',
+                region: '鹽埔鄉',
+                address: '屏東縣鹽埔鄉維新路 102 號',
+                lat: 22.7535,
+                lng: 120.5488,
+                hours: '10:30 - 13:30 / 16:30 - 19:00',
+                tags: ['在地小農時蔬', '低GI紫米飯', '自備餐盒折抵'],
+                summary: '嚴選鹽埔與周邊在地友善耕作蔬菜，採用蒸烤低油烹調，響應 SDG 12 永續飲食並支援循環餐盒。'
+            },
+
+            // --- 長治鄉 (長興路、繁華及潭頭周邊廊道) ---
+            {
+                id: 'cz-01',
+                name: '長治健安社區藥局',
+                category: 'pharmacy',
+                categoryLabel: '社區藥局',
+                region: '長治鄉',
+                address: '屏東縣長治鄉長興路 315 號',
+                lat: 22.6952,
+                lng: 120.5284,
+                hours: '08:00 - 21:30',
+                tags: ['助聽器適配諮詢', '高齡用藥整理', '居家照護轉介'],
+                summary: '深耕長治客庄社區，提供一對一用藥安全衛教、聽覺退化關懷與長照 2.0 居家無障礙資源轉介。'
+            },
+            {
+                id: 'cz-02',
+                name: '長治樂齡肌力訓練室',
+                category: 'gym',
+                categoryLabel: '銀髮友善健身房',
+                region: '長治鄉',
+                address: '屏東縣長治鄉潭頭路 88 號',
+                lat: 22.6885,
+                lng: 120.5360,
+                hours: '08:30 - 20:30',
+                tags: ['銀髮肌力', '心肺功能檢測', '無障礙動線'],
+                summary: '全區無門檻無障礙空間，提供銀髮族客製化漸進式阻力訓練與團體伸展課程，促進社區青銀共融陪伴。'
+            },
+            {
+                id: 'cz-03',
+                name: '綠野纖蹤低GI餐盒－長治店',
+                category: 'meal',
+                categoryLabel: '健康餐盒',
+                region: '長治鄉',
+                address: '屏東縣長治鄉長興路 182 號',
+                lat: 22.6918,
+                lng: 120.5215,
+                hours: '10:30 - 14:00 / 16:30 - 19:30',
+                tags: ['三高友善飲食', '高蛋白舒肥', '營養標示透明'],
+                summary: '針對慢性病控糖與銀髮牙口需求，提供軟嫩適口的高蛋白主菜與精準熱量營養標示餐盒。'
+            },
+
+            // --- 屏東市 (勝利星村、國民運動中心、民生路廊道) ---
+            {
+                id: 'pt-01',
+                name: '勝利星村樂齡照護藥局',
+                category: 'pharmacy',
+                categoryLabel: '社區藥局',
+                region: '屏東市',
+                address: '屏東縣屏東市青島街 92 號（近勝利星村）',
+                lat: 22.6788,
+                lng: 120.4882,
+                hours: '09:00 - 21:00',
+                tags: ['智慧聽力初篩', '失智友善天使', '健康數據追蹤'],
+                summary: '融合歷史街區人文氛圍與智慧健康科技，提供高齡聽力與認知退化早期篩檢、雲端用藥紀錄整合。'
+            },
+            {
+                id: 'pt-02',
+                name: '屏東國民運動中心－銀髮友善體適能區',
+                category: 'gym',
+                categoryLabel: '銀髮友善健身房',
+                region: '屏東市',
+                address: '屏東縣屏東市勝利東路 50 號',
+                lat: 22.6742,
+                lng: 120.4945,
+                hours: '06:00 - 22:00（銀髮公益時段 08:00-10:00）',
+                tags: ['銀髮公益時段', '體適能檢測', '全齡無障礙設施'],
+                summary: '設有專屬高齡者公益運動時段與專業體適能指導員，協助長輩建立規律運動習慣與心肺耐力。'
+            },
+            {
+                id: 'pt-03',
+                name: '原型食光健康餐盒－屏東店',
+                category: 'meal',
+                categoryLabel: '健康餐盒',
+                region: '屏東市',
+                address: '屏東縣屏東市自由路 418 號',
+                lat: 22.6815,
+                lng: 120.4968,
+                hours: '10:30 - 14:00 / 16:30 - 19:30',
+                tags: ['原型食物', '低GI營養', '減碳環保包裝'],
+                summary: '堅持無過度加工之原型食材，結合屏東在地農產，提供外食族與樂齡族群少鹽少油的均衡餐食。'
+            },
+            {
+                id: 'pt-04',
+                name: '民生健康諮詢藥局',
+                category: 'pharmacy',
+                categoryLabel: '社區藥局',
+                region: '屏東市',
+                address: '屏東縣屏東市民生路 195 號',
+                lat: 22.6715,
+                lng: 120.4912,
+                hours: '08:30 - 22:00',
+                tags: ['用藥整合諮詢', '輔具補助代辦', '跨專業轉介'],
+                summary: '位於屏東市核心交通幹道，串聯藥師、護理師與聽力照護網絡，提供一站式高齡健康與輔具申請諮詢。'
+            }
+        ];
+
+        // 類別視覺樣式設定表
+        const categoryMeta = {
+            pharmacy: {
+                colorHex: '#059669', // emerald-600
+                badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+                iconClass: 'ph-fill ph-first-aid-kit'
+            },
+            meal: {
+                colorHex: '#d97706', // amber-600
+                badgeBg: 'bg-amber-50 text-amber-700 border-amber-200/80',
+                iconClass: 'ph-fill ph-bowl-food'
+            },
+            gym: {
+                colorHex: '#0284c7', // sky-600
+                badgeBg: 'bg-sky-50 text-sky-700 border-sky-200/80',
+                iconClass: 'ph-fill ph-barbell'
+            }
+        };
+
+        // 狀態管理
+        let state = {
+            category: 'all',
+            region: 'all',
+            searchQuery: '',
+            activeLocationId: null
+        };
+
+        // 初始化 Leaflet 地圖 (中心點設於屏東市、長治、鹽埔三角地帶)
+        const DEFAULT_CENTER = [22.712, 120.525];
+        const DEFAULT_ZOOM = 12;
+
+        const map = L.map('map', {
+            center: DEFAULT_CENTER,
+            zoom: DEFAULT_ZOOM,
+            zoomControl: false // 改放至右下角避免與左上角圖例重疊
+        });
+
+        // 加入縮放控制鈕於右下角
+        L.control.zoom({
+            position: 'bottomright'
+        }).addTo(map);
+
+        // 載入清爽明亮風格的 OpenStreetMap / CartoDB Positron 圖磚 (無需 API Key)
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 19
+        }).addTo(map);
+
+        // 存放地圖標記參考
+        const markersMap = {};
+        const markersLayer = L.layerGroup().addTo(map);
+
+        /**
+         * 建立自訂顏色與圖示的地圖標記圖釘
+         */
+        function createCustomMarkerIcon(category, isActive = false) {
+            const meta = categoryMeta[category];
+            return L.divIcon({
+                className: 'custom-div-icon',
+                html: `<div class="custom-pin ${isActive ? 'active-pin' : ''}" style="background-color: ${meta.colorHex};">
+                        <i class="${meta.iconClass}"></i>
+                       </div>`,
+                iconSize: [38, 38],
+                iconAnchor: [19, 38],
+                popupAnchor: [0, -36]
+            });
+        }
+
+        /**
+         * 產生直接顯示於地圖標記上的彈出視窗內容 (Popup)
+         */
+        function generatePopupHTML(loc) {
+            const meta = categoryMeta[loc.category];
+            const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.name + ' ' + loc.address)}`;
+            
+            const tagsHtml = loc.tags.map(tag => 
+                `<span class="inline-block px-2 py-0.5 text-[11px] font-medium rounded-md bg-slate-100 text-slate-700">${tag}</span>`
+            ).join('');
+
+            return `
+                <div class="font-sans text-slate-800">
+                    <div class="flex items-center gap-1.5 mb-1.5">
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${meta.badgeBg}">
+                            ${loc.categoryLabel}
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-400">${loc.region}</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 leading-snug mb-1">${loc.name}</h3>
+                    <p class="text-xs text-slate-500 flex items-start gap-1 mb-2">
+                        <i class="ph-fill ph-map-pin text-slate-400 mt-0.5 shrink-0"></i>
+                        <span>${loc.address}</span>
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-2.5 bg-slate-50 p-2 rounded-lg border border-slate-100">
+                        ${loc.summary}
+                    </p>
+                    <div class="flex flex-wrap gap-1 mb-3">
+                        ${tagsHtml}
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 gap-2">
+                        <span class="text-[11px] text-slate-400 truncate">
+                            <i class="ph ph-clock"></i> ${loc.hours.split('（')[0]}
+                        </span>
+                        <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 !text-white text-xs font-semibold transition-colors shrink-0 shadow-sm">
+                            <span>Google 地圖導航</span>
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * 根據目前篩選條件過濾據點
+         */
+        function getFilteredLocations() {
+            return locationsData.filter(loc => {
+                const matchCat = state.category === 'all' || loc.category === state.category;
+                const matchReg = state.region === 'all' || loc.region === state.region;
+                
+                const q = state.searchQuery.trim().toLowerCase();
+                const matchQuery = !q || 
+                    loc.name.toLowerCase().includes(q) ||
+                    loc.address.toLowerCase().includes(q) ||
+                    loc.region.toLowerCase().includes(q) ||
+                    loc.summary.toLowerCase().includes(q) ||
+                    loc.tags.some(t => t.toLowerCase().includes(q));
+
+                return matchCat && matchReg && matchQuery;
+            });
+        }
+
+        /**
+         * 聚焦並開啟特定據點的地圖標記 Popup
+         */
+        function focusLocation(id) {
+            const loc = locationsData.find(item => item.id === id);
+            if (!loc) return;
+
+            state.activeLocationId = id;
+
+            // 更新所有標記的高亮狀態
+            Object.keys(markersMap).forEach(key => {
+                const item = locationsData.find(l => l.id === key);
+                if (item && markersMap[key]) {
+                    markersMap[key].setIcon(createCustomMarkerIcon(item.category, key === id));
+                }
+            });
+
+            // 平滑飛移至目標座標並開啟 Popup
+            map.flyTo([loc.lat, loc.lng], 15, {
+                duration: 0.9,
+                easeLinearity: 0.25
+            });
+
+            const marker = markersMap[id];
+            if (marker) {
+                setTimeout(() => {
+                    marker.openPopup();
+                }, 300);
+            }
+
+            // 更新左側卡片選中樣式
+            updateCardHighlight();
+        }
+
+        /**
+         * 更新左側清單卡片的選中邊框樣式
+         */
+        function updateCardHighlight() {
+            document.querySelectorAll('.location-card').forEach(card => {
+                const cardId = card.dataset.id;
+                if (cardId === state.activeLocationId) {
+                    card.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-50/30', 'border-emerald-200');
+                    card.classList.remove('bg-white', 'border-slate-200/80');
+                } else {
+                    card.classList.remove('ring-2', 'ring-emerald-500', 'bg-emerald-50/30', 'border-emerald-200');
+                    card.classList.add('bg-white', 'border-slate-200/80');
+                }
+            });
+        }
+
+        /**
+         * 渲染地圖標記與左側清單卡片
+         */
+        function renderAll() {
+            const filtered = getFilteredLocations();
+            const listContainer = document.getElementById('locationList');
+            const countLabel = document.getElementById('resultCount');
+
+            // 更新數量顯示
+            countLabel.textContent = `共 ${filtered.length} 處`;
+
+            // 清除舊圖層標記
+            markersLayer.clearLayers();
+            for (const key in markersMap) delete markersMap[key];
+
+            // 若無符合結果
+            if (filtered.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-12 px-4 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                            <i class="ph ph-map-pin-line text-2xl"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-700">找不到符合條件的據點</p>
+                        <p class="text-xs text-slate-400 mt-1">請嘗試切換其他鄉鎮區域或清除搜尋關鍵字</p>
+                        <button onclick="resetAllFilters()" class="mt-4 px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700 transition-colors">
+                            顯示全部據點
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            // 渲染清單卡片並建立地圖 Marker
+            listContainer.innerHTML = '';
+            const bounds = [];
+
+            filtered.forEach(loc => {
+                const meta = categoryMeta[loc.category];
+                const isSelected = loc.id === state.activeLocationId;
+
+                // 1. 建立地圖 Marker
+                const marker = L.marker([loc.lat, loc.lng], {
+                    icon: createCustomMarkerIcon(loc.category, isSelected),
+                    title: loc.name
+                });
+
+                marker.bindPopup(generatePopupHTML(loc), {
+                    closeButton: true,
+                    autoPan: true,
+                    autoPanPadding: [30, 30]
+                });
+
+                marker.on('click', () => {
+                    state.activeLocationId = loc.id;
+                    updateCardHighlight();
+                    // 同步捲動左側清單至該卡片
+                    const targetCard = document.querySelector(`.location-card[data-id="${loc.id}"]`);
+                    if (targetCard) {
+                        targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                });
+
+                marker.addTo(markersLayer);
+                markersMap[loc.id] = marker;
+                bounds.push([loc.lat, loc.lng]);
+
+                // 2. 建立左側清單卡片 DOM
+                const card = document.createElement('div');
+                card.dataset.id = loc.id;
+                card.className = `location-card group p-3.5 rounded-2xl border transition-all cursor-pointer shadow-sm hover:shadow-md ${
+                    isSelected 
+                        ? 'ring-2 ring-emerald-500 bg-emerald-50/30 border-emerald-200' 
+                        : 'bg-white border-slate-200/80 hover:border-emerald-300'
+                }`;
+
+                const tagsHtml = loc.tags.map(tag => 
+                    `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600 group-hover:bg-slate-200/70 transition-colors">${tag}</span>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${meta.badgeBg}">
+                                <i class="${meta.iconClass}"></i>
+                                ${loc.categoryLabel}
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">${loc.region}</span>
+                        </div>
+                        <span class="text-slate-300 group-hover:text-emerald-600 transition-colors">
+                            <i class="ph-bold ph-navigation-arrow text-sm"></i>
+                        </span>
+                    </div>
+                    <h2 class="text-[15px] font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug">
+                        ${loc.name}
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1 flex items-center gap-1 truncate">
+                        <i class="ph ph-map-pin text-slate-400 shrink-0"></i>
+                        <span class="truncate">${loc.address}</span>
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 mt-2.5">
+                        ${tagsHtml}
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    focusLocation(loc.id);
+                });
+
+                listContainer.appendChild(card);
+            });
+
+            // 若有篩選條件且非單一點選狀態，自動調整地圖視野包覆符合的點位
+            if (bounds.length > 0 && !state.activeLocationId) {
+                if (bounds.length === 1) {
+                    map.flyTo(bounds[0], 15, { duration: 0.7 });
+                } else {
+                    map.fitBounds(bounds, { padding: [45, 45], maxZoom: 14 });
+                }
+            }
+        }
+
+        /**
+         * 重設所有篩選器與地圖視角
+         */
+        function resetAllFilters() {
+            state = {
+                category: 'all',
+                region: 'all',
+                searchQuery: '',
+                activeLocationId: null
+            };
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            
+            updateTabUI();
+            renderAll();
+            map.flyTo(DEFAULT_CENTER, DEFAULT_ZOOM, { duration: 0.8 });
+        }
+
+        /**
+         * 更新篩選按鈕高亮狀態
+         */
+        function updateTabUI() {
+            // 類別按鈕樣式
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.category === state.category) {
+                    btn.className = 'cat-btn active px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 bg-slate-800 text-white shadow-sm';
+                } else {
+                    btn.className = 'cat-btn px-3 py-1.5 rounded-xl text-xs font-medium transition-all shrink-0 flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200/70';
+                }
+            });
+
+            // 區域按鈕樣式
+            document.querySelectorAll('.reg-btn').forEach(btn => {
+                if (btn.dataset.region === state.region) {
+                    btn.className = 'reg-btn active px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100/80 text-emerald-800 transition-colors shrink-0';
+                } else {
+                    btn.className = 'reg-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-100 transition-colors shrink-0';
+                }
+            });
+        }
+
+        // --- 事件監聽綁定 ---
+
+        // 類別篩選點擊
+        document.getElementById('categoryTabs').addEventListener('click', (e) => {
+            const btn = e.target.closest('.cat-btn');
+            if (!btn) return;
+            state.category = btn.dataset.category;
+            state.activeLocationId = null;
+            updateTabUI();
+            renderAll();
+        });
+
+        // 區域篩選點擊
+        document.getElementById('regionTabs').addEventListener('click', (e) => {
+            const btn = e.target.closest('.reg-btn');
+            if (!btn) return;
+            state.region = btn.dataset.region;
+            state.activeLocationId = null;
+            updateTabUI();
+            renderAll();
+        });
+
+        // 搜尋框即時過濾
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+        searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            state.activeLocationId = null;
+            clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+            renderAll();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            state.searchQuery = '';
+            state.activeLocationId = null;
+            clearSearchBtn.classList.add('hidden');
+            renderAll();
+        });
+
+        // 全區視角按鈕
+        document.getElementById('resetViewBtn').addEventListener('click', () => {
+            state.activeLocationId = null;
+            map.closePopup();
+            updateCardHighlight();
+            map.flyTo(DEFAULT_CENTER, DEFAULT_ZOOM, { duration: 0.8 });
+        });
+
+        // 視窗尺寸改變時修正地圖大小 (確保 iframe 嵌入時正確渲染)
+        window.addEventListener('resize', () => {
+            map.invalidateSize();
+        });
+
+        // 頁面載入後初始化渲染
+        window.onload = function() {
+            renderAll();
+            setTimeout(() => map.invalidateSize(), 200);
+        };
+    </script>
+</body>
+</html>
