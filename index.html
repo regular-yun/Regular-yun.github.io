@@ -1050,6 +1050,32 @@
       gap: 22px;
       align-items: start;
     }
+    /* 外接互動地圖 iframe 容器 */
+    .project-map-frame {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-top: 12px;
+      background: #f8fafc;
+    }
+
+    .project-map-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .project-map-frame {
+        height: 460px;
+      }
+    }
 
     .project-card {
       background: var(--bg-card);
@@ -2398,6 +2424,24 @@
                 <li>皇室戰爭代打</li>
                 <li>草本科植物種植</li>
               </ul>
+              <div class="detail-block">
+              <h4>大樹藥局第四屆專案競賽 app 地圖（示意非實際合作通路）</h4>
+              <p class="project-summary" style="margin-bottom: 8px;">
+                串聯屏東市、長治鄉與鹽埔鄉之社區藥局、健康餐盒與銀髮友善健身據點，提供跨領域照護與聽力初篩模擬查詢介面。
+              </p>
+              <iframe
+                src="dashu-map.html"
+                title="大樹藥局第四屆專案競賽 app 地圖（示意非實際合作通路）"
+                class="project-map-frame"
+                loading="lazy"
+              ></iframe>
+              <div class="project-map-note">
+                <span>※ 註：本互動地圖為專案競賽概念示意，非實際合作通路。</span>
+                <a href="dashu-map.html" target="_blank" rel="noopener noreferrer" class="member-link">
+                  新分頁全螢幕檢視 ↗
+                </a>
+              </div>
+            </div>
             </div>
             <div class="detail-block">
               <p><strong>交付成果：</strong>依照您的需求服務</p>
