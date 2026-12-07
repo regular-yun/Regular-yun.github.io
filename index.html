@@ -2,7 +2,6 @@
 <html lang="zh-Hant" data-theme="light">
 <head>
   <meta name="google-site-verification" content="kLLyu1BoJBTkYr53qNI38nm0BZLFfAjT9gkH3f4WxZQ" />
-  <meta name="google-site-verification" content="kLLyu1BoJBTkYr53qNI38nm0BZLFfAjT9gkH3f4WxZQ" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>應手建圍工作室 | 跨領域整合服務</title>
@@ -1052,6 +1051,7 @@
       gap: 22px;
       align-items: start;
     }
+
     /* 外接互動地圖 iframe 容器 */
     .project-map-frame {
       width: 100%;
@@ -1071,12 +1071,6 @@
       margin-top: 10px;
       font-size: 0.85rem;
       color: var(--text-muted);
-    }
-
-    @media (max-width: 768px) {
-      .project-map-frame {
-        height: 460px;
-      }
     }
 
     .project-card {
@@ -1368,10 +1362,6 @@
       border-radius: var(--radius-lg);
       padding: 22px 26px;
       box-shadow: var(--shadow-sm);
-      .contact-card,
-.contact-card.is-featured {
-  grid-column: auto;
-}
     }
 
     .award-content {
@@ -1462,90 +1452,97 @@
     /* =========================================
        9. 聯絡 (Contact) & 10. 資源 (Useful Links)
        ========================================= */
-   .contact-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 18px;
-}
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+    }
 
-.contact-card {
-  grid-column: span 2;
-  position: relative;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-}
+    .contact-card {
+      grid-column: span 2;
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
 
-.contact-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: var(--shadow);
-}
+    .contact-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
 
-.contact-card.is-featured {
-  grid-column: span 3;
-  background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--bg-card);
-  border-color: var(--accent);
-}
+    .contact-card.is-featured {
+      grid-column: span 3;
+      background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--bg-card);
+      border-color: var(--accent);
+    }
 
-.contact-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--accent-soft);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.3rem;
-  margin-bottom: 14px;
-}
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
 
-.contact-card.is-featured .contact-icon {
-  background: var(--accent);
-}
+    .contact-card.is-featured .contact-icon {
+      background: var(--accent);
+    }
 
-.contact-label {
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
-  margin-bottom: 4px;
-}
+    .contact-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
 
-.contact-value {
-  display: block;
-  font-size: 1.02rem;
-  font-weight: 800;
-  word-break: break-all;
-  color: var(--text-primary);
-}
+    .contact-value {
+      display: block;
+      font-size: 1.02rem;
+      font-weight: 800;
+      word-break: break-all;
+      color: var(--text-primary);
+    }
 
-a.contact-value:hover {
-  color: var(--accent);
-}
+    a.contact-value:hover {
+      color: var(--accent);
+    }
 
-.contact-desc {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  margin-top: 6px;
-  line-height: 1.6;
-}
+    .contact-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      line-height: 1.6;
+    }
 
-.contact-card .btn {
-  align-self: flex-start;
-}
+    .contact-card .btn {
+      align-self: flex-start;
+    }
 
-.contact-closing {
-  margin-top: 32px;
-  border-left: 4px solid var(--accent);
-}
+    .contact-closing {
+      margin-top: 32px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .resource-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
 
     .resource-item a {
       display: flex;
@@ -1844,6 +1841,15 @@ a.contact-value:hover {
         grid-template-columns: 1fr;
       }
 
+      .contact-card,
+      .contact-card.is-featured {
+        grid-column: auto;
+      }
+
+      .project-map-frame {
+        height: 460px;
+      }
+
       .lock-form {
         flex-direction: column;
         align-items: stretch;
@@ -1858,6 +1864,68 @@ a.contact-value:hover {
         align-items: flex-start;
       }
     }
+    /* ===== 美工強化補丁 ===== */
+.playful-title { isolation: isolate; }
+
+/* 首頁輪播：填滿畫面 + 圓點指示 */
+.hero-showcase-slide { object-fit: cover; }
+.hero-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 2;
+}
+.hero-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25);
+  animation: heroDot 30s infinite;
+}
+.hero-dots span:nth-child(2) { animation-delay: 10s; }
+.hero-dots span:nth-child(3) { animation-delay: 20s; }
+@keyframes heroDot {
+  0% { background: rgba(255, 255, 255, 0.55); transform: scale(1); }
+  1%, 33% { background: #ffffff; transform: scale(1.4); }
+  34%, 100% { background: rgba(255, 255, 255, 0.55); transform: scale(1); }
+}
+
+/* 榮譽：每組第一項加色條強調 */
+.award-list > .award-item:first-child {
+  border-left: 4px solid var(--accent-secondary);
+}
+
+/* 聯絡區：漸層收尾 */
+#contact {
+  background: linear-gradient(180deg, var(--bg-primary), var(--accent-soft));
+}
+
+/* 捲動進場動畫 */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-dots { bottom: 8px; }
+}
   </style>
 </head>
 <body>
@@ -1880,7 +1948,6 @@ a.contact-value:hover {
             <li><a href="#team">團隊成員</a></li>
           </ul>
         </li>
-      
         <li><a href="#projects">專案</a></li>
         <li><a href="#portfolio">學習歷程</a></li>
         <li><a href="#awards">榮譽</a></li>
@@ -2174,7 +2241,10 @@ a.contact-value:hover {
       </div>
 
     </div>
-    <section id="team">
+  </section>
+
+  <!-- 團隊 (Members) -->
+  <section id="team">
     <div class="container">
       <div class="section-header">
         <span class="section-label">Members</span>
@@ -2287,10 +2357,6 @@ a.contact-value:hover {
 
     </div>
   </section>
-  </section>
-
-  <!-- 團隊 (Members) -->
- 
 
   <!-- 專案 (Projects) -->
   <section id="projects">
@@ -2348,68 +2414,68 @@ a.contact-value:hover {
           </div>
         </article>
 
-       <!-- 卡片 02：專案承攬和商業提案 -->
-    <article class="project-card">
-      <button type="button" class="project-header" aria-expanded="false">
-        <div class="project-header-top">
-          <h3 class="project-title">專案承攬和商業提案</h3>
-          <span class="project-toggle-icon" aria-hidden="true">+</span>
-        </div>
-        <span class="project-hint">點擊展開詳情</span>
-      </button>
+        <!-- 卡片 02：專案承攬和商業提案 -->
+        <article class="project-card">
+          <button type="button" class="project-header" aria-expanded="false">
+            <div class="project-header-top">
+              <h3 class="project-title">專案承攬和商業提案</h3>
+              <span class="project-toggle-icon" aria-hidden="true">+</span>
+            </div>
+            <span class="project-hint">點擊展開詳情</span>
+          </button>
 
-      <div class="project-details">
-        <div class="detail-block">
-          <h4>服務項目</h4>
-          <ul class="detail-list">
-            <li>企劃與內容製作</li>
-            <li>短影音製作剪輯</li>
-            <li>美工和產品優化</li>
-            <li>網站架構</li>
-            <li>想法落地執行</li>
-          </ul>
-        </div>
-        <div class="detail-block">
-          <h4>交付成果</h4>
-          <p>完整企劃書、實際作品、執行您的想法和創意</p>
-          <div class="link-pill-group" style="margin-top: 12px;">
-            <a
-              href="https://drive.google.com/file/d/1RYu150Xx9ydXTaRO9RrdKkLkVLZnTnEO/view?usp=drive_link"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="link-pill doc"
-            >
-              👤 查看人物介紹 ↗
-            </a>
-          </div>
-        </div>
+          <div class="project-details">
+            <div class="detail-block">
+              <h4>服務項目</h4>
+              <ul class="detail-list">
+                <li>企劃與內容製作</li>
+                <li>短影音製作剪輯</li>
+                <li>美工和產品優化</li>
+                <li>網站架構</li>
+                <li>想法落地執行</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4>交付成果</h4>
+              <p>完整企劃書、實際作品、執行您的想法和創意</p>
+              <div class="link-pill-group" style="margin-top: 12px;">
+                <a
+                  href="https://drive.google.com/file/d/1RYu150Xx9ydXTaRO9RrdKkLkVLZnTnEO/view?usp=drive_link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-pill doc"
+                >
+                  👤 查看人物介紹 ↗
+                </a>
+              </div>
+            </div>
 
-        <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
-          <h4>📁 實作案例參考</h4>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
-            <a
-              href="https://drive.google.com/file/d/1YdMu-GQZ0qYK9tcwJIF077P-mODbQzcp/view?usp=drive_link"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline btn-sm"
-            >
-              📄 查看專案與提案內容 ↗
-            </a>
-            <a
-              href="https://drive.google.com/file/d/1VPdzMwpx57jir2ZUAFrWM2zNDC75kDTV/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline btn-sm"
-            >
-              📋 大樹藥局提案詳細說明書 ↗
-            </a>
+            <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
+              <h4>📁 實作案例參考</h4>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                <a
+                  href="https://drive.google.com/file/d/1YdMu-GQZ0qYK9tcwJIF077P-mODbQzcp/view?usp=drive_link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm"
+                >
+                  📄 查看專案與提案內容 ↗
+                </a>
+                <a
+                  href="https://drive.google.com/file/d/1VPdzMwpx57jir2ZUAFrWM2zNDC75kDTV/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm"
+                >
+                  📋 大樹藥局提案詳細說明書 ↗
+                </a>
+              </div>
+              <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">
+                ※ 備註：由工作室完全出品，在專題競賽中取得特別獎並獲得參與學校創業計畫講習活動資格。
+              </p>
+            </div>
           </div>
-          <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">
-            ※ 備註：由工作室完全出品，在專題競賽中取得特別獎並獲得參與學校創業計畫講習活動資格。
-          </p>
-        </div>
-      </div>
-    </article>
+        </article>
 
         <!-- 卡片 03：教育和知識服務 -->
         <article class="project-card">
@@ -2486,7 +2552,9 @@ a.contact-value:hover {
                 <li>皇室戰爭代打</li>
                 <li>草本科植物種植</li>
               </ul>
-              <div class="detail-block">
+            </div>
+
+            <div class="detail-block">
               <h4>大樹藥局第四屆專案競賽 app 地圖（示意非實際合作通路）</h4>
               <p class="project-summary" style="margin-bottom: 8px;">
                 串聯屏東市、長治鄉與鹽埔鄉之社區藥局、健康餐盒與銀髮友善健身據點，提供跨領域照護與聽力初篩模擬查詢介面。
@@ -2504,7 +2572,7 @@ a.contact-value:hover {
                 </a>
               </div>
             </div>
-            </div>
+
             <div class="detail-block">
               <p><strong>交付成果：</strong>依照您的需求服務</p>
             </div>
@@ -2701,94 +2769,104 @@ a.contact-value:hover {
   </section>
 
   <!-- 聯絡 (Contact) -->
-<section id="contact">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-label">Contact</span>
-      <h2 class="section-title">聯絡方式</h2>
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Contact</span>
+        <h2 class="section-title">聯絡方式</h2>
+      </div>
+
+      <div class="contact-grid">
+        <!-- 主要：專案表單 -->
+        <div class="contact-card is-featured">
+          <div>
+            <div class="contact-icon">📝</div>
+            <div class="contact-label">專案與合作諮詢</div>
+            <div class="contact-value">線上填寫需求表單</div>
+            <p class="contact-desc">告訴我們您的想法與需求，我們會先評估可行性，再與您聯繫。</p>
+          </div>
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdaau-kkzvh5MTMRxlrd01HRqwuFoUoJOqEPdz6kNXDAfcnpw/viewform?usp=header"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm"
+          >
+            填寫表單 ↗
+          </a>
+        </div>
+
+        <!-- 主要：健身表單 -->
+        <div class="contact-card is-featured">
+          <div>
+            <div class="contact-icon">🏋️</div>
+            <div class="contact-label">健身諮詢</div>
+            <div class="contact-value">體態調整與運動表現評估</div>
+            <p class="contact-desc">提供目前狀況與目標，協助規劃安全、可追蹤進步的訓練方向。</p>
+          </div>
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSd3vxE8TIZ_pdagvDwpLh4L0L1x1wT0a0hIZdaOMau2U8hh5A/viewform?usp=sharing&ouid=116890475969416604977"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm"
+          >
+            填寫健身表單 ↗
+          </a>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-card">
+          <div>
+            <div class="contact-icon">📧</div>
+            <div class="contact-label">Gmail 電子信箱</div>
+            <a href="mailto:yunxingzhuang@gmail.com" class="contact-value">yunxingzhuang@gmail.com</a>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="copy-email-btn">複製信箱</button>
+        </div>
+
+        <!-- LINE -->
+        <div class="contact-card">
+          <div>
+            <div class="contact-icon">💬</div>
+            <div class="contact-label">LINE ID</div>
+            <div class="contact-value">hollo11world</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="copy-line-btn">複製 LINE ID</button>
+        </div>
+
+        <!-- Instagram -->
+        <div class="contact-card">
+          <div>
+            <div class="contact-icon">📸</div>
+            <div class="contact-label">Instagram</div>
+            <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="contact-value">@hi.charleeees</a>
+          </div>
+          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">前往 IG ↗</a>
+        </div>
+      </div>
+
+      <!-- 工作室理念結語與署名 -->
+      <article class="bento-card contact-closing">
+        <div class="story-text">
+          <p>
+            對於個體工作室這是最壞的時代，在有了 AI，似乎大部分的任務客戶都能生成、模仿，甚至取代我們；<br />
+            然而，現在也是我們最好的時代，站在巨人的肩膀，使我們能夠有效率打造更高水準的產品和更精確的替委託人實踐理想。
+          </p>
+          <p>
+            我們以「建圍」為名，建立一個以需求為核心、以專業為基礎，並以真誠與責任為理念的工作室。<br />
+            「建」，是建立、建構，也是對理想的實踐和創新；<br />
+            「圍」，是圍繞需求、凝聚團隊成員專業串聯不同領域的力量。
+          </p>
+          <p>
+            我們相信，我們的專案，不只是交付一份成果，而是理解您的問題、確實執行需求，並對每一份承諾負責。<br />
+            建有所本，圍有所需，謹代表全體成員希望能有機會替您服務。
+          </p>
+          <p style="text-align: right; font-weight: 700; font-size: 1.05rem; color: var(--text-primary); margin-top: 20px; margin-bottom: 0;">
+            應手建圍工作室 創辦人 莊云行
+          </p>
+        </div>
+      </article>
     </div>
-
-    <div class="contact-grid">
-      <!-- 主要:專案表單 -->
-      <div class="contact-card is-featured">
-        <div>
-          <div class="contact-icon">📝</div>
-          <div class="contact-label">專案與合作諮詢</div>
-          <div class="contact-value">線上填寫需求表單</div>
-          <p class="contact-desc">告訴我們您的想法與需求,我們會先評估可行性,再與您聯繫。</p>
-        </div>
-        <a
-          href="https://docs.google.com/forms/d/e/1FAIpQLSdaau-kkzvh5MTMRxlrd01HRqwuFoUoJOqEPdz6kNXDAfcnpw/viewform?usp=header"
-          target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">填寫表單 ↗</a>
-      </div>
-
-      <!-- 主要:健身表單 -->
-      <div class="contact-card is-featured">
-        <div>
-          <div class="contact-icon">🏋️</div>
-          <div class="contact-label">健身諮詢</div>
-          <div class="contact-value">體態調整與運動表現評估</div>
-          <p class="contact-desc">提供目前狀況與目標,協助規劃安全、可追蹤進步的訓練方向。</p>
-        </div>
-        <a
-          href="https://docs.google.com/forms/d/e/1FAIpQLSd3vxE8TIZ_pdagvDwpLh4L0L1x1wT0a0hIZdaOMau2U8hh5A/viewform?usp=sharing&ouid=116890475969416604977"
-          target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">填寫健身表單 ↗</a>
-      </div>
-
-      <!-- Email -->
-      <div class="contact-card">
-        <div>
-          <div class="contact-icon">📧</div>
-          <div class="contact-label">Gmail 電子信箱</div>
-          <a href="mailto:yunxingzhuang@gmail.com" class="contact-value">yunxingzhuang@gmail.com</a>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm" id="copy-email-btn">複製信箱</button>
-      </div>
-
-      <!-- LINE -->
-      <div class="contact-card">
-        <div>
-          <div class="contact-icon">💬</div>
-          <div class="contact-label">LINE ID</div>
-          <div class="contact-value">hollo11world</div>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm" id="copy-line-btn">複製 LINE ID</button>
-      </div>
-
-      <!-- Instagram -->
-      <div class="contact-card">
-        <div>
-          <div class="contact-icon">📸</div>
-          <div class="contact-label">Instagram</div>
-          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="contact-value">@hi.charleeees</a>
-        </div>
-        <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">前往 IG ↗</a>
-      </div>
-    </div>
-
-    <!-- 工作室理念結語與署名 -->
-    <article class="bento-card contact-closing">
-      <div class="story-text">
-        <p>
-          對於個體工作室這是最壞的時代,在有了 AI,似乎大部分的任務客戶都能生成、模仿,甚至取代我們;<br />
-          然而,現在也是我們最好的時代,站在巨人的肩膀,使我們能夠有效率打造更高水準的產品和更精確的替委託人實踐理想。
-        </p>
-        <p>
-          我們以「建圍」為名,建立一個以需求為核心、以專業為基礎,並以真誠與責任為理念的工作室。<br />
-          「建」,是建立、建構,也是對理想的實踐和創新;<br />
-          「圍」,是圍繞需求、凝聚團隊成員專業串聯不同領域的力量。
-        </p>
-        <p>
-          我們相信,我們的專案,不只是交付一份成果,而是理解您的問題、確實執行需求,並對每一份承諾負責。<br />
-          建有所本,圍有所需,謹代表全體成員希望能有機會替您服務。
-        </p>
-        <p style="text-align: right; font-weight: 700; font-size: 1.05rem; color: var(--text-primary); margin-top: 20px; margin-bottom: 0;">
-          應手建圍工作室 創辦人 莊云行
-        </p>
-      </div>
-    </article>
-  </div>
-</section>
+  </section>
 
   <!-- 資源 (Useful Link / 專欄 / 贊助商廣告) -->
   <section id="resources" style="border-bottom: none;">
@@ -3138,5 +3216,47 @@ a.contact-value:hover {
       document.getElementById("current-year").textContent = new Date().getFullYear();
     })();
   </script>
+  <script>
+(function () {
+  // 輪播圓點
+  var show = document.querySelector(".hero-showcase");
+  if (show) {
+    var dots = document.createElement("div");
+    dots.className = "hero-dots";
+    dots.innerHTML = "<span></span><span></span><span></span>";
+    show.appendChild(dots);
+  }
+
+  // 圖片延遲載入（首頁輪播除外）
+  document.querySelectorAll("img").forEach(function (img) {
+    if (!img.closest(".hero-showcase")) img.setAttribute("loading", "lazy");
+  });
+
+  // 卡片捲動淡入
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var targets = document.querySelectorAll(
+    ".bento-card, .member-card, .partner-card, .project-card, .award-item, .contact-card, .resource-item, .blog-card, .sponsor-box"
+  );
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      el.classList.add("is-visible");
+      io.unobserve(el);
+      // 動畫結束後移除，避免干擾原本的 hover 效果
+      setTimeout(function () {
+        el.classList.remove("reveal", "is-visible");
+      }, 700);
+    });
+  }, { threshold: 0.12 });
+
+  targets.forEach(function (el) {
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+})();
+</script>
 </body>
 </html>
