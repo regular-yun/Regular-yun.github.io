@@ -411,13 +411,10 @@
             position: 'bottomright'
         }).addTo(map);
 
-        // 載入清爽明亮風格的 OpenStreetMap / CartoDB Positron 圖磚 (無需 API Key)
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-            subdomains: 'abcd',
+       L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', {
+            attribution: '&copy; <a href="https://maps.nlsc.gov.tw/">內政部國土測繪中心</a>',
             maxZoom: 19
         }).addTo(map);
-
         // 存放地圖標記參考
         const markersMap = {};
         const markersLayer = L.layerGroup().addTo(map);
