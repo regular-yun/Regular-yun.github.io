@@ -311,16 +311,27 @@
       animation: heroFadeCycle 30s infinite ease-in-out;
     }
 
-    .hero-showcase-slide:nth-child(1) {
-      animation-delay: 0s;
+    .hero-showcase-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      animation: heroFadeCycle 40s infinite ease-in-out;
     }
 
-    .hero-showcase-slide:nth-child(2) {
-      animation-delay: 10s;
-    }
+    .hero-showcase-slide:nth-child(1) { animation-delay: 0s; }
+    .hero-showcase-slide:nth-child(2) { animation-delay: 10s; }
+    .hero-showcase-slide:nth-child(3) { animation-delay: 20s; }
+    .hero-showcase-slide:nth-child(4) { animation-delay: 30s; }
 
-    .hero-showcase-slide:nth-child(3) {
-      animation-delay: 20s;
+    @keyframes heroFadeCycle {
+      0% { opacity: 0; }
+      4.5% { opacity: 1; }
+      25% { opacity: 1; }
+      29.5% { opacity: 0; }
+      100% { opacity: 0; }
     }
 
     @keyframes heroFadeCycle {
@@ -728,6 +739,22 @@
       margin-top: 64px;
       padding-top: 48px;
       border-top: 1px solid var(--border);
+    }
+    /* 區塊底部主視覺照片展示 */
+    .section-key-visual {
+      margin-top: 28px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--bg-card);
+    }
+
+    .section-key-visual img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      display: block;
     }
 
     /* =========================================
@@ -1883,16 +1910,16 @@
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.55);
       box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25);
-      animation: heroDot 30s infinite;
+      animation: heroDot 40s infinite;
     }
     .hero-dots span:nth-child(2) { animation-delay: 10s; }
     .hero-dots span:nth-child(3) { animation-delay: 20s; }
+    .hero-dots span:nth-child(4) { animation-delay: 30s; }
     @keyframes heroDot {
       0% { background: rgba(255, 255, 255, 0.55); transform: scale(1); }
-      1%, 33% { background: #ffffff; transform: scale(1.4); }
-      34%, 100% { background: rgba(255, 255, 255, 0.55); transform: scale(1); }
+      1%, 24.5% { background: #ffffff; transform: scale(1.4); }
+      25.5%, 100% { background: rgba(255, 255, 255, 0.55); transform: scale(1); }
     }
-
     /* 榮譽：每組第一項加色條強調 */
     .award-list > .award-item:first-child {
       border-left: 4px solid var(--accent-secondary);
@@ -1992,6 +2019,7 @@
         <img src="assets/背景4.jpg" alt="工作室展示照片 1" class="hero-showcase-slide" />
         <img src="assets/背景2.jpg" alt="工作室展示照片 2" class="hero-showcase-slide" />
         <img src="assets/背景3.jpg" alt="工作室展示照片 3" class="hero-showcase-slide" />
+         <img src="assets/主視覺.jpg" alt="工作室展示照片 3" class="hero-showcase-slide" />
       </div>
 
       <!-- 首頁四大核心卡片（Bento Grid 排版） -->
@@ -2202,6 +2230,14 @@
         </div>
 
         <div class="bento-grid">
+          <!-- 關於工作室主視覺 -->
+        <div class="section-key-visual">
+          <img
+            src="assets/主視覺.jpg"
+            alt="應手建圍工作室主視覺"
+            onerror="this.parentElement.style.display='none';"
+          />
+        </div>
           <!-- 工作室核心理念 -->
           <article class="bento-card col-12">
             <div class="bento-header">
@@ -2886,6 +2922,14 @@
           </p>
         </div>
       </article>
+      <!-- 聯絡區底部主視覺 -->
+      <div class="section-key-visual">
+        <img
+          src="assets/主視覺.jpg"
+          alt="應手建圍工作室主視覺"
+          onerror="this.parentElement.style.display='none';"
+        />
+      </div>
     </div>
   </section>
 
@@ -3241,7 +3285,7 @@
       if (show) {
         const dots = document.createElement("div");
         dots.className = "hero-dots";
-        dots.innerHTML = "<span></span><span></span><span></span>";
+       dots.innerHTML = "<span></span><span></span><span></span><span></span>";
         show.appendChild(dots);
       }
 
