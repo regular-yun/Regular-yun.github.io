@@ -324,21 +324,11 @@
     }
 
     @keyframes heroFadeCycle {
-      0% {
-        opacity: 0;
-      }
-      6% {
-        opacity: 1;
-      }
-      33.33% {
-        opacity: 1;
-      }
-      39.33% {
-        opacity: 0;
-      }
-      100% {
-        opacity: 0;
-      }
+      0% { opacity: 0; }
+      6% { opacity: 1; }
+      33.33% { opacity: 1; }
+      39.33% { opacity: 0; }
+      100% { opacity: 0; }
     }
 
     /* 首頁四大核心卡片網格（沿用 Bento Grid 樣式） */
@@ -400,6 +390,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       padding: 0 4px;
+      isolation: isolate;
     }
 
     .playful-title::after {
@@ -1863,69 +1854,66 @@
         flex-direction: column;
         align-items: flex-start;
       }
+
+      .hero-dots { bottom: 8px; }
     }
+
     /* ===== 美工強化補丁 ===== */
-.playful-title { isolation: isolate; }
+    /* 首頁輪播：填滿畫面 + 圓點指示 */
+    .hero-showcase-slide { object-fit: cover; }
+    .hero-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 2;
+    }
+    .hero-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25);
+      animation: heroDot 30s infinite;
+    }
+    .hero-dots span:nth-child(2) { animation-delay: 10s; }
+    .hero-dots span:nth-child(3) { animation-delay: 20s; }
+    @keyframes heroDot {
+      0% { background: rgba(255, 255, 255, 0.55); transform: scale(1); }
+      1%, 33% { background: #ffffff; transform: scale(1.4); }
+      34%, 100% { background: rgba(255, 255, 255, 0.55); transform: scale(1); }
+    }
 
-/* 首頁輪播：填滿畫面 + 圓點指示 */
-.hero-showcase-slide { object-fit: cover; }
-.hero-dots {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 12px;
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  z-index: 2;
-}
-.hero-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.55);
-  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25);
-  animation: heroDot 30s infinite;
-}
-.hero-dots span:nth-child(2) { animation-delay: 10s; }
-.hero-dots span:nth-child(3) { animation-delay: 20s; }
-@keyframes heroDot {
-  0% { background: rgba(255, 255, 255, 0.55); transform: scale(1); }
-  1%, 33% { background: #ffffff; transform: scale(1.4); }
-  34%, 100% { background: rgba(255, 255, 255, 0.55); transform: scale(1); }
-}
+    /* 榮譽：每組第一項加色條強調 */
+    .award-list > .award-item:first-child {
+      border-left: 4px solid var(--accent-secondary);
+    }
 
-/* 榮譽：每組第一項加色條強調 */
-.award-list > .award-item:first-child {
-  border-left: 4px solid var(--accent-secondary);
-}
+    /* 聯絡區：漸層收尾 */
+    #contact {
+      background: linear-gradient(180deg, var(--bg-primary), var(--accent-soft));
+    }
 
-/* 聯絡區：漸層收尾 */
-#contact {
-  background: linear-gradient(180deg, var(--bg-primary), var(--accent-soft));
-}
-
-/* 捲動進場動畫 */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-@media (max-width: 768px) {
-  .hero-dots { bottom: 8px; }
-}
+    /* 捲動進場動畫 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2369,7 +2357,7 @@
       <div class="project-thesis">
         <div class="project-thesis-label">核心主軸</div>
         <p>只提供有效且負責的方案：會先評估一件事是否划算，不符合期望會直接說明；創辦人強調跨域整合的意思是，參與成員沒有人可以說「這不是我負責的」，透過負責任的安排讓參與團隊成員發揮專長，完成委派任務。<br><br>我們只接我們有能力做好的案子。如果評估後覺得無力承攬，我們會直接跟你說，並推薦更適合的人給您。</p>
-      </div >
+      </div>
 
       <div class="project-grid">
         <!-- 卡片 01：研究資料分析 -->
@@ -2461,6 +2449,7 @@
                 >
                   📄 校園專題競賽 ↗
                 </a>
+                <!-- 競賽結果公布前暫時隱藏
                 <a
                   href="https://drive.google.com/file/d/1VPdzMwpx57jir2ZUAFrWM2zNDC75kDTV/view?usp=sharing"
                   target="_blank"
@@ -2468,24 +2457,15 @@
                   class="btn btn-outline btn-sm"
                 >
                   📋 大樹藥局提案詳細說明書 ↗
-                <a
-              href="https://drive.google.com/file/d/1YdMu-GQZ0qYK9tcwJIF077P-mODbQzcp/view?usp=drive_link"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline btn-sm"
-            >
-              📄 查看專案與提案內容 ↗
-            </a>
-            <!-- 競賽結果公布前暫時隱藏
-            <a
-              href="https://drive.google.com/file/d/1VPdzMwpx57jir2ZUAFrWM2zNDC75kDTV/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline btn-sm"
-            >
-              📋 大樹藥局提案詳細說明書 ↗
-            </a>
-            -->
+                </a>
+                -->
+              </div>
+              <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">
+                ※ 備註：由工作室完全出品，在專題競賽中取得特別獎並獲得參與學校創業計畫講習活動資格。
+              </p>
+            </div>
+          </div>
+        </article>
 
         <!-- 卡片 03：教育和知識服務 -->
         <article class="project-card">
@@ -2564,7 +2544,7 @@
               </ul>
             </div>
 
-          <!-- 競賽結果公布前暫時隱藏
+            <!-- 競賽結果公布前暫時隱藏
             <div class="detail-block">
               <h4>大樹藥局第四屆專案競賽 app 地圖（示意非實際合作通路）</h4>
               <p class="project-summary" style="margin-bottom: 8px;">
@@ -2729,27 +2709,28 @@
               />
             </div>
           </li>
-          <li class="award-item">
-              <div class="award-content">
-                <img
-                  src="assets/獎狀4.jpg"
-                  alt="獲獎獎狀 4"
-                  class="award-photo"
-                  onerror="this.style.display='none';"
-                />
-              </div>
-            </li>
 
-            <li class="award-item">
-              <div class="award-content">
-                <img
-                  src="assets/獎狀5.jpg"
-                  alt="獲獎獎狀 5"
-                  class="award-photo"
-                  onerror="this.style.display='none';"
-                />
-              </div>
-            </li>
+          <li class="award-item">
+            <div class="award-content">
+              <img
+                src="assets/獎狀4.jpg"
+                alt="獲獎獎狀 4"
+                class="award-photo"
+                onerror="this.style.display='none';"
+              />
+            </div>
+          </li>
+
+          <li class="award-item">
+            <div class="award-content">
+              <img
+                src="assets/獎狀5.jpg"
+                alt="獲獎獎狀 5"
+                class="award-photo"
+                onerror="this.style.display='none';"
+              />
+            </div>
+          </li>
         </ul>
       </div>
 
@@ -3247,49 +3228,42 @@
 
       // 7. 自動更新頁尾年份
       document.getElementById("current-year").textContent = new Date().getFullYear();
+
+      // 8. 輪播圓點與卡片捲動淡入動畫
+      const show = document.querySelector(".hero-showcase");
+      if (show) {
+        const dots = document.createElement("div");
+        dots.className = "hero-dots";
+        dots.innerHTML = "<span></span><span></span><span></span>";
+        show.appendChild(dots);
+      }
+
+      document.querySelectorAll("img").forEach(function (img) {
+        if (!img.closest(".hero-showcase")) img.setAttribute("loading", "lazy");
+      });
+
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const targets = document.querySelectorAll(
+          ".bento-card, .member-card, .partner-card, .project-card, .award-item, .contact-card, .resource-item, .blog-card, .sponsor-box"
+        );
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.classList.add("is-visible");
+            io.unobserve(el);
+            setTimeout(function () {
+              el.classList.remove("reveal", "is-visible");
+            }, 700);
+          });
+        }, { threshold: 0.12 });
+
+        targets.forEach(function (el) {
+          el.classList.add("reveal");
+          io.observe(el);
+        });
+      }
     })();
   </script>
-  <script>
-(function () {
-  // 輪播圓點
-  var show = document.querySelector(".hero-showcase");
-  if (show) {
-    var dots = document.createElement("div");
-    dots.className = "hero-dots";
-    dots.innerHTML = "<span></span><span></span><span></span>";
-    show.appendChild(dots);
-  }
-
-  // 圖片延遲載入（首頁輪播除外）
-  document.querySelectorAll("img").forEach(function (img) {
-    if (!img.closest(".hero-showcase")) img.setAttribute("loading", "lazy");
-  });
-
-  // 卡片捲動淡入
-  if (!("IntersectionObserver" in window)) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  var targets = document.querySelectorAll(
-    ".bento-card, .member-card, .partner-card, .project-card, .award-item, .contact-card, .resource-item, .blog-card, .sponsor-box"
-  );
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      var el = entry.target;
-      el.classList.add("is-visible");
-      io.unobserve(el);
-      // 動畫結束後移除，避免干擾原本的 hover 效果
-      setTimeout(function () {
-        el.classList.remove("reveal", "is-visible");
-      }, 700);
-    });
-  }, { threshold: 0.12 });
-
-  targets.forEach(function (el) {
-    el.classList.add("reveal");
-    io.observe(el);
-  });
-})();
-</script>
 </body>
 </html>
