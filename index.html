@@ -15,52 +15,51 @@
        1. 主題變數與基礎設定 (Figma 現代編輯風)
        ========================================= */
     :root {
-      --bg-primary: #fbfcfd;
-      --bg-secondary: #f3f6f9;
-      --bg-card: #ffffff;
-      --bg-subtle: #f8fafc;
-      --bg-tag: #eef2f6;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #0d9488;
-      --accent-hover: #0f766e;
-      --accent-secondary: #f59e0b;
-      --accent-soft: rgba(13, 148, 136, 0.1);
-      --accent-soft-text: #0f766e;
-      --warm-soft: rgba(245, 158, 11, 0.12);
-      --warm-text: #b45309;
-      --border: #e2e8f0;
-      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.03);
-      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-      --nav-bg: rgba(251, 252, 253, 0.85);
-      --radius-lg: 20px;
-      --radius: 14px;
-      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      --font-display: "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      --font-sans: "Plus Jakarta Sans", -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      --bg-primary: #F3F1ED;        /* 莫蘭迪暖燕麥底色 */
+      --bg-secondary: #E8E6E0;      /* 莫蘭迪亞麻灰（偶數區塊背景） */
+      --bg-card: #FAF9F6;           /* 溫潤象牙白卡片，與背景拉出柔和層次 */
+      --bg-tag: #E2DFD7;            /* 莫蘭迪淺石灰標籤底色 */
+      --text-primary: #2F3634;      /* 深炭灰綠主文字（比純黑更柔和不刺眼） */
+      --text-secondary: #586360;    /* 莫蘭迪灰綠次要文字 */
+      --text-muted: #7C8784;        /* 霧灰輔助說明文字 */
+      --accent: #6B8E82;            /* 莫蘭迪鼠尾草綠（主強調色） */
+      --accent-hover: #56776C;      /* 深鼠尾草綠（滑鼠懸停） */
+      --accent-light: #89A89D;      /* 淺鼠尾草綠 */
+      --accent-soft: #DCE5E1;       /* 莫蘭迪薄荷霧綠（標籤與柔光底色） */
+      --accent-soft-text: #466359;  /* 柔光底色上的深綠字 */
+      --border: #D6D3CB;            /* 莫蘭迪暖灰邊框 */
+      --border-hover: #9BB5AC;      /* 懸停邊框色 */
+      --danger: #B85D5D;            /* 莫蘭迪磚紅（錯誤提示） */
+      --shadow-sm: 0 2px 10px rgba(47, 54, 52, 0.04);
+      --shadow: 0 10px 30px -10px rgba(47, 54, 52, 0.08);
+      --shadow-hover: 0 18px 36px -12px rgba(107, 142, 130, 0.18);
+      --nav-bg: rgba(243, 241, 237, 0.86);
+      --grid-dot: rgba(107, 142, 130, 0.16);
+      --radius: 16px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     [data-theme="dark"] {
-      --bg-primary: #090d16;
-      --bg-secondary: #0f1623;
-      --bg-card: #151e2e;
-      --bg-subtle: #1b2538;
-      --bg-tag: #243047;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #2dd4bf;
-      --accent-hover: #5eead4;
-      --accent-secondary: #fbbf24;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --accent-soft-text: #5eead4;
-      --warm-soft: rgba(251, 191, 36, 0.14);
-      --warm-text: #fcd34d;
-      --border: #263248;
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
-      --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
-      --nav-bg: rgba(9, 13, 22, 0.85);
+      --bg-primary: #1C201E;        /* 莫蘭迪深墨綠灰（夜間底色） */
+      --bg-secondary: #232826;      /* 莫蘭迪深岩灰（夜間偶數區塊） */
+      --bg-card: #2A302D;           /* 夜間卡片底色 */
+      --bg-tag: #353D39;            /* 夜間標籤底色 */
+      --text-primary: #EDEBE6;      /* 暖米白主文字 */
+      --text-secondary: #C2C5BF;    /* 淺灰綠次要文字 */
+      --text-muted: #939994;        /* 霧灰輔助文字 */
+      --accent: #8FB3A6;            /* 莫蘭迪霧松綠（夜間主強調色） */
+      --accent-hover: #A6C7BB;      /* 淺霧松綠 */
+      --accent-light: #A6C7BB;
+      --accent-soft: rgba(143, 179, 166, 0.16);
+      --accent-soft-text: #B4D1C6;
+      --border: #3B433F;            /* 夜間邊框 */
+      --border-hover: rgba(143, 179, 166, 0.45);
+      --danger: #D47A7A;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+      --shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.4);
+      --shadow-hover: 0 18px 38px -12px rgba(143, 179, 166, 0.16);
+      --nav-bg: rgba(28, 32, 30, 0.86);
+      --grid-dot: rgba(143, 179, 166, 0.14);
     }
 
         * {
