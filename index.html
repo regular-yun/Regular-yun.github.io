@@ -3047,126 +3047,142 @@
         </ul>
       </div>
 
-      <!-- 分支二：專欄（部落格文章模板） -->
+      <!-- 分支二：專欄（每篇獨立顯示） -->
       <div class="resource-branch" id="resource-blog">
         <div class="branch-header">
           <h3 class="branch-title">✍️ 專欄</h3>
         </div>
 
-        <div class="blog-grid">
-          <!-- 文章 1：再見小布（內嵌 PDF 檢視器） -->
-          <article class="blog-card">
-            <div class="blog-meta">
-              <span class="blog-category">生命教育 × 校園故事</span>
-              <span>110 學年度</span>
-            </div>
-            <h4 class="blog-title">【獲獎作品】〈再見小布〉——教育部「用寵愛記錄生命篇章」校園動物故事競賽全國第一名</h4>
-            <p class="blog-excerpt">記錄與國立鳳山高級中學校狗「小布」相伴、照顧到告別的生命歷程，獲國教署校園動物故事競賽高中職組第一名。</p>
-            <button type="button" class="btn btn-outline btn-sm" onclick="const card = this.closest('.blog-card'); const open = card.classList.toggle('is-expanded'); this.textContent = open ? '收起文章 ↑' : '閱讀全文 ↓';">
-              閱讀全文 ↓
-            </button>
-            <div class="blog-full-content">
-              <p style="margin-bottom: 10px; font-size: 0.85rem; color: var(--text-muted);">
-                ※ 可直接在下方視窗滑動翻頁閱讀完整作品與獎狀紀錄：
-              </p>
-              <iframe
-                src="https://drive.google.com/file/d/1I4LLkaZkgmp7H0tJ0ngfCw25Me3HDIkA/preview"
-                title="再見小布 PDF 閱讀器"
-                width="100%"
-                height="560"
-                style="border: 1px solid var(--border); border-radius: 12px;"
-                loading="lazy"
-              ></iframe>
-            </div>
-
-            <!-- 文章：小論文特優（內嵌 PDF 檢視器） -->
-          <article class="blog-card">
-            <div class="blog-meta">
-              <span class="blog-category">生醫公衛 × 專題研究</span>
-              <span>110 學年度</span>
-            </div>
-            <h4 class="blog-title">【全國小論文特優】高中學生對新冠肺炎突破性感染的認知之探討</h4>
-            <p class="blog-excerpt">全國高級中等學校小論文寫作比賽（1110315 梯次）二年級特優作品，透過問卷實證分析高中生對疫苗突破性感染的認知程度與衛教資訊來源。</p>
-            <button type="button" class="btn btn-outline btn-sm" onclick="const card = this.closest('.blog-card'); const open = card.classList.toggle('is-expanded'); this.textContent = open ? '收起文章 ↑' : '閱讀全文 ↓';">
-              閱讀全文 ↓
-            </button>
-            <div class="blog-full-content">
-              <p style="margin-bottom: 10px; font-size: 0.85rem; color: var(--text-muted);">
-                ※ 可直接在下方視窗滑動翻頁閱讀完整小論文與獎狀紀錄：
-              </p>
-              <iframe
-                src="https://drive.google.com/file/d/1itkdQQZbpwnmKY0BLT3i6hxbNForhV2e/preview"
-                title="高中學生對新冠肺炎突破性感染的認知之探討 PDF 閱讀器"
-                width="100%"
-                height="560"
-                style="border: 1px solid var(--border); border-radius: 12px;"
-                loading="lazy"
-              ></iframe>
-            </div>
-          </article>
-
-            <!-- 文章：閱讀心得特優（內嵌 PDF 檢視器） -->
-          <article class="blog-card">
-            <div class="blog-meta">
-              <span class="blog-category">閱讀心得 × 生命省思</span>
-              <span>110 學年度</span>
-            </div>
-            <h4 class="blog-title">【全國閱讀心得特優】《在天堂遇見的五個人》觀後感</h4>
-            <p class="blog-excerpt">全國高級中等學校閱讀心得寫作比賽（1101010 梯次）二年級特優作品，從「傳承、犧牲、寬恕、愛與歸屬」五個人生課題探討生命連結與存在的價值。</p>
-            <button type="button" class="btn btn-outline btn-sm" onclick="const card = this.closest('.blog-card'); const open = card.classList.toggle('is-expanded'); this.textContent = open ? '收起文章 ↑' : '閱讀全文 ↓';">
-              閱讀全文 ↓
-            </button>
-            <div class="blog-full-content">
-              <p style="margin-bottom: 10px; font-size: 0.85rem; color: var(--text-muted);">
-                ※ 可直接在下方視窗滑動翻頁閱讀完整閱讀心得與獎狀紀錄：
-              </p>
-              <iframe
-                src="https://drive.google.com/file/d/17qlfBJD1IthTtaoyFMmbO5rTYYYaHY21/preview"
-                title="《在天堂遇見的五個人》觀後感 PDF 閱讀器"
-                width="100%"
-                height="560"
-                style="border: 1px solid var(--border); border-radius: 12px;"
-                loading="lazy"
-              ></iframe>
-            </div>
-          </article>
-            
-          </article>
-          <!-- 文章模板 1（日後新增文章直接複製此 <article> 區塊） -->
-          <article class="blog-card">
-            <div class="blog-meta">
-              <span class="blog-category">藥學 × 跨領域觀察</span>
-              <span>2026.12.04</span>
-            </div>
-            <h4 class="blog-title">【專欄預告】當臨床藥學遇見 AI：我們如何打造接地氣的社區健康服務</h4>
-            <p class="blog-excerpt">從專題競賽與實務觀察出發，分享我們如何串聯藥局、長照與數位工具，讓專業知識真正走進生活。</p>
-            <button type="button" class="btn btn-outline btn-sm" onclick="const card = this.closest('.blog-card'); const open = card.classList.toggle('is-expanded'); this.textContent = open ? '收起文章 ↑' : '閱讀全文 ↓';">
-              閱讀全文 ↓
-            </button>
-            <div class="blog-full-content">
-              <p>（就說還沒放好了 小傻瓜）</p>
-              <p>未來再弄</p>
-            </div>
-          </article>
-
-          <!-- 文章模板 2 -->
-          <article class="blog-card">
-            <div class="blog-meta">
-              <span class="blog-category">學習策略 × 教學隨筆</span>
-              <span>2026.12.04</span>
-            </div>
-            <h4 class="blog-title">【專欄預告】從自學多益到跨科頂標：高效拆解考題的底層邏輯</h4>
-            <p class="blog-excerpt">整理多年教學與重考實戰經驗，談談如何跳脫死背框架，建立真正屬於自己的知識網路。</p>
-            <button type="button" class="btn btn-outline btn-sm" onclick="const card = this.closest('.blog-card'); const open = card.classList.toggle('is-expanded'); this.textContent = open ? '收起文章 ↑' : '閱讀全文 ↓';">
-              閱讀全文 ↓
-            </button>
-            <div class="blog-full-content">
-              <p>（小鯊瓜 就說還沒架設好）</p>
-            </div>
-          </article>
+        <!-- 獨立文章選擇列（點擊切換單篇獨立顯示） -->
+        <div class="blog-switcher" role="tablist" aria-label="專欄文章列表">
+          <button type="button" class="btn btn-outline btn-sm blog-tab-btn is-active" onclick="switchBlogPost('post-xiaobu', this)">
+            1. 〈再見小布〉校園動物故事全國第一名
+          </button>
+          <button type="button" class="btn btn-outline btn-sm blog-tab-btn" onclick="switchBlogPost('post-covid', this)">
+            2. 全國小論文特優：新冠肺炎突破性感染探討
+          </button>
+          <button type="button" class="btn btn-outline btn-sm blog-tab-btn" onclick="switchBlogPost('post-fivepeople', this)">
+            3. 全國閱讀心得特優：《在天堂遇見的五個人》
+          </button>
+          <button type="button" class="btn btn-outline btn-sm blog-tab-btn" onclick="switchBlogPost('post-ai-pharmacy', this)">
+            4. 【預告】當臨床藥學遇見 AI
+          </button>
+          <button type="button" class="btn btn-outline btn-sm blog-tab-btn" onclick="switchBlogPost('post-study-logic', this)">
+            5. 【預告】從自學多益到跨科頂標
+          </button>
         </div>
+
+        <!-- 獨立文章 1：再見小布 -->
+        <article class="blog-standalone-article is-active" id="post-xiaobu">
+          <div class="blog-meta">
+            <span class="blog-category">生命教育 × 校園故事</span>
+            <span>110 學年度</span>
+          </div>
+          <h4 class="blog-title">【獲獎作品】〈再見小布〉——教育部「用寵愛記錄生命篇章」校園動物故事競賽全國第一名</h4>
+          <p class="blog-excerpt">記錄與國立鳳山高級中學校狗「小布」相伴、照顧到告別的生命歷程，獲國教署校園動物故事競賽高中職組第一名。</p>
+          <div class="blog-article-body">
+            <p style="margin-bottom: 10px; font-size: 0.85rem; color: var(--text-muted);">
+              ※ 可直接在下方視窗滑動翻頁閱讀完整作品與獎狀紀錄：
+            </p>
+            <iframe
+              src="https://drive.google.com/file/d/1I4LLkaZkgmp7H0tJ0ngfCw25Me3HDIkA/preview"
+              title="再見小布 PDF 閱讀器"
+              width="100%"
+              height="560"
+              style="border: 1px solid var(--border); border-radius: 12px;"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </article>
+
+        <!-- 獨立文章 2：小論文特優 -->
+        <article class="blog-standalone-article" id="post-covid">
+          <div class="blog-meta">
+            <span class="blog-category">生醫公衛 × 專題研究</span>
+            <span>110 學年度</span>
+          </div>
+          <h4 class="blog-title">【全國小論文特優】高中學生對新冠肺炎突破性感染的認知之探討</h4>
+          <p class="blog-excerpt">全國高級中等學校小論文寫作比賽（1110315 梯次）二年級特優作品，透過問卷實證分析高中生對疫苗突破性感染的認知程度與衛教資訊來源。</p>
+          <div class="blog-article-body">
+            <p style="margin-bottom: 10px; font-size: 0.85rem; color: var(--text-muted);">
+              ※ 可直接在下方視窗滑動翻頁閱讀完整小論文與獎狀紀錄：
+            </p>
+            <iframe
+              src="https://drive.google.com/file/d/1itkdQQZbpwnmKY0BLT3i6hxbNForhV2e/preview"
+              title="高中學生對新冠肺炎突破性感染的認知之探討 PDF 閱讀器"
+              width="100%"
+              height="560"
+              style="border: 1px solid var(--border); border-radius: 12px;"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </article>
+
+        <!-- 獨立文章 3：閱讀心得特優 -->
+        <article class="blog-standalone-article" id="post-fivepeople">
+          <div class="blog-meta">
+            <span class="blog-category">閱讀心得 × 生命省思</span>
+            <span>110 學年度</span>
+          </div>
+          <h4 class="blog-title">【全國閱讀心得特優】《在天堂遇見的五個人》觀後感</h4>
+          <p class="blog-excerpt">全國高級中等學校閱讀心得寫作比賽（1101010 梯次）二年級特優作品，從「傳承、犧牲、寬恕、愛與歸屬」五個人生課題探討生命連結與存在的價值。</p>
+          <div class="blog-article-body">
+            <p style="margin-bottom: 10px; font-size: 0.85rem; color: var(--text-muted);">
+              ※ 可直接在下方視窗滑動翻頁閱讀完整閱讀心得與獎狀紀錄：
+            </p>
+            <iframe
+              src="https://drive.google.com/file/d/17qlfBJD1IthTtaoyFMmbO5rTYYYaHY21/preview"
+              title="《在天堂遇見的五個人》觀後感 PDF 閱讀器"
+              width="100%"
+              height="560"
+              style="border: 1px solid var(--border); border-radius: 12px;"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </article>
+
+        <!-- 獨立文章 4：專欄預告 1 -->
+        <article class="blog-standalone-article" id="post-ai-pharmacy">
+          <div class="blog-meta">
+            <span class="blog-category">藥學 × 跨領域觀察</span>
+            <span>2026.12.04</span>
+          </div>
+          <h4 class="blog-title">【專欄預告】當臨床藥學遇見 AI：我們如何打造接地氣的社區健康服務</h4>
+          <p class="blog-excerpt">從專題競賽與實務觀察出發，分享我們如何串聯藥局、長照與數位工具，讓專業知識真正走進生活。</p>
+          <div class="blog-article-body">
+            <p>（就說還沒放好了 小傻瓜）</p>
+            <p>未來再弄</p>
+          </div>
+        </article>
+
+        <!-- 獨立文章 5：專欄預告 2 -->
+        <article class="blog-standalone-article" id="post-study-logic">
+          <div class="blog-meta">
+            <span class="blog-category">學習策略 × 教學隨筆</span>
+            <span>2026.12.04</span>
+          </div>
+          <h4 class="blog-title">【專欄預告】從自學多益到跨科頂標：高效拆解考題的底層邏輯</h4>
+          <p class="blog-excerpt">整理多年教學與重考實戰經驗，談談如何跳脫死背框架，建立真正屬於自己的知識網路。</p>
+          <div class="blog-article-body">
+            <p>（小鯊瓜 就說還沒架設好）</p>
+          </div>
+        </article>
       </div>
 
+      <script>
+        function switchBlogPost(postId, btnEl) {
+          const container = document.getElementById('resource-blog');
+          if (!container) return;
+
+          container.querySelectorAll('.blog-standalone-article').forEach(function (article) {
+            article.classList.toggle('is-active', article.id === postId);
+          });
+
+          container.querySelectorAll('.blog-tab-btn').forEach(function (btn) {
+            btn.classList.toggle('is-active', btn === btnEl);
+          });
+        }
+      </script>
       <!-- 分支三：贊助商廣告 -->
       <div class="resource-branch" id="resource-sponsors">
         <div class="branch-header">
