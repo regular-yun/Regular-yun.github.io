@@ -1612,7 +1612,45 @@
       gap: 20px;
       align-items: start;
     }
+/* 專欄：文章選擇列與獨立文章容器 */
+.blog-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
 
+.blog-tab-btn.is-active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.blog-standalone-article {
+  display: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.blog-standalone-article.is-active {
+  display: block;
+}
+
+.blog-article-body {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.9;
+}
+
+.blog-article-body p {
+  margin-bottom: 14px;
+}
     .blog-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
