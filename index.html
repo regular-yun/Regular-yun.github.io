@@ -2007,7 +2007,7 @@
           </ul>
         </li>
         <li><a href="#projects">專案</a></li>
-        <li><a href="#portfolio">學習歷程</a></li>
+        <li><a href="#portfolio">登錄系統</a></li>
         <li><a href="#awards">榮譽</a></li>
         <li><a href="#contact">聯絡</a></li>
         <li class="nav-dropdown">
@@ -2699,46 +2699,33 @@
     </div>
   </section>
 
-  <!-- 學習歷程 (一對一專屬密碼分流 + 多超連結) -->
-  <section id="portfolio">
+  <!-- 登錄系統 -->
+  <section id="login-system">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Learning Record</span>
-        <h2 class="section-title">學習歷程</h2>
+        <span class="section-label">Login System</span>
+        <h2 class="section-title">登錄系統</h2>
       </div>
 
-      <!-- 密碼輸入框 -->
-      <div class="lock-box" id="student-lock">
-        <div class="lock-icon">🔒</div>
-        <h3>專屬學習與訓練檔案</h3>
-        <p>請輸入專屬密碼，開啟對應的課程進度 Google 文件與雲端資料夾。</p>
-        <form class="lock-form" id="student-form">
-          <input
-            type="password"
-            id="student-password"
-            class="lock-input"
-            placeholder="請輸入專屬密碼"
-            aria-label="輸入專屬密碼"
-            required
-          />
-          <button type="submit" class="btn btn-primary">開啟檔案</button>
-        </form>
-        <p class="lock-error" id="student-error">密碼錯誤，請確認後重新輸入。</p>
-      </div>
-
-      <!-- 解鎖後的個人專屬檔案卡片（依據輸入的密碼動態顯示對應學生） -->
-      <div class="portfolio-unlocked" id="student-unlocked">
-        <article class="portfolio-card">
-          <div class="portfolio-card-header">
-            <div>
-              <span class="portfolio-subject-tag" id="student-subject"></span>
-              <h3 id="student-name"></h3>
-            </div>
-            <button type="button" class="btn btn-outline btn-sm" id="student-relock">鎖定返回</button>
-          </div>
-          <p class="portfolio-note" id="student-note"></p>
-          <div class="link-pill-group" id="student-links"></div>
-        </article>
+      <div class="bento-card col-12">
+        <iframe
+          src="https://regular-yun.github.io/ai-ysjw-office/newshow.html"
+          title="應手建圍工作室登錄系統"
+          class="project-map-frame"
+          style="height: 680px; margin-top: 0;"
+          loading="lazy"
+        ></iframe>
+        <div class="project-map-note">
+          <span>※ 若畫面無法正常顯示，請點擊右側按鈕於新分頁開啟。</span>
+          <a
+            href="https://regular-yun.github.io/ai-ysjw-office/newshow.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm"
+          >
+            前往登錄系統 ↗
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -3347,71 +3334,7 @@
         });
       });
 
-      // 4. 一對一學生獨立密碼驗證與渲染
-      const studentLock = document.getElementById("student-lock");
-      const studentUnlocked = document.getElementById("student-unlocked");
-      const studentForm = document.getElementById("student-form");
-      const studentInput = document.getElementById("student-password");
-      const studentError = document.getElementById("student-error");
-      const studentRelock = document.getElementById("student-relock");
-
-      function renderStudentFile(record) {
-        document.getElementById("student-subject").textContent = record.subject;
-        document.getElementById("student-name").textContent = record.studentName;
-        document.getElementById("student-note").textContent = record.note;
-
-        const linksContainer = document.getElementById("student-links");
-        linksContainer.innerHTML = "";
-        record.links.forEach(function (item) {
-          const a = document.createElement("a");
-          a.href = item.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.className = item.type === "folder" ? "link-pill folder" : "link-pill";
-          a.textContent = item.label + " ↗";
-          linksContainer.appendChild(a);
-        });
-
-        studentLock.style.display = "none";
-        studentUnlocked.classList.add("is-visible");
-        studentError.style.display = "none";
-      }
-
-      const savedStudentPwd = sessionStorage.getItem("unlocked-student-pwd");
-      if (savedStudentPwd) {
-        const matched = STUDENT_FILES.find(function (s) {
-          return s.password === savedStudentPwd;
-        });
-        if (matched) {
-          renderStudentFile(matched);
-        }
-      }
-
-      if (studentForm) {
-        studentForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          const entered = studentInput.value.trim();
-          const matched = STUDENT_FILES.find(function (s) {
-            return s.password === entered;
-          });
-
-          if (matched) {
-            sessionStorage.setItem("unlocked-student-pwd", entered);
-            renderStudentFile(matched);
-            studentInput.value = "";
-          } else {
-            studentError.style.display = "block";
-          }
-        });
-      }
-
-      if (studentRelock) {
-        studentRelock.addEventListener("click", function () {
-          sessionStorage.removeItem("unlocked-student-pwd");
-          studentUnlocked.classList.remove("is-visible");
-          studentLock.style.display = "block";
-        });
-      }
+      
 
       // 5. 一鍵複製信箱與 LINE ID
       function bindCopyButton(btnId, textToCopy) {
