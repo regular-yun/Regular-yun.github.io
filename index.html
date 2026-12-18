@@ -6,53 +6,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>應手建圍工作室 | 跨領域整合服務</title>
   <meta name="description" content="結合藥學、職能治療、護理長照、教育、健身與 AI，致力讓科技服務社會的跨領域整合團隊。" />
-  <!-- 引入活潑圓體 (Zen Maru Gothic) 與現代無襯線字體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     /* =========================================
-       1. 主題變數與基礎設定 (Figma 現代編輯風)
+       1. 主題變數與基礎設定 (莫蘭迪編輯風)
        ========================================= */
     :root {
-      --bg-primary: #F3F1ED;        /* 莫蘭迪暖燕麥底色 */
-      --bg-secondary: #E8E6E0;      /* 莫蘭迪亞麻灰（偶數區塊背景） */
-      --bg-card: #FAF9F6;           /* 溫潤象牙白卡片，與背景拉出柔和層次 */
-      --bg-tag: #E2DFD7;            /* 莫蘭迪淺石灰標籤底色 */
-      --text-primary: #2F3634;      /* 深炭灰綠主文字（比純黑更柔和不刺眼） */
-      --text-secondary: #586360;    /* 莫蘭迪灰綠次要文字 */
-      --text-muted: #7C8784;        /* 霧灰輔助說明文字 */
-      --accent: #6B8E82;            /* 莫蘭迪鼠尾草綠（主強調色） */
-      --accent-hover: #56776C;      /* 深鼠尾草綠（滑鼠懸停） */
-      --accent-light: #89A89D;      /* 淺鼠尾草綠 */
-      --accent-soft: #DCE5E1;       /* 莫蘭迪薄荷霧綠（標籤與柔光底色） */
-      --accent-soft-text: #466359;  /* 柔光底色上的深綠字 */
-      --border: #D6D3CB;            /* 莫蘭迪暖灰邊框 */
-      --border-hover: #9BB5AC;      /* 懸停邊框色 */
-      --danger: #B85D5D;            /* 莫蘭迪磚紅（錯誤提示） */
+      --bg-primary: #F3F1ED;
+      --bg-secondary: #E8E6E0;
+      --bg-card: #FAF9F6;
+      --bg-subtle: #EFEDE8;
+      --bg-tag: #E2DFD7;
+      --text-primary: #2F3634;
+      --text-secondary: #586360;
+      --text-muted: #7C8784;
+      --accent: #6B8E82;
+      --accent-hover: #56776C;
+      --accent-light: #89A89D;
+      --accent-secondary: #C89B54;
+      --accent-soft: #DCE5E1;
+      --accent-soft-text: #466359;
+      --warm-soft: rgba(200, 155, 84, 0.16);
+      --warm-text: #8A652A;
+      --border: #D6D3CB;
+      --border-hover: #9BB5AC;
+      --danger: #B85D5D;
       --shadow-sm: 0 2px 10px rgba(47, 54, 52, 0.04);
       --shadow: 0 10px 30px -10px rgba(47, 54, 52, 0.08);
       --shadow-hover: 0 18px 36px -12px rgba(107, 142, 130, 0.18);
       --nav-bg: rgba(243, 241, 237, 0.86);
       --grid-dot: rgba(107, 142, 130, 0.16);
+      --radius-lg: 20px;
       --radius: 16px;
       --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
     }
 
     [data-theme="dark"] {
-      --bg-primary: #1C201E;        /* 莫蘭迪深墨綠灰（夜間底色） */
-      --bg-secondary: #232826;      /* 莫蘭迪深岩灰（夜間偶數區塊） */
-      --bg-card: #2A302D;           /* 夜間卡片底色 */
-      --bg-tag: #353D39;            /* 夜間標籤底色 */
-      --text-primary: #EDEBE6;      /* 暖米白主文字 */
-      --text-secondary: #C2C5BF;    /* 淺灰綠次要文字 */
-      --text-muted: #939994;        /* 霧灰輔助文字 */
-      --accent: #8FB3A6;            /* 莫蘭迪霧松綠（夜間主強調色） */
-      --accent-hover: #A6C7BB;      /* 淺霧松綠 */
+      --bg-primary: #1C201E;
+      --bg-secondary: #232826;
+      --bg-card: #2A302D;
+      --bg-subtle: #2F3633;
+      --bg-tag: #353D39;
+      --text-primary: #EDEBE6;
+      --text-secondary: #C2C5BF;
+      --text-muted: #939994;
+      --accent: #8FB3A6;
+      --accent-hover: #A6C7BB;
       --accent-light: #A6C7BB;
+      --accent-secondary: #D9B472;
       --accent-soft: rgba(143, 179, 166, 0.16);
       --accent-soft-text: #B4D1C6;
-      --border: #3B433F;            /* 夜間邊框 */
+      --warm-soft: rgba(217, 180, 114, 0.16);
+      --warm-text: #E6C88C;
+      --border: #3B433F;
       --border-hover: rgba(143, 179, 166, 0.45);
       --danger: #D47A7A;
       --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
@@ -62,7 +72,7 @@
       --grid-dot: rgba(143, 179, 166, 0.14);
     }
 
-        * {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -171,7 +181,7 @@
     }
 
     .brand-highlight {
-      background: linear-gradient(120deg, var(--accent) 0%, #0284c7 100%);
+      background: linear-gradient(120deg, var(--accent) 0%, #4A7065 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       display: inline-block;
@@ -279,7 +289,7 @@
     }
 
     /* =========================================
-       3. Hero 區塊（文字在上、完整照片輪播在下・每 10 秒循環）
+       3. Hero 區塊（文字在上、照片輪播在下）
        ========================================= */
     .hero {
       padding: 96px 0 84px;
@@ -316,7 +326,6 @@
       z-index: 1;
     }
 
-    /* 左右手動切換按鈕 */
     .hero-nav-btn {
       position: absolute;
       top: 50%;
@@ -347,7 +356,32 @@
     .hero-nav-prev { left: 12px; }
     .hero-nav-next { right: 12px; }
 
-    /* 首頁四大核心卡片網格（沿用 Bento Grid 樣式） */
+    .hero-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .hero-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .hero-dots span.is-active {
+      background: #ffffff;
+      transform: scale(1.4);
+    }
+
     .hero-bento-grid {
       margin-top: 44px;
       text-align: left;
@@ -402,7 +436,7 @@
     .playful-title {
       display: inline-block;
       position: relative;
-      background: linear-gradient(135deg, var(--accent) 0%, #0284c7 55%, #f59e0b 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, #4A7065 55%, var(--accent-secondary) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       padding: 0 4px;
@@ -427,7 +461,6 @@
       max-width: 680px;
     }
 
-    /* 首頁高級英文標語 */
     .hero-motto-en {
       font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
       font-size: clamp(1.35rem, 2.8vw, 1.85rem);
@@ -442,16 +475,6 @@
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       line-height: 1.4;
-    }
-
-    .hero-tagline-en {
-      font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: var(--text-primary);
-      margin-bottom: 10px;
-      line-height: 1.35;
     }
 
     .hero-tagline-zh {
@@ -481,17 +504,18 @@
       font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
+      font-family: inherit;
       transition: all var(--transition);
     }
 
     .btn-primary {
       background-color: var(--accent);
       color: #ffffff;
-      box-shadow: 0 6px 18px -4px rgba(13, 148, 136, 0.45);
+      box-shadow: 0 6px 18px -4px rgba(107, 142, 130, 0.45);
     }
 
     [data-theme="dark"] .btn-primary {
-      color: #042f2e;
+      color: #1C201E;
     }
 
     .btn-primary:hover {
@@ -501,7 +525,7 @@
     }
 
     [data-theme="dark"] .btn-primary:hover {
-      color: #042f2e;
+      color: #1C201E;
     }
 
     .btn-outline {
@@ -745,7 +769,7 @@
       padding-top: 48px;
       border-top: 1px solid var(--border);
     }
-    /* 區塊底部主視覺照片展示 */
+
     .section-key-visual {
       margin-top: 28px;
       border-radius: var(--radius-lg);
@@ -774,12 +798,6 @@
     @keyframes cursorBlink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0; }
-    }
-
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
     }
 
     .member-card {
@@ -830,11 +848,11 @@
       font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
-      background: linear-gradient(120deg, #0d9488, #0284c7, #8b5cf6, #0d9488);
+      background: linear-gradient(120deg, #6B8E82, #4A7065, #C89B54, #6B8E82);
       background-size: 250% 250%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      border: 1px solid rgba(13, 148, 136, 0.35);
+      border: 1px solid rgba(107, 142, 130, 0.4);
       animation: techFlow 4s ease infinite;
       margin-bottom: 12px;
     }
@@ -900,7 +918,6 @@
       font-weight: 700;
     }
 
-    /* 團隊枝幹分類標題與夥伴履歷卡片 */
     .team-branch {
       margin-bottom: 44px;
     }
@@ -916,21 +933,6 @@
       margin-bottom: 20px;
       padding-bottom: 10px;
       border-bottom: 1px dashed var(--border);
-    }
-
-    .branch-badge {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--accent-soft-text);
-      background: var(--accent-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
-    }
-
-    .branch-badge.partner {
-      color: var(--warm-text);
-      background: var(--warm-soft);
     }
 
     .branch-title {
@@ -1063,7 +1065,7 @@
     }
 
     .project-thesis p {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -1075,7 +1077,6 @@
       align-items: start;
     }
 
-    /* 外接互動地圖 iframe 容器 */
     .project-map-frame {
       width: 100%;
       height: 540px;
@@ -1159,11 +1160,6 @@
       font-weight: 900;
     }
 
-    .project-summary {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-    }
-
     .project-hint {
       font-size: 0.82rem;
       color: var(--accent);
@@ -1206,125 +1202,11 @@
       margin-bottom: 4px;
     }
 
-    /* =========================================
-       7. 學習歷程 (一對一專屬密碼分流 + 多超連結)
-       ========================================= */
-    .lock-box {
-      max-width: 520px;
-      margin: 0 auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .lock-icon {
-      font-size: 2rem;
-      margin-bottom: 10px;
-    }
-
-    .lock-box h3 {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      font-weight: 900;
-      margin-bottom: 8px;
-    }
-
-    .lock-box p {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-
-    .lock-form {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .lock-input {
-      flex: 1;
-      max-width: 250px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      font-size: 0.95rem;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .lock-input:focus {
-      border-color: var(--accent);
-    }
-
-    .lock-error {
-      color: #ef4444;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-top: 10px;
-      display: none;
-    }
-
-    .portfolio-unlocked {
-      display: none;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .portfolio-unlocked.is-visible {
-      display: block;
-    }
-
-    .portfolio-card {
-      background: var(--bg-card);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius-lg);
-      padding: 30px;
-      box-shadow: var(--shadow);
-    }
-
-    .portfolio-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .portfolio-subject-tag {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent-soft-text);
-      background: var(--accent-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .portfolio-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 900;
-    }
-
-    .portfolio-note {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-
     .link-pill-group {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+      padding-top: 12px;
     }
 
     .link-pill {
@@ -1333,7 +1215,7 @@
       gap: 6px;
       padding: 10px 18px;
       border-radius: 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       background: var(--accent);
       color: #ffffff;
@@ -1341,7 +1223,7 @@
     }
 
     [data-theme="dark"] .link-pill {
-      color: #042f2e;
+      color: #1C201E;
     }
 
     .link-pill:hover {
@@ -1350,14 +1232,10 @@
       transform: translateY(-2px);
     }
 
-    [data-theme="dark"] .link-pill:hover {
-      color: #042f2e;
-    }
-
     .link-pill.folder {
       background: var(--warm-soft);
       color: var(--warm-text);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      border: 1px solid rgba(200, 155, 84, 0.35);
     }
 
     .link-pill.folder:hover {
@@ -1366,7 +1244,7 @@
     }
 
     /* =========================================
-       8. 榮譽 (Awards + 競賽圖片與個資備註)
+       7. 榮譽 (Awards)
        ========================================= */
     .award-list {
       list-style: none;
@@ -1385,6 +1263,10 @@
       border-radius: var(--radius-lg);
       padding: 22px 26px;
       box-shadow: var(--shadow-sm);
+    }
+
+    .award-list > .award-item:first-child {
+      border-left: 4px solid var(--accent-secondary);
     }
 
     .award-content {
@@ -1473,8 +1355,12 @@
     }
 
     /* =========================================
-       9. 聯絡 (Contact) & 10. 資源 (Useful Links)
+       8. 聯絡 (Contact) & 資源 (Resources)
        ========================================= */
+    #contact {
+      background: linear-gradient(180deg, var(--bg-primary), var(--accent-soft));
+    }
+
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -1602,7 +1488,6 @@
       margin-left: 12px;
     }
 
-    /* 資源三大分支標題與排版 */
     .resource-branch {
       margin-bottom: 44px;
     }
@@ -1611,64 +1496,31 @@
       margin-bottom: 0;
     }
 
-    /* 專欄部落格列表與展開閱讀介面 */
-    .blog-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      align-items: start;
+    /* 專欄獨立文章切換 */
+    .blog-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
     }
-/* 專欄：文章選擇列與獨立文章容器 */
-.blog-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 24px;
-}
 
-.blog-tab-btn.is-active {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
-}
+    .blog-tab-btn.is-active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
 
-.blog-standalone-article {
-  display: none;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-sm);
-}
-
-.blog-standalone-article.is-active {
-  display: block;
-}
-
-.blog-article-body {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px dashed var(--border);
-  font-size: 0.96rem;
-  color: var(--text-secondary);
-  line-height: 1.9;
-}
-
-.blog-article-body p {
-  margin-bottom: 14px;
-}
-    .blog-card {
+    .blog-standalone-article {
+      display: none;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 28px;
       box-shadow: var(--shadow-sm);
-      transition: border-color var(--transition), transform var(--transition);
     }
 
-    .blog-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
+    .blog-standalone-article.is-active {
+      display: block;
     }
 
     .blog-meta {
@@ -1703,22 +1555,17 @@
       margin-bottom: 14px;
     }
 
-    .blog-full-content {
-      display: none;
-      margin-top: 14px;
-      padding-top: 14px;
+    .blog-article-body {
+      margin-top: 16px;
+      padding-top: 16px;
       border-top: 1px dashed var(--border);
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       color: var(--text-secondary);
-      line-height: 1.85;
+      line-height: 1.9;
     }
 
-    .blog-full-content p {
-      margin-bottom: 12px;
-    }
-
-    .blog-card.is-expanded .blog-full-content {
-      display: block;
+    .blog-article-body p {
+      margin-bottom: 14px;
     }
 
     /* 贊助商廣告卡片 */
@@ -1764,8 +1611,39 @@
       color: var(--text-muted);
     }
 
-   // 6. 閒置 8 秒可愛柴犬音樂彩蛋（滑鼠移動不會縮回版）
-    /* ===== 隱藏式旋轉光碟卡片（無進度條、無連結） ===== */
+    /* =========================================
+       9. 閒置 8 秒可愛柴犬 + 旋轉唱片彩蛋
+       ========================================= */
+    .shiba-peek {
+      position: fixed;
+      right: 22px;
+      bottom: -140px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      transition: bottom 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: auto;
+    }
+
+    .shiba-peek.is-awake {
+      bottom: 0;
+    }
+
+    .shiba-bubble {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
     .shiba-disc-card {
       display: none;
       align-items: center;
@@ -1827,48 +1705,29 @@
       color: var(--accent);
       font-weight: 700;
     }
-      const shiba = document.getElementById("shiba-peek");
-      const shibaBubble = document.getElementById("shiba-bubble");
-      const shibaPlayerBox = document.getElementById("shiba-player-box");
-      const shibaDriveFrame = document.getElementById("shiba-drive-frame");
-      let idleTimer;
-      let isPlayerOpen = false;
 
-      // 只在網頁剛載入（或收起小狗後）開始倒數 8 秒探出頭
-      function startIdleTimer() {
-        clearTimeout(idleTimer);
-        idleTimer = setTimeout(function () {
-          if (shiba) {
-            shiba.classList.add("is-awake");
-          }
-        }, 8000);
+    /* 捲動進場動畫 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .shiba-peek {
+        opacity: 1;
+        transform: none;
+        transition: none;
       }
-
-      if (shiba && shibaBubble && shibaPlayerBox && shibaDriveFrame) {
-        shiba.addEventListener("click", function () {
-          isPlayerOpen = !isPlayerOpen;
-          if (isPlayerOpen) {
-            // 展開音樂播放器
-            if (!shibaDriveFrame.getAttribute("src")) {
-              shibaDriveFrame.setAttribute("src", shibaDriveFrame.getAttribute("data-src"));
-            }
-            shibaPlayerBox.style.display = "block";
-            shibaBubble.textContent = "🎵 點下方播放鍵即可收聽（再點小狗可收起）";
-            shiba.classList.add("is-awake");
-          } else {
-            // 收起播放器並把小狗藏回去
-            shibaPlayerBox.style.display = "none";
-            shibaBubble.textContent = "汪！想來點台灣歌手音樂嗎？點我播放";
-            shiba.classList.remove("is-awake");
-            startIdleTimer();
-          }
-        });
-      }
-
-      startIdleTimer();
+    }
 
     /* =========================================
-       12. 手機版單列響應式設計 (<= 768px)
+       10. 手機版單列響應式設計 (<= 768px)
        ========================================= */
     @media (max-width: 768px) {
       .menu-btn {
@@ -1911,10 +1770,6 @@
         font-size: 2.25rem;
       }
 
-      .hero-tagline-en {
-        font-size: 1.3rem;
-      }
-
       .hero-tagline-zh {
         font-size: 1rem;
       }
@@ -1933,17 +1788,14 @@
         padding: 26px 20px;
       }
 
-      .profile-name {
+      .profile-name,
+      .tag-list {
         justify-content: center;
       }
 
       .profile-photo {
         width: 145px;
         height: 145px;
-      }
-
-      .tag-list {
-        justify-content: center;
       }
 
       .bento-card {
@@ -1957,12 +1809,10 @@
 
       .cert-grid,
       .services-subgrid,
-      .team-grid,
       .member-grid-2,
       .project-grid,
       .contact-grid,
-      .resource-list,
-      .blog-grid {
+      .resource-list {
         grid-template-columns: 1fr;
       }
 
@@ -1975,83 +1825,13 @@
         height: 460px;
       }
 
-      .lock-form {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .lock-input {
-        max-width: 100%;
-      }
-
       .award-item {
         flex-direction: column;
         align-items: flex-start;
       }
 
-      .hero-dots { bottom: 8px; }
-    }
-
-    /* ===== 美工強化補丁 ===== */
-    /* 首頁輪播：填滿畫面 + 圓點指示 */
-    .hero-showcase-slide { object-fit: cover; }
-    .hero-dots {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 12px;
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      z-index: 2;
-    }
-    .hero-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.55);
-      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25);
-      cursor: pointer;
-      transition: transform 0.25s ease, background 0.25s ease;
-    }
-
-    .hero-dots span.is-active {
-      background: #ffffff;
-      transform: scale(1.4);
-    }
-    .hero-dots span:nth-child(2) { animation-delay: 10s; }
-    .hero-dots span:nth-child(3) { animation-delay: 20s; }
-    .hero-dots span:nth-child(4) { animation-delay: 30s; }
-    @keyframes heroDot {
-      0% { background: rgba(255, 255, 255, 0.55); transform: scale(1); }
-      1%, 24.5% { background: #ffffff; transform: scale(1.4); }
-      25.5%, 100% { background: rgba(255, 255, 255, 0.55); transform: scale(1); }
-    }
-    /* 榮譽：每組第一項加色條強調 */
-    .award-list > .award-item:first-child {
-      border-left: 4px solid var(--accent-secondary);
-    }
-
-    /* 聯絡區：漸層收尾 */
-    #contact {
-      background: linear-gradient(180deg, var(--bg-primary), var(--accent-soft));
-    }
-
-    /* 捲動進場動畫 */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: none;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
+      .hero-dots {
+        bottom: 8px;
       }
     }
   </style>
@@ -2077,7 +1857,7 @@
           </ul>
         </li>
         <li><a href="#projects">專案</a></li>
-       <li><a href="#login-system">登錄系統</a></li>
+        <li><a href="#login-system">登錄系統</a></li>
         <li><a href="#awards">榮譽</a></li>
         <li><a href="#contact">聯絡</a></li>
         <li class="nav-dropdown">
@@ -2132,9 +1912,8 @@
         <button type="button" class="hero-nav-btn hero-nav-next" id="hero-next" aria-label="下一張照片">›</button>
       </div>
 
-      <!-- 首頁四大核心卡片（Bento Grid 排版） -->
+      <!-- 首頁四大核心卡片 -->
       <div class="bento-grid hero-bento-grid">
-        <!-- 1. 起源 -->
         <article class="bento-card col-6">
           <div class="bento-header">
             <span class="bento-icon">🌱</span>
@@ -2145,7 +1924,6 @@
           </div>
         </article>
 
-        <!-- 2. 使命 -->
         <article class="bento-card col-6">
           <div class="bento-header">
             <span class="bento-icon">🎯</span>
@@ -2156,7 +1934,6 @@
           </div>
         </article>
 
-        <!-- 3. 願景 -->
         <article class="bento-card col-6">
           <div class="bento-header">
             <span class="bento-icon">🔭</span>
@@ -2167,7 +1944,6 @@
           </div>
         </article>
 
-        <!-- 4. 業務 -->
         <article class="bento-card col-6">
           <div class="bento-header">
             <span class="bento-icon">💼</span>
@@ -2187,16 +1963,14 @@
     </div>
   </section>
 
-  <!-- 關於 (關於我 + 關於工作室) -->
+  <!-- 關於 -->
   <section id="about">
     <div class="container">
-      <!-- 分支 1：關於我 -->
       <div class="section-header" id="about-me">
         <span class="section-label">Profile</span>
         <h2 class="section-title">關於我</h2>
       </div>
 
-      <!-- 主理人名片卡 -->
       <div class="profile-card">
         <img
           src="assets/1790747903462.jpg"
@@ -2223,10 +1997,7 @@
         </div>
       </div>
 
-      <!-- 個人詳細經歷與服務 Bento Grid -->
       <div class="bento-grid">
-
-        <!-- 1. 姓名與背景 -->
         <article class="bento-card col-12">
           <div class="bento-header">
             <span class="bento-icon">🌱</span>
@@ -2239,7 +2010,6 @@
           </div>
         </article>
 
-        <!-- 2. 經歷與考試表現 -->
         <article class="bento-card col-6">
           <div class="bento-header">
             <span class="bento-icon">📈</span>
@@ -2253,7 +2023,6 @@
           </ul>
         </article>
 
-        <!-- 3. 教學與工作經驗 -->
         <article class="bento-card col-6">
           <div class="bento-header">
             <span class="bento-icon">📚</span>
@@ -2266,7 +2035,6 @@
           </div>
         </article>
 
-        <!-- 4. 專業證照 -->
         <article class="bento-card col-6">
           <div class="bento-header">
             <span class="bento-icon">🪪</span>
@@ -2280,7 +2048,6 @@
           </div>
         </article>
 
-        <!-- 5. 人格特質 -->
         <article class="bento-card col-6">
           <div class="bento-header">
             <span class="bento-icon">🤝</span>
@@ -2292,7 +2059,6 @@
           </div>
         </article>
 
-        <!-- 6. 個人提供服務 -->
         <article class="bento-card col-12">
           <div class="bento-header">
             <span class="bento-icon">🛠️</span>
@@ -2329,7 +2095,6 @@
             </div>
           </div>
         </article>
-
       </div>
 
       <!-- 分支 2：關於工作室 -->
@@ -2340,15 +2105,14 @@
         </div>
 
         <div class="bento-grid">
-          <!-- 關於工作室主視覺 -->
-        <div class="section-key-visual">
-          <img
-            src="assets/主視覺.jpg"
-            alt="應手建圍工作室主視覺"
-            onerror="this.parentElement.style.display='none';"
-          />
-        </div>
-          <!-- 工作室核心理念 -->
+          <div class="section-key-visual col-12" style="margin-top: 0;">
+            <img
+              src="assets/主視覺.jpg"
+              alt="應手建圍工作室主視覺"
+              onerror="this.parentElement.style.display='none';"
+            />
+          </div>
+
           <article class="bento-card col-12">
             <div class="bento-header">
               <span class="bento-icon">🏛️</span>
@@ -2360,7 +2124,6 @@
             </div>
           </article>
 
-          <!-- 本工作室提供服務 -->
           <article class="bento-card col-12">
             <div class="bento-header">
               <span class="bento-icon">✨</span>
@@ -2377,7 +2140,7 @@
               <div class="cert-item"><span class="cert-check">✓</span>各式各樣客製化服務</div>
             </div>
           </article>
-          <!-- 延伸平台與辦公室入口（與上方卡片同等級的獨立字卡） -->
+
           <article class="bento-card col-12" style="border-color: var(--accent);">
             <div class="bento-header">
               <span class="bento-icon">🌐</span>
@@ -2385,7 +2148,7 @@
             </div>
             <div class="story-text" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
               <p style="margin-bottom: 0; flex: 1 1 320px;">
-                (尚未架設完成 誤上傳資料避免遺失)結合 AI 數位協作與跨領域專案整合的專屬線上空間，歡迎前往探索更多應用與服務入口。
+                (尚未架設完成 誤上傳資料避免遺失) 結合 AI 數位協作與跨領域專案整合的專屬線上空間，歡迎前往探索更多應用與服務入口。
               </p>
               <a
                 href="https://regular-yun.github.io/ai-ysjw-office/"
@@ -2399,11 +2162,10 @@
           </article>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- 團隊 (Members) -->
+  <!-- 團隊 -->
   <section id="team">
     <div class="container">
       <div class="section-header">
@@ -2411,14 +2173,12 @@
         <h2 class="section-title">團隊</h2>
       </div>
 
-      <!-- 枝幹 1：團隊成員 -->
       <div class="team-branch">
         <div class="branch-header">
           <h3 class="branch-title">團隊成員</h3>
         </div>
 
         <div class="member-grid-2">
-          <!-- 成員 1：莊云行 -->
           <article class="member-card">
             <img
               src="assets/1790747903462.jpg"
@@ -2433,7 +2193,6 @@
             <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="member-link">個人頁面 ↗</a>
           </article>
 
-          <!-- 成員 2：楊巧薇 -->
           <article class="member-card">
             <img
               src="assets/小唐.jpg"
@@ -2468,14 +2227,12 @@
         </div>
       </div>
 
-      <!-- 枝幹 2：合作夥伴 -->
       <div class="team-branch">
         <div class="branch-header">
           <h3 class="branch-title">合作夥伴</h3>
         </div>
 
         <div class="member-grid-2">
-          <!-- 合作夥伴 1：Cherng Dean Kee -->
           <article class="partner-card">
             <div class="partner-top">
               <img
@@ -2514,11 +2271,10 @@
           </article>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- 專案 (Projects) -->
+  <!-- 專案 -->
   <section id="projects">
     <div class="container">
       <div class="section-header">
@@ -2532,7 +2288,6 @@
       </div>
 
       <div class="project-grid">
-        <!-- 卡片 01：研究資料分析 -->
         <article class="project-card">
           <button type="button" class="project-header" aria-expanded="false">
             <div class="project-header-top">
@@ -2554,16 +2309,10 @@
             <div class="detail-block">
               <p><strong>交付成果：</strong>研究摘要、分析報告、意見諮詢</p>
             </div>
-
             <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
               <h4>📊 實作案例：男生不適合一心二用是不是刻板印象</h4>
               <p style="margin-top: 10px;">
-                <a
-                  href="https://drive.google.com/file/d/14hpkUqmMTEEwtbo8o-BnXLSX2CkuMMBP/view?usp=drive_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline btn-sm"
-                >
+                <a href="https://drive.google.com/file/d/14hpkUqmMTEEwtbo8o-BnXLSX2CkuMMBP/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                   📄 查看專題簡報 ↗
                 </a>
               </p>
@@ -2574,8 +2323,6 @@
           </div>
         </article>
 
-        <!-- 卡片 02：專案承攬和商業提案 -->
-        <!-- 卡片 02：專案承攬和商業提案 -->
         <article class="project-card">
           <button type="button" class="project-header" aria-expanded="false">
             <div class="project-header-top">
@@ -2599,39 +2346,18 @@
             <div class="detail-block">
               <h4>交付成果</h4>
               <p>完整企劃書、實際作品、執行您的想法和創意</p>
-              <div class="link-pill-group" style="margin-top: 12px;">
-                <a
-                  href="https://drive.google.com/file/d/1RYu150Xx9ydXTaRO9RrdKkLkVLZnTnEO/view?usp=drive_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-pill doc"
-                >
+              <div class="link-pill-group">
+                <a href="https://drive.google.com/file/d/1RYu150Xx9ydXTaRO9RrdKkLkVLZnTnEO/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="link-pill">
                   👤 查看人物介紹 ↗
                 </a>
               </div>
             </div>
-
             <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
               <h4>📁 實作案例參考</h4>
               <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
-                <a
-                  href="https://drive.google.com/file/d/1YdMu-GQZ0qYK9tcwJIF077P-mODbQzcp/view?usp=drive_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline btn-sm"
-                >
+                <a href="https://drive.google.com/file/d/1YdMu-GQZ0qYK9tcwJIF077P-mODbQzcp/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                   📄 校園專題競賽 ↗
                 </a>
-                <!-- 競賽結果公布前暫時隱藏
-                <a
-                  href="https://drive.google.com/file/d/1VPdzMwpx57jir2ZUAFrWM2zNDC75kDTV/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline btn-sm"
-                >
-                  📋 大樹藥局提案詳細說明書 ↗
-                </a>
-                -->
               </div>
               <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">
                 ※ 備註：由工作室完全出品，在專題競賽中取得特別獎並獲得參與學校創業計畫講習活動資格。
@@ -2640,7 +2366,6 @@
           </div>
         </article>
 
-        <!-- 卡片 03：教育和知識服務 -->
         <article class="project-card">
           <button type="button" class="project-header" aria-expanded="false">
             <div class="project-header-top">
@@ -2665,29 +2390,14 @@
             <div class="detail-block">
               <h4>交付成果</h4>
               <p>完整教案、主題式且可追蹤進步的課程教學、提升運動表現</p>
-              <div class="link-pill-group" style="margin-top: 12px;">
-                <a
-                  href="https://drive.google.com/file/d/1J7vGvEY8nSV59DlYQwTtWVbpRVe0RVs5/view?usp=drive_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-pill doc"
-                >
+              <div class="link-pill-group">
+                <a href="https://drive.google.com/file/d/1J7vGvEY8nSV59DlYQwTtWVbpRVe0RVs5/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="link-pill">
                   📄 查看教育和知識服務相關資料 ↗
                 </a>
-                <a
-                  href="https://online.fliphtml5.com/kfnfi/lpya/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-pill folder"
-                >
+                <a href="https://online.fliphtml5.com/kfnfi/lpya/" target="_blank" rel="noopener noreferrer" class="link-pill folder">
                   📖 線上翻頁電子書（FlipHTML5） ↗
                 </a>
-                <a
-                  href="https://issuu.com/zoe1101/docs/_6_25_"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-pill folder"
-                >
+                <a href="https://issuu.com/zoe1101/docs/_6_25_" target="_blank" rel="noopener noreferrer" class="link-pill folder">
                   📘 線上刊物與教材展示（Issuu） ↗
                 </a>
               </div>
@@ -2695,7 +2405,6 @@
           </div>
         </article>
 
-        <!-- 卡片 04：其他內容 -->
         <article class="project-card">
           <button type="button" class="project-header" aria-expanded="false">
             <div class="project-header-top">
@@ -2716,49 +2425,16 @@
                 <li>草本科植物種植</li>
               </ul>
             </div>
-
-            <!-- 競賽結果公布前暫時隱藏
-            <div class="detail-block">
-              <h4>大樹藥局第四屆專案競賽 app 地圖（示意非實際合作通路）</h4>
-              <p class="project-summary" style="margin-bottom: 8px;">
-                串聯屏東市、長治鄉與鹽埔鄉之社區藥局、健康餐盒與銀髮友善健身據點，提供跨領域照護與聽力初篩模擬查詢介面。
-              </p>
-              <iframe
-                src="dashu-map.html"
-                title="大樹藥局第四屆專案競賽 app 地圖（示意非實際合作通路）"
-                class="project-map-frame"
-                loading="lazy"
-              ></iframe>
-              <div class="project-map-note">
-                <span>※ 註：本互動地圖為專案競賽概念示意，非實際合作通路。</span>
-                <a href="dashu-map.html" target="_blank" rel="noopener noreferrer" class="member-link">
-                  新分頁全螢幕檢視 ↗
-                </a>
-              </div>
-            </div>
-            -->
-
             <div class="detail-block">
               <p><strong>交付成果：</strong>依照您的需求服務</p>
             </div>
-
             <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
               <h4>🎨 實作案例參考</h4>
               <p style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
-                <a
-                  href="https://drive.google.com/file/d/1VIuA_zc9D1bxtpmAWM59bDh0LSXkPZif/view?usp=drive_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline btn-sm"
-                >
+                <a href="https://drive.google.com/file/d/1VIuA_zc9D1bxtpmAWM59bDh0LSXkPZif/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                   🖼️ 海報製作 ↗
                 </a>
-                <a
-                  href="https://drive.google.com/file/d/13uERX4MDIX51J-RT6pMdmVEprclClOHu/view?usp=drive_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline btn-sm"
-                >
+                <a href="https://drive.google.com/file/d/13uERX4MDIX51J-RT6pMdmVEprclClOHu/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                   📊 簡報製作 ↗
                 </a>
               </p>
@@ -2790,12 +2466,7 @@
         ></iframe>
         <div class="project-map-note">
           <span>※ 若畫面無法正常顯示，請點擊右側按鈕於新分頁開啟。</span>
-          <a
-            href="https://regular-yun.github.io/ai-ysjw-office/newshow.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-sm"
-          >
+          <a href="https://regular-yun.github.io/ai-ysjw-office/newshow.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
             前往登錄系統 ↗
           </a>
         </div>
@@ -2803,7 +2474,7 @@
     </div>
   </section>
 
-  <!-- 榮譽 (Awards) -->
+  <!-- 榮譽 -->
   <section id="awards">
     <div class="container">
       <div class="section-header">
@@ -2811,7 +2482,6 @@
         <h2 class="section-title">獲獎榮譽</h2>
       </div>
 
-      <!-- 子區塊一：獎項 -->
       <div class="award-sub-block">
         <h3 class="award-sub-title">🏅 獎項</h3>
         <ul class="award-list">
@@ -2835,12 +2505,7 @@
                 <span class="award-title">全國高級中等學校小論文寫作比賽</span>
               </div>
               <p class="award-detail"><strong>作品：</strong>高中學生對新冠肺炎突破性感染的認知與探討－莊云行</p>
-              <img
-                src="assets/競賽1.jpg"
-                alt="全國高級中等學校小論文寫作比賽獲獎證明"
-                class="award-photo"
-                onerror="this.style.display='none';"
-              />
+              <img src="assets/競賽1.jpg" alt="全國高級中等學校小論文寫作比賽獲獎證明" class="award-photo" onerror="this.style.display='none';" />
             </div>
           </li>
 
@@ -2861,65 +2526,40 @@
                 <span class="award-badge">全國高中職組第一名</span>
                 <span class="award-title">教育部校園實施動物保護教育活動：「用寵愛記錄生命篇章」校園動物故事競賽</span>
               </div>
-              <img
-                src="assets/競賽2.jpg"
-                alt="教育部校園動物故事競賽第一名獲獎證明"
-                class="award-photo"
-                onerror="this.style.display='none';"
-              />
+              <img src="assets/競賽2.jpg" alt="教育部校園動物故事競賽第一名獲獎證明" class="award-photo" onerror="this.style.display='none';" />
             </div>
           </li>
 
           <li class="award-item">
             <div class="award-content">
-              <img
-                src="assets/獎狀4.jpg"
-                alt="獲獎獎狀 4"
-                class="award-photo"
-                onerror="this.style.display='none';"
-              />
+              <img src="assets/獎狀4.jpg" alt="獲獎獎狀 4" class="award-photo" onerror="this.style.display='none';" />
             </div>
           </li>
 
           <li class="award-item">
             <div class="award-content">
-              <img
-                src="assets/獎狀5.jpg"
-                alt="獲獎獎狀 5"
-                class="award-photo"
-                onerror="this.style.display='none';"
-              />
+              <img src="assets/獎狀5.jpg" alt="獲獎獎狀 5" class="award-photo" onerror="this.style.display='none';" />
             </div>
-          </li
-            <li class="award-item">
-              <div class="award-content">
-                <div class="award-top">
-                  <span class="award-year">2015 / 2016 / 2018</span>
-                  <span class="award-badge">特優獲獎</span>
-                  <span class="award-title">《國語日報》「我是剪報高手」參賽與特優獲獎作品彙整（涵蓋 2015、2016、2018 年紀錄）</span>
-                </div>
-                <p class="award-detail" style="margin-top: 6px;">
-                  <a
-                    href="https://share.google/nCnbsCYx7zaHwpJzL"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-outline btn-sm"
-                  >
-                    📰 我是剪報高手十周年：剪報培養自學力 契合新課綱精神 ─ 財團法人國語日報社 ↗
-                  </a>
-                </p>
-                <img
-                  src="assets/剪報高手.jpg"
-                  alt="《國語日報》我是剪報高手參賽與特優獲獎作品彙整簡報"
-                  class="award-photo"
-                  onerror="this.style.display='none';"
-                />
+          </li>
+
+          <li class="award-item">
+            <div class="award-content">
+              <div class="award-top">
+                <span class="award-year">2015 / 2016 / 2018</span>
+                <span class="award-badge">特優獲獎</span>
+                <span class="award-title">《國語日報》「我是剪報高手」參賽與特優獲獎作品彙整（涵蓋 2015、2016、2018 年紀錄）</span>
               </div>
-            </li>
+              <p class="award-detail" style="margin-top: 6px;">
+                <a href="https://share.google/nCnbsCYx7zaHwpJzL" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  📰 我是剪報高手十周年：剪報培養自學力 契合新課綱精神 ─ 財團法人國語日報社 ↗
+                </a>
+              </p>
+              <img src="assets/剪報高手.jpg" alt="《國語日報》我是剪報高手參賽與特優獲獎作品彙整簡報" class="award-photo" onerror="this.style.display='none';" />
+            </div>
+          </li>
         </ul>
       </div>
 
-      <!-- 子區塊二：合作紀錄 -->
       <div class="award-sub-block">
         <h3 class="award-sub-title">🤝 合作紀錄</h3>
         <ul class="award-list">
@@ -2936,29 +2576,10 @@
         </ul>
       </div>
 
-      <!-- 榮譽展示照片（榮譽1、榮譽2、榮譽3） -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px;">
-        <img
-          src="assets/榮譽1.jpg"
-          alt="榮譽照片 1"
-          class="award-photo"
-          style="margin-top: 0; max-width: 100%; object-fit: cover;"
-          onerror="this.style.display='none';"
-        />
-        <img
-          src="assets/榮譽2.jpg"
-          alt="榮譽照片 2"
-          class="award-photo"
-          style="margin-top: 0; max-width: 100%; object-fit: cover;"
-          onerror="this.style.display='none';"
-        />
-        <img
-          src="assets/榮譽3.jpg"
-          alt="榮譽照片 3"
-          class="award-photo"
-          style="margin-top: 0; max-width: 100%; object-fit: cover;"
-          onerror="this.style.display='none';"
-        />
+        <img src="assets/榮譽1.jpg" alt="榮譽照片 1" class="award-photo" style="margin-top: 0; max-width: 100%; object-fit: cover;" onerror="this.style.display='none';" />
+        <img src="assets/榮譽2.jpg" alt="榮譽照片 2" class="award-photo" style="margin-top: 0; max-width: 100%; object-fit: cover;" onerror="this.style.display='none';" />
+        <img src="assets/榮譽3.jpg" alt="榮譽照片 3" class="award-photo" style="margin-top: 0; max-width: 100%; object-fit: cover;" onerror="this.style.display='none';" />
       </div>
 
       <p class="award-privacy-note">
@@ -2967,7 +2588,7 @@
     </div>
   </section>
 
-  <!-- 聯絡 (Contact) -->
+  <!-- 聯絡 -->
   <section id="contact">
     <div class="container">
       <div class="section-header">
@@ -2976,7 +2597,6 @@
       </div>
 
       <div class="contact-grid">
-        <!-- 主要：專案表單 -->
         <div class="contact-card is-featured">
           <div>
             <div class="contact-icon">📝</div>
@@ -2984,17 +2604,11 @@
             <div class="contact-value">線上填寫需求表單</div>
             <p class="contact-desc">告訴我們您的想法與需求，我們會先評估可行性，再與您聯繫。</p>
           </div>
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSdaau-kkzvh5MTMRxlrd01HRqwuFoUoJOqEPdz6kNXDAfcnpw/viewform?usp=header"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-sm"
-          >
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdaau-kkzvh5MTMRxlrd01HRqwuFoUoJOqEPdz6kNXDAfcnpw/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
             填寫表單 ↗
           </a>
         </div>
 
-        <!-- 主要：健身表單 -->
         <div class="contact-card is-featured">
           <div>
             <div class="contact-icon">🏋️</div>
@@ -3002,17 +2616,11 @@
             <div class="contact-value">體態調整與運動表現評估</div>
             <p class="contact-desc">提供目前狀況與目標，協助規劃安全、可追蹤進步的訓練方向。</p>
           </div>
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSd3vxE8TIZ_pdagvDwpLh4L0L1x1wT0a0hIZdaOMau2U8hh5A/viewform?usp=sharing&ouid=116890475969416604977"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-sm"
-          >
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSd3vxE8TIZ_pdagvDwpLh4L0L1x1wT0a0hIZdaOMau2U8hh5A/viewform?usp=sharing&ouid=116890475969416604977" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
             填寫健身表單 ↗
           </a>
         </div>
 
-        <!-- Email -->
         <div class="contact-card">
           <div>
             <div class="contact-icon">📧</div>
@@ -3022,7 +2630,6 @@
           <button type="button" class="btn btn-outline btn-sm" id="copy-email-btn">複製信箱</button>
         </div>
 
-        <!-- LINE -->
         <div class="contact-card">
           <div>
             <div class="contact-icon">💬</div>
@@ -3032,7 +2639,6 @@
           <button type="button" class="btn btn-outline btn-sm" id="copy-line-btn">複製 LINE ID</button>
         </div>
 
-        <!-- Instagram -->
         <div class="contact-card">
           <div>
             <div class="contact-icon">📸</div>
@@ -3043,7 +2649,6 @@
         </div>
       </div>
 
-      <!-- 工作室理念結語與署名 -->
       <article class="bento-card contact-closing">
         <div class="story-text">
           <p>
@@ -3064,18 +2669,14 @@
           </p>
         </div>
       </article>
-      <!-- 聯絡區底部主視覺 -->
+
       <div class="section-key-visual">
-        <img
-          src="assets/主視覺.jpg"
-          alt="應手建圍工作室主視覺"
-          onerror="this.parentElement.style.display='none';"
-        />
+        <img src="assets/主視覺.jpg" alt="應手建圍工作室主視覺" onerror="this.parentElement.style.display='none';" />
       </div>
     </div>
   </section>
 
-  <!-- 資源 (Useful Link / 專欄 / 贊助商廣告) -->
+  <!-- 資源 -->
   <section id="resources" style="border-bottom: none;">
     <div class="container">
       <div class="section-header">
@@ -3083,7 +2684,6 @@
         <h2 class="section-title">資源</h2>
       </div>
 
-      <!-- 分支一：連結 -->
       <div class="resource-branch" id="resource-links">
         <div class="branch-header">
           <h3 class="branch-title">🔗 連結</h3>
@@ -3132,13 +2732,11 @@
         </ul>
       </div>
 
-      <!-- 分支二：專欄（每篇獨立顯示） -->
       <div class="resource-branch" id="resource-blog">
         <div class="branch-header">
           <h3 class="branch-title">✍️ 專欄</h3>
         </div>
 
-        <!-- 獨立文章選擇列（點擊切換單篇獨立顯示） -->
         <div class="blog-switcher" role="tablist" aria-label="專欄文章列表">
           <button type="button" class="btn btn-outline btn-sm blog-tab-btn is-active" onclick="switchBlogPost('post-xiaobu', this)">
             1. 〈再見小布〉校園動物故事全國第一名
@@ -3157,7 +2755,6 @@
           </button>
         </div>
 
-        <!-- 獨立文章 1：再見小布 -->
         <article class="blog-standalone-article is-active" id="post-xiaobu">
           <div class="blog-meta">
             <span class="blog-category">生命教育 × 校園故事</span>
@@ -3180,7 +2777,6 @@
           </div>
         </article>
 
-        <!-- 獨立文章 2：小論文特優 -->
         <article class="blog-standalone-article" id="post-covid">
           <div class="blog-meta">
             <span class="blog-category">生醫公衛 × 專題研究</span>
@@ -3203,7 +2799,6 @@
           </div>
         </article>
 
-        <!-- 獨立文章 3：閱讀心得特優 -->
         <article class="blog-standalone-article" id="post-fivepeople">
           <div class="blog-meta">
             <span class="blog-category">閱讀心得 × 生命省思</span>
@@ -3226,7 +2821,6 @@
           </div>
         </article>
 
-        <!-- 獨立文章 4：專欄預告 1 -->
         <article class="blog-standalone-article" id="post-ai-pharmacy">
           <div class="blog-meta">
             <span class="blog-category">藥學 × 跨領域觀察</span>
@@ -3240,7 +2834,6 @@
           </div>
         </article>
 
-        <!-- 獨立文章 5：專欄預告 2 -->
         <article class="blog-standalone-article" id="post-study-logic">
           <div class="blog-meta">
             <span class="blog-category">學習策略 × 教學隨筆</span>
@@ -3254,21 +2847,6 @@
         </article>
       </div>
 
-      <script>
-        function switchBlogPost(postId, btnEl) {
-          const container = document.getElementById('resource-blog');
-          if (!container) return;
-
-          container.querySelectorAll('.blog-standalone-article').forEach(function (article) {
-            article.classList.toggle('is-active', article.id === postId);
-          });
-
-          container.querySelectorAll('.blog-tab-btn').forEach(function (btn) {
-            btn.classList.toggle('is-active', btn === btnEl);
-          });
-        }
-      </script>
-      <!-- 分支三：贊助商廣告 -->
       <div class="resource-branch" id="resource-sponsors">
         <div class="branch-header">
           <h3 class="branch-title">🤝 贊助商廣告</h3>
@@ -3292,130 +2870,44 @@
     </div>
   </footer>
 
- // 6. 閒置 8 秒可愛柴犬 + 點擊顯示唱片 → 再點直接播放（Google 雲端直連版）
-      const shiba = document.getElementById("shiba-peek");
-      const shibaDogImg = document.getElementById("shiba-dog-img");
-      const shibaBubble = document.getElementById("shiba-bubble");
-      const discCard = document.getElementById("shiba-disc-card");
-      const discStatus = document.getElementById("disc-status");
-      const shibaAudio = document.getElementById("shiba-audio");
-      let idleTimer;
-
-      function startIdleTimer() {
-        clearTimeout(idleTimer);
-        idleTimer = setTimeout(function () {
-          if (shiba) shiba.classList.add("is-awake");
-        }, 8000);
-      }
-
-      // 第一步：點小狗或對話泡泡 → 顯示／收起唱片
-      function toggleDisc() {
-        const isOpen = discCard.classList.toggle("is-open");
-        shibaBubble.style.display = isOpen ? "none" : "block";
-        if (!isOpen && !shibaAudio.paused) {
-          shibaAudio.pause();
-          discCard.classList.remove("is-playing");
-          discStatus.textContent = "點唱片直接播放";
-        }
-      }
-
-      if (shibaDogImg && shibaBubble && discCard && shibaAudio) {
-        shibaDogImg.addEventListener("click", function (e) {
-          e.stopPropagation();
-          toggleDisc();
-        });
-        shibaBubble.addEventListener("click", function (e) {
-          e.stopPropagation();
-          toggleDisc();
-        });
-
-        // 第二步：點唱片 → 直接播放／暫停
-        discCard.addEventListener("click", function (e) {
-          e.stopPropagation();
-          if (shibaAudio.paused) {
-            discStatus.textContent = "載入中...";
-            shibaAudio.play().then(function () {
-              discCard.classList.add("is-playing");
-              discStatus.textContent = "🎵 播放中（再點一下暫停）";
-            }).catch(function () {
-              discStatus.textContent = "無法讀取，請確認雲端權限或檔案大小";
-            });
-          } else {
-            shibaAudio.pause();
-            discCard.classList.remove("is-playing");
-            discStatus.textContent = "⏸ 已暫停（點我繼續播放）";
-          }
-        });
-      }
-
-      startIdleTimer();
+  <!-- 閒置 8 秒可愛柴犬 + 旋轉唱片彩蛋 -->
+  <div class="shiba-peek" id="shiba-peek">
+    <div class="shiba-disc-card" id="shiba-disc-card">
+      <div class="css-disc"></div>
+      <div class="disc-text-wrap">
+        <div class="disc-title">工作室精選背景音樂</div>
+        <div class="disc-status" id="disc-status">點唱片直接播放</div>
+      </div>
+    </div>
+    <div class="shiba-bubble" id="shiba-bubble">汪！想來點音樂嗎？點我展開唱片</div>
     <img
       id="shiba-dog-img"
       src="assets/小狗彩蛋.jpg"
       alt="工作室小狗彩蛋"
       title="點擊展開／收起唱片"
-      style="width: 84px; height: 84px; object-fit: cover; border-radius: 16px 16px 0 0; border: 2px solid var(--border); border-bottom: none; box-shadow: var(--shadow); background: var(--bg-card);"
+      style="width: 84px; height: 84px; object-fit: cover; border-radius: 16px 16px 0 0; border: 2px solid var(--border); border-bottom: none; box-shadow: var(--shadow); background: var(--bg-card); cursor: pointer;"
       onerror="this.style.display='none';"
     />
-
-    <!-- 隱藏原生播放器：無進度條、無連結 -->
     <audio id="shiba-audio" loop preload="none">
       <source src="https://drive.google.com/uc?export=download&id=1XFBAzutqGlx7uStp-hErOm2cA-VTrkdM" type="audio/mpeg" />
     </audio>
   </div>
-    <img
-      src="assets/小狗彩蛋.jpg"
-      alt="工作室小狗彩蛋"
-      style="width: 88px; height: 88px; object-fit: cover; border-radius: 16px 16px 0 0; border: 2px solid var(--border); border-bottom: none; box-shadow: var(--shadow); background: var(--bg-card);"
-      onerror="this.style.display='none';"
-    />
-  </div>
 
   <script>
-    (function () {
-      // =========================================================================
-      // 【老師管理區】每位學生的獨立密碼與多個超連結（Google 文件 / 雲端資料夾）
-      // 未來招收新學生，只要複製一組 { ... } 貼進來即可，彼此密碼完全獨立！
-      // =========================================================================
-      const STUDENT_FILES = [
-        {
-          password: "chiu2026",
-          studentName: "邱之澤 · 學習檔案",
-          subject: "學科教學週計畫 × 籃球體適能訓練",
-          note: "每次下課後的學科進度、閱讀與數學練習重點及體適能訓練紀錄，皆會持續更新於以下 Google 文件與雲端資料夾中。",
-          links: [
-            {
-              label: "📄 開啟 Google 文件",
-              url: "https://docs.google.com/document/d/1x9FhT9JzjgwL9iHsNYjDUqpL7VsxgiKiPl16a13HqSw/edit?usp=drivesdk",
-              type: "doc"
-            },
-            {
-              label: "📁 開啟雲端資料夾",
-              url: "https://drive.google.com/drive/folders/1z_1PvI9Aqta6Z9xp7Q08A0vsAmQfVXQ6",
-              type: "folder"
-            }
-          ]
-        },
-        {
-          password: "baba",
-          studentName: "楊斐雅 · 學習檔案",
-          subject: "專屬學習歷程與相關資源",
-          note: "相關學習資料、雲端資料夾與參考資源連結已整理如下，點擊即可開啟查看。",
-          links: [
-            {
-              label: "📁 開啟雲端資料夾",
-              url: "https://drive.google.com/drive/folders/1Xsq0YpkJrPfLWB6g2vVkGLIerUkCmGXL?usp=sharing",
-              type: "folder"
-            },
-            {
-              label: "🔗 中華民國唐氏症基金會",
-              url: "https://www.rocdown-syndrome.org.tw/",
-              type: "doc"
-            }
-          ]
-        }
-      ];
+    function switchBlogPost(postId, btnEl) {
+      const container = document.getElementById("resource-blog");
+      if (!container) return;
 
+      container.querySelectorAll(".blog-standalone-article").forEach(function (article) {
+        article.classList.toggle("is-active", article.id === postId);
+      });
+
+      container.querySelectorAll(".blog-tab-btn").forEach(function (btn) {
+        btn.classList.toggle("is-active", btn === btnEl);
+      });
+    }
+
+    (function () {
       // 1. 深色／淺色主題切換與記憶
       const root = document.documentElement;
       const themeToggle = document.getElementById("theme-toggle");
@@ -3462,8 +2954,7 @@
       });
 
       // 3. 專案卡片展開與收起
-      const projectHeaders = document.querySelectorAll(".project-header");
-      projectHeaders.forEach(function (header) {
+      document.querySelectorAll(".project-header").forEach(function (header) {
         header.addEventListener("click", function () {
           const card = header.closest(".project-card");
           const hint = header.querySelector(".project-hint");
@@ -3475,9 +2966,7 @@
         });
       });
 
-      
-
-      // 5. 一鍵複製信箱與 LINE ID
+      // 4. 一鍵複製信箱與 LINE ID
       function bindCopyButton(btnId, textToCopy) {
         const btn = document.getElementById(btnId);
         if (!btn) return;
@@ -3495,53 +2984,67 @@
       bindCopyButton("copy-email-btn", "yunxingzhuang@gmail.com");
       bindCopyButton("copy-line-btn", "hollo11world");
 
-   // 6. 閒置 8 秒可愛柴犬音樂彩蛋（雲端播放器版）
+      // 5. 閒置 8 秒可愛柴犬 + 旋轉唱片彩蛋
       const shiba = document.getElementById("shiba-peek");
+      const shibaDogImg = document.getElementById("shiba-dog-img");
       const shibaBubble = document.getElementById("shiba-bubble");
-      const shibaPlayerBox = document.getElementById("shiba-player-box");
-      const shibaDriveFrame = document.getElementById("shiba-drive-frame");
+      const discCard = document.getElementById("shiba-disc-card");
+      const discStatus = document.getElementById("disc-status");
+      const shibaAudio = document.getElementById("shiba-audio");
       let idleTimer;
-      let isPlayerOpen = false;
 
-      function resetIdleTimer() {
+      function startIdleTimer() {
         clearTimeout(idleTimer);
-        if (shiba) {
-          // 播放器展開時不自動收起，避免音樂聽到一半被關掉
-          if (isPlayerOpen) return;
-          shiba.classList.remove("is-awake");
-          idleTimer = setTimeout(function () {
-            shiba.classList.add("is-awake");
-          }, 8000);
+        idleTimer = setTimeout(function () {
+          if (shiba) shiba.classList.add("is-awake");
+        }, 8000);
+      }
+
+      function toggleDisc() {
+        const isOpen = discCard.classList.toggle("is-open");
+        shibaBubble.style.display = isOpen ? "none" : "block";
+        if (!isOpen && !shibaAudio.paused) {
+          shibaAudio.pause();
+          discCard.classList.remove("is-playing");
+          discStatus.textContent = "點唱片直接播放";
         }
       }
 
-      ["mousemove", "keydown", "scroll", "touchstart"].forEach(function (evt) {
-        window.addEventListener(evt, resetIdleTimer, { passive: true });
-      });
+      if (shibaDogImg && shibaBubble && discCard && shibaAudio) {
+        shibaDogImg.addEventListener("click", function (e) {
+          e.stopPropagation();
+          toggleDisc();
+        });
+        shibaBubble.addEventListener("click", function (e) {
+          e.stopPropagation();
+          toggleDisc();
+        });
 
-      if (shiba && shibaBubble && shibaPlayerBox && shibaDriveFrame) {
-        shiba.addEventListener("click", function () {
-          isPlayerOpen = !isPlayerOpen;
-          if (isPlayerOpen) {
-            // 第一次點擊才載入雲端播放器，不拖慢首頁開啟速度
-            if (!shibaDriveFrame.getAttribute("src")) {
-              shibaDriveFrame.setAttribute("src", shibaDriveFrame.getAttribute("data-src"));
-            }
-            shibaPlayerBox.style.display = "block";
-            shibaBubble.textContent = "🎵 點下方播放鍵即可收聽（再點小狗可收起）";
-            shiba.classList.add("is-awake");
+        discCard.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (shibaAudio.paused) {
+            discStatus.textContent = "載入中...";
+            shibaAudio.play().then(function () {
+              discCard.classList.add("is-playing");
+              discStatus.textContent = "🎵 播放中（再點一下暫停）";
+            }).catch(function () {
+              discStatus.textContent = "無法讀取，請確認雲端權限";
+            });
           } else {
-            shibaPlayerBox.style.display = "none";
-            shibaBubble.textContent = "汪！想來點台灣歌手音樂嗎？點我播放";
+            shibaAudio.pause();
+            discCard.classList.remove("is-playing");
+            discStatus.textContent = "⏸ 已暫停（點我繼續播放）";
           }
         });
       }
-      resetIdleTimer();
-      // 7. 自動更新頁尾年份
+
+      startIdleTimer();
+
+      // 6. 自動更新頁尾年份
       document.getElementById("current-year").textContent = new Date().getFullYear();
 
-      // 8. 輪播圓點與卡片捲動淡入動畫
-     const show = document.querySelector(".hero-showcase");
+      // 7. 首頁照片輪播與圓點指示
+      const show = document.querySelector(".hero-showcase");
       if (show) {
         const slides = Array.from(show.querySelectorAll(".hero-showcase-slide"));
         const prevBtn = document.getElementById("hero-prev");
@@ -3604,9 +3107,10 @@
         if (!img.closest(".hero-showcase")) img.setAttribute("loading", "lazy");
       });
 
+      // 8. 捲動淡入動畫
       if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const targets = document.querySelectorAll(
-          ".bento-card, .member-card, .partner-card, .project-card, .award-item, .contact-card, .resource-item, .blog-card, .sponsor-box"
+          ".bento-card, .member-card, .partner-card, .project-card, .award-item, .contact-card, .resource-item, .sponsor-box"
         );
         const io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
