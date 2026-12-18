@@ -3234,9 +3234,21 @@
     </div>
   </footer>
 
-  <!-- 閒置 8 秒可愛小狗照片彩蛋 -->
-  <div class="shiba-peek" id="shiba-peek" title="點擊收起小狗">
-    <div class="shiba-bubble">汪！祝您有美好的一天，可以來鳳山高中看看我喔</div>
+  <!-- 閒置 8 秒可愛小狗音樂彩蛋（Google 雲端免登入嵌入版） -->
+  <div class="shiba-peek" id="shiba-peek" title="點擊展開／收起音樂播放器">
+    <div class="shiba-bubble" id="shiba-bubble">汪！想來點在地原創音樂嗎？點我播放</div>
+    <div id="shiba-player-box" style="display: none; width: 260px; margin-bottom: 6px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); background: var(--bg-card);">
+      <iframe
+        id="shiba-drive-frame"
+        data-src="https://drive.google.com/file/d/1XFBAzutqGlx7uStp-hErOm2cA-VTrkdM/preview"
+        title="台灣歌手音樂播放器"
+        width="100%"
+        height="80"
+        style="border: none; display: block;"
+        allow="autoplay"
+        loading="lazy"
+      ></iframe>
+    </div>
     <img
       src="assets/小狗彩蛋.jpg"
       alt="工作室小狗彩蛋"
@@ -3369,28 +3381,48 @@
       bindCopyButton("copy-email-btn", "yunxingzhuang@gmail.com");
       bindCopyButton("copy-line-btn", "hollo11world");
 
-      // 6. 閒置 8 秒可愛柴犬彩蛋
+   // 6. 閒置 8 秒可愛柴犬音樂彩蛋（雲端播放器版）
       const shiba = document.getElementById("shiba-peek");
+      const shibaBubble = document.getElementById("shiba-bubble");
+      const shibaPlayerBox = document.getElementById("shiba-player-box");
+      const shibaDriveFrame = document.getElementById("shiba-drive-frame");
       let idleTimer;
+      let isPlayerOpen = false;
+
       function resetIdleTimer() {
         clearTimeout(idleTimer);
         if (shiba) {
+          // 播放器展開時不自動收起，避免音樂聽到一半被關掉
+          if (isPlayerOpen) return;
           shiba.classList.remove("is-awake");
           idleTimer = setTimeout(function () {
             shiba.classList.add("is-awake");
           }, 8000);
         }
       }
+
       ["mousemove", "keydown", "scroll", "touchstart"].forEach(function (evt) {
         window.addEventListener(evt, resetIdleTimer, { passive: true });
       });
-      if (shiba) {
+
+      if (shiba && shibaBubble && shibaPlayerBox && shibaDriveFrame) {
         shiba.addEventListener("click", function () {
-          shiba.classList.remove("is-awake");
+          isPlayerOpen = !isPlayerOpen;
+          if (isPlayerOpen) {
+            // 第一次點擊才載入雲端播放器，不拖慢首頁開啟速度
+            if (!shibaDriveFrame.getAttribute("src")) {
+              shibaDriveFrame.setAttribute("src", shibaDriveFrame.getAttribute("data-src"));
+            }
+            shibaPlayerBox.style.display = "block";
+            shibaBubble.textContent = "🎵 點下方播放鍵即可收聽（再點小狗可收起）";
+            shiba.classList.add("is-awake");
+          } else {
+            shibaPlayerBox.style.display = "none";
+            shibaBubble.textContent = "汪！想來點台灣歌手音樂嗎？點我播放";
+          }
         });
       }
       resetIdleTimer();
-
       // 7. 自動更新頁尾年份
       document.getElementById("current-year").textContent = new Date().getFullYear();
 
