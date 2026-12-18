@@ -1765,6 +1765,68 @@
     }
 
    // 6. 閒置 8 秒可愛柴犬音樂彩蛋（滑鼠移動不會縮回版）
+    /* ===== 隱藏式旋轉光碟卡片（無進度條、無連結） ===== */
+    .shiba-disc-card {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin-bottom: 8px;
+      max-width: min(285px, calc(100vw - 32px));
+      cursor: pointer;
+    }
+
+    .shiba-disc-card.is-open {
+      display: flex;
+    }
+
+    .css-disc {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, var(--bg-card) 0 18%, var(--accent) 19% 28%, transparent 29%),
+        conic-gradient(from 0deg, #1f2937, #4b5563, #111827, #6b7280, #1f2937);
+      border: 2px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      animation: discSpin 4s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .shiba-disc-card.is-playing .css-disc {
+      animation-play-state: running;
+    }
+
+    @keyframes discSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .disc-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .disc-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    .disc-status {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
       const shiba = document.getElementById("shiba-peek");
       const shibaBubble = document.getElementById("shiba-bubble");
       const shibaPlayerBox = document.getElementById("shiba-player-box");
@@ -3230,21 +3292,77 @@
     </div>
   </footer>
 
-  <!-- 閒置 8 秒可愛小狗音樂彩蛋（Google 雲端免登入嵌入版） -->
-  <div class="shiba-peek" id="shiba-peek" title="點擊展開／收起音樂播放器">
-    <div class="shiba-bubble" id="shiba-bubble">汪！想來點在地原創音樂嗎？點我播放</div>
-    <div id="shiba-player-box" style=<div id="shiba-player-box" style="display: none; width: min(260px, calc(100vw - 32px)); margin-bottom: 6px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); background: var(--bg-card);">
-      <iframe
-        id="shiba-drive-frame"
-        data-src="https://drive.google.com/file/d/1XFBAzutqGlx7uStp-hErOm2cA-VTrkdM/preview"
-        title="台灣歌手音樂播放器"
-        width="100%"
-        height="80"
-        style="border: none; display: block;"
-        allow="autoplay"
-        loading="lazy"
-      ></iframe>
-    </div>
+ // 6. 閒置 8 秒可愛柴犬 + 點擊顯示唱片 → 再點直接播放（Google 雲端直連版）
+      const shiba = document.getElementById("shiba-peek");
+      const shibaDogImg = document.getElementById("shiba-dog-img");
+      const shibaBubble = document.getElementById("shiba-bubble");
+      const discCard = document.getElementById("shiba-disc-card");
+      const discStatus = document.getElementById("disc-status");
+      const shibaAudio = document.getElementById("shiba-audio");
+      let idleTimer;
+
+      function startIdleTimer() {
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(function () {
+          if (shiba) shiba.classList.add("is-awake");
+        }, 8000);
+      }
+
+      // 第一步：點小狗或對話泡泡 → 顯示／收起唱片
+      function toggleDisc() {
+        const isOpen = discCard.classList.toggle("is-open");
+        shibaBubble.style.display = isOpen ? "none" : "block";
+        if (!isOpen && !shibaAudio.paused) {
+          shibaAudio.pause();
+          discCard.classList.remove("is-playing");
+          discStatus.textContent = "點唱片直接播放";
+        }
+      }
+
+      if (shibaDogImg && shibaBubble && discCard && shibaAudio) {
+        shibaDogImg.addEventListener("click", function (e) {
+          e.stopPropagation();
+          toggleDisc();
+        });
+        shibaBubble.addEventListener("click", function (e) {
+          e.stopPropagation();
+          toggleDisc();
+        });
+
+        // 第二步：點唱片 → 直接播放／暫停
+        discCard.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (shibaAudio.paused) {
+            discStatus.textContent = "載入中...";
+            shibaAudio.play().then(function () {
+              discCard.classList.add("is-playing");
+              discStatus.textContent = "🎵 播放中（再點一下暫停）";
+            }).catch(function () {
+              discStatus.textContent = "無法讀取，請確認雲端權限或檔案大小";
+            });
+          } else {
+            shibaAudio.pause();
+            discCard.classList.remove("is-playing");
+            discStatus.textContent = "⏸ 已暫停（點我繼續播放）";
+          }
+        });
+      }
+
+      startIdleTimer();
+    <img
+      id="shiba-dog-img"
+      src="assets/小狗彩蛋.jpg"
+      alt="工作室小狗彩蛋"
+      title="點擊展開／收起唱片"
+      style="width: 84px; height: 84px; object-fit: cover; border-radius: 16px 16px 0 0; border: 2px solid var(--border); border-bottom: none; box-shadow: var(--shadow); background: var(--bg-card);"
+      onerror="this.style.display='none';"
+    />
+
+    <!-- 隱藏原生播放器：無進度條、無連結 -->
+    <audio id="shiba-audio" loop preload="none">
+      <source src="https://drive.google.com/uc?export=download&id=1XFBAzutqGlx7uStp-hErOm2cA-VTrkdM" type="audio/mpeg" />
+    </audio>
+  </div>
     <img
       src="assets/小狗彩蛋.jpg"
       alt="工作室小狗彩蛋"
