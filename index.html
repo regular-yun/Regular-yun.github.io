@@ -434,27 +434,28 @@
     }
 
     .playful-title {
-      display: inline-block;
-      position: relative;
-      background: linear-gradient(135deg, var(--accent) 0%, #4A7065 55%, var(--accent-secondary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      padding: 0 4px;
-      isolation: isolate;
-    }
+  display: inline-block;
+  position: relative;
+  background: linear-gradient(135deg, var(--accent) 0%, #4A7065 55%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0 8px 6px;
+  line-height: 1.3;
+  isolation: isolate;
+}
 
-    .playful-title::after {
-      content: "";
-      position: absolute;
-      left: 6px;
-      right: 6px;
-      bottom: 2px;
-      height: 10px;
-      background: var(--accent-soft);
-      border-radius: 999px;
-      z-index: -1;
-      transform: rotate(-1deg);
-    }
+.playful-title::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 8px;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  z-index: -1;
+  transform: rotate(-1deg);
+}
 
     .hero-subtitle-group {
       margin: 0 auto 36px;
