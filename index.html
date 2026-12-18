@@ -305,41 +305,47 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      opacity: 0;
-      animation: heroFadeCycle 30s infinite ease-in-out;
-    }
-
-    .hero-showcase-slide {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
       object-fit: cover;
       opacity: 0;
-      animation: heroFadeCycle 40s infinite ease-in-out;
+      transition: opacity 0.6s ease-in-out;
+      pointer-events: none;
     }
 
-    .hero-showcase-slide:nth-child(1) { animation-delay: 0s; }
-    .hero-showcase-slide:nth-child(2) { animation-delay: 10s; }
-    .hero-showcase-slide:nth-child(3) { animation-delay: 20s; }
-    .hero-showcase-slide:nth-child(4) { animation-delay: 30s; }
-
-    @keyframes heroFadeCycle {
-      0% { opacity: 0; }
-      4.5% { opacity: 1; }
-      25% { opacity: 1; }
-      29.5% { opacity: 0; }
-      100% { opacity: 0; }
+    .hero-showcase-slide.is-active {
+      opacity: 1;
+      z-index: 1;
     }
 
-    @keyframes heroFadeCycle {
-      0% { opacity: 0; }
-      6% { opacity: 1; }
-      33.33% { opacity: 1; }
-      39.33% { opacity: 0; }
-      100% { opacity: 0; }
+    /* 左右手動切換按鈕 */
+    .hero-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(47, 54, 52, 0.45);
+      color: #ffffff;
+      font-size: 1.5rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: background 0.2s ease, transform 0.2s ease;
     }
+
+    .hero-nav-btn:hover {
+      background: rgba(47, 54, 52, 0.78);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .hero-nav-prev { left: 12px; }
+    .hero-nav-next { right: 12px; }
 
     /* 首頁四大核心卡片網格（沿用 Bento Grid 樣式） */
     .hero-bento-grid {
@@ -1947,7 +1953,13 @@
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.55);
       box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25);
-      animation: heroDot 40s infinite;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .hero-dots span.is-active {
+      background: #ffffff;
+      transform: scale(1.4);
     }
     .hero-dots span:nth-child(2) { animation-delay: 10s; }
     .hero-dots span:nth-child(3) { animation-delay: 20s; }
@@ -2007,7 +2019,7 @@
           </ul>
         </li>
         <li><a href="#projects">專案</a></li>
-        <li><a href="#portfolio">登錄系統</a></li>
+       <li><a href="#login-system">登錄系統</a></li>
         <li><a href="#awards">榮譽</a></li>
         <li><a href="#contact">聯絡</a></li>
         <li class="nav-dropdown">
@@ -2053,10 +2065,13 @@
 
       <!-- 文字下方的完整照片輪播框 -->
       <div class="hero-showcase">
-        <img src="assets/背景4.jpg" alt="工作室展示照片 1" class="hero-showcase-slide" />
+        <img src="assets/背景4.jpg" alt="工作室展示照片 1" class="hero-showcase-slide is-active" />
         <img src="assets/背景2.jpg" alt="工作室展示照片 2" class="hero-showcase-slide" />
         <img src="assets/背景3.jpg" alt="工作室展示照片 3" class="hero-showcase-slide" />
-         <img src="assets/主視覺.jpg" alt="工作室展示照片 3" class="hero-showcase-slide" />
+        <img src="assets/主視覺.jpg" alt="工作室展示照片 4" class="hero-showcase-slide" />
+
+        <button type="button" class="hero-nav-btn hero-nav-prev" id="hero-prev" aria-label="上一張照片">‹</button>
+        <button type="button" class="hero-nav-btn hero-nav-next" id="hero-next" aria-label="下一張照片">›</button>
       </div>
 
       <!-- 首頁四大核心卡片（Bento Grid 排版） -->
@@ -3380,12 +3395,63 @@
       document.getElementById("current-year").textContent = new Date().getFullYear();
 
       // 8. 輪播圓點與卡片捲動淡入動畫
-      const show = document.querySelector(".hero-showcase");
+     const show = document.querySelector(".hero-showcase");
       if (show) {
+        const slides = Array.from(show.querySelectorAll(".hero-showcase-slide"));
+        const prevBtn = document.getElementById("hero-prev");
+        const nextBtn = document.getElementById("hero-next");
+        let currentIndex = 0;
+        let autoTimer;
+
         const dots = document.createElement("div");
         dots.className = "hero-dots";
-       dots.innerHTML = "<span></span><span></span><span></span><span></span>";
+        const dotEls = slides.map(function (_, idx) {
+          const dot = document.createElement("span");
+          dot.setAttribute("aria-label", "切換到第 " + (idx + 1) + " 張照片");
+          dot.addEventListener("click", function () {
+            goToSlide(idx);
+          });
+          dots.appendChild(dot);
+          return dot;
+        });
         show.appendChild(dots);
+
+        function updateSlides() {
+          slides.forEach(function (slide, idx) {
+            slide.classList.toggle("is-active", idx === currentIndex);
+          });
+          dotEls.forEach(function (dot, idx) {
+            dot.classList.toggle("is-active", idx === currentIndex);
+          });
+        }
+
+        function resetAutoPlay() {
+          clearInterval(autoTimer);
+          autoTimer = setInterval(function () {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateSlides();
+          }, 10000);
+        }
+
+        function goToSlide(index) {
+          currentIndex = (index + slides.length) % slides.length;
+          updateSlides();
+          resetAutoPlay();
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener("click", function () {
+            goToSlide(currentIndex - 1);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
+            goToSlide(currentIndex + 1);
+          });
+        }
+
+        updateSlides();
+        resetAutoPlay();
       }
 
       document.querySelectorAll("img").forEach(function (img) {
