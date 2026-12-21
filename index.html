@@ -4,8 +4,12 @@
   <meta name="google-site-verification" content="kLLyu1BoJBTkYr53qNI38nm0BZLFfAjT9gkH3f4WxZQ" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>應手建圍工作室 | 跨領域整合服務</title>
-  <meta name="description" content="結合藥學、職能治療、護理長照、教育、健身與 AI，致力讓科技服務社會的跨領域整合團隊。" />
+  <title>應手建圍工作室 | 跨領域整合・研究顧問・學科健身教學</title>
+  <meta name="description" content="結合臨床藥學、職能治療、護理長照、教育、健身與 AI 的跨領域整合團隊，陪家長、地方單位與合作夥伴把想法確實落地。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="應手建圍工作室 | 跨領域整合服務" />
+  <meta property="og:description" content="連結藥學、教育、健身與 AI 的跨領域學生團隊，陪家長、地方單位與合作夥伴把想法確實落地。" />
+  <meta property="og:url" content="https://regular-yun.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
@@ -147,6 +151,23 @@
       font-size: 2rem;
       font-weight: 900;
       letter-spacing: 0.01em;
+    }
+
+    /* 極簡單色線條 SVG 圖示統一設定 */
+    .lucide {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .lucide-sm {
+      width: 15px;
+      height: 15px;
     }
 
     /* =========================================
@@ -434,28 +455,28 @@
     }
 
     .playful-title {
-  display: inline-block;
-  position: relative;
-  background: linear-gradient(135deg, var(--accent) 0%, #4A7065 55%, var(--accent-secondary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  padding: 0 8px 6px;
-  line-height: 1.3;
-  isolation: isolate;
-}
+      display: inline-block;
+      position: relative;
+      background: linear-gradient(135deg, var(--accent) 0%, #4A7065 55%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding: 0 8px 6px;
+      line-height: 1.3;
+      isolation: isolate;
+    }
 
-.playful-title::after {
-  content: "";
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  bottom: 0;
-  height: 8px;
-  background: var(--accent-soft);
-  border-radius: 999px;
-  z-index: -1;
-  transform: rotate(-1deg);
-}
+    .playful-title::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 0;
+      height: 8px;
+      background: var(--accent-soft);
+      border-radius: 999px;
+      z-index: -1;
+      transform: rotate(-1deg);
+    }
 
     .hero-subtitle-group {
       margin: 0 auto 36px;
@@ -654,7 +675,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
       flex-shrink: 0;
     }
 
@@ -941,6 +961,9 @@
       font-size: 1.35rem;
       font-weight: 900;
       color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .member-grid-2 {
@@ -1400,15 +1423,20 @@
       height: 44px;
       border-radius: 14px;
       background: var(--accent-soft);
+      color: var(--accent);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
       margin-bottom: 14px;
     }
 
     .contact-card.is-featured .contact-icon {
       background: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .contact-card.is-featured .contact-icon {
+      color: #1C201E;
     }
 
     .contact-label {
@@ -1440,6 +1468,13 @@
 
     .contact-card .btn {
       align-self: flex-start;
+    }
+
+    .contact-privacy-note {
+      margin-top: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-align: center;
     }
 
     .contact-closing {
@@ -1866,7 +1901,7 @@
           <ul class="nav-dropdown-menu">
             <li><a href="#resource-links">連結</a></li>
             <li><a href="#resource-blog">專欄</a></li>
-            <li><a href="#resource-sponsors">贊助商廣告</a></li>
+            <li><a href="#resource-sponsors">理念支持</a></li>
           </ul>
         </li>
       </ul>
@@ -1892,22 +1927,20 @@
       </div>
       <h1><span class="playful-title">應手建圍</span>工作室</h1>
       <div class="hero-subtitle-group">
-        <p class="hero-tagline-zh">由莊云行和其團隊的跨領域創新研究工作室全方位協助您</p>
+        <p class="hero-tagline-zh">連結藥學、教育、健身與 AI 的跨領域學生團隊，陪家長、地方單位與合作夥伴把想法確實落地。</p>
         <p class="hero-motto-en">Build Around Needs. Connect Across Disciplines.</p>
       </div>
       <div class="cta-group">
-        <a href="#about-me" class="btn btn-primary">關於創辦人</a>
-        <a href="#login-system" class="btn btn-outline">登錄系統</a>
-        <a href="#projects" class="btn btn-outline">專案展示</a>
-        <a href="#contact" class="btn btn-outline">聯絡合作</a>
+        <a href="#contact" class="btn btn-primary">預約諮詢／合作洽談</a>
+        <a href="#projects" class="btn btn-outline">瀏覽服務與案例</a>
       </div>
 
       <!-- 文字下方的完整照片輪播框 -->
       <div class="hero-showcase">
-        <img src="assets/背景4.jpg" alt="工作室展示照片 1" class="hero-showcase-slide is-active" />
-        <img src="assets/背景2.jpg" alt="工作室展示照片 2" class="hero-showcase-slide" />
-        <img src="assets/背景3.jpg" alt="工作室展示照片 3" class="hero-showcase-slide" />
-        <img src="assets/主視覺.jpg" alt="工作室展示照片 4" class="hero-showcase-slide" />
+        <img src="assets/背景4.jpg" alt="應手建圍工作室展示照片 1" class="hero-showcase-slide is-active" />
+        <img src="assets/背景2.jpg" alt="應手建圍工作室展示照片 2" class="hero-showcase-slide" />
+        <img src="assets/背景3.jpg" alt="應手建圍工作室展示照片 3" class="hero-showcase-slide" />
+        <img src="assets/主視覺.jpg" alt="應手建圍工作室主視覺" class="hero-showcase-slide" />
 
         <button type="button" class="hero-nav-btn hero-nav-prev" id="hero-prev" aria-label="上一張照片">‹</button>
         <button type="button" class="hero-nav-btn hero-nav-next" id="hero-next" aria-label="下一張照片">›</button>
@@ -1917,17 +1950,17 @@
       <div class="bento-grid hero-bento-grid">
         <article class="bento-card col-6">
           <div class="bento-header">
-            <span class="bento-icon">🌱</span>
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M12 22v-9"/><path d="M12 13a7 7 0 0 1 7-7 7 7 0 0 1-7 7"/><path d="M12 13a7 7 0 0 0-7-7 7 7 0 0 0 7 7"/></svg></span>
             <h2 class="bento-title">起源</h2>
           </div>
           <div class="story-text">
-            <p>因緣際會下創辦了這個平臺。創辦人在求學生涯發現，競賽或者專題中許多有價值的想法或專業，往往因為缺乏跨領域的整合而無法落地。『萬事都互相效力，讓每個人能得益處』，我們成立工作室，就是為了成為那個串聯資源、讓專業真正發揮影響力的橋樑。</p>
+            <p>因緣際會下創辦了這個平臺。創辦人在求學生涯發現，競賽或者專題中許多有價值的想法或專業，往往因為缺乏跨領域的整合而無法落地。「萬事都互相效力，讓每個人能得益處」，我們成立工作室，就是為了成為那個串聯資源、讓專業真正發揮影響力的橋樑。</p>
           </div>
         </article>
 
         <article class="bento-card col-6">
           <div class="bento-header">
-            <span class="bento-icon">🎯</span>
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
             <h2 class="bento-title">使命</h2>
           </div>
           <div class="story-text">
@@ -1937,27 +1970,27 @@
 
         <article class="bento-card col-6">
           <div class="bento-header">
-            <span class="bento-icon">🔭</span>
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
             <h2 class="bento-title">願景</h2>
           </div>
           <div class="story-text">
-            <p>連結人材 學術 產業需求 成為具有研究能力企劃和創新思維的跨越工作室</p>
+            <p>連結人才、學術與產業需求，成為具有研究能力、企劃力與創新思維的跨領域工作室。</p>
           </div>
         </article>
 
         <article class="bento-card col-6">
           <div class="bento-header">
-            <span class="bento-icon">💼</span>
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
             <h2 class="bento-title">業務</h2>
           </div>
           <div class="story-text">
             <ul class="hero-bento-list">
-              <li>研究計畫 策略思考</li>
-              <li>跨域整合 實務執行</li>
-              <li>數位科技 AI應用</li>
-              <li>人文創新 地方創生</li>
+              <li>研究計畫・策略思考</li>
+              <li>跨域整合・實務執行</li>
+              <li>數位科技・AI 應用</li>
+              <li>人文創新・地方創生</li>
             </ul>
-            <p class="hero-bento-note">（詳細資訊請查看project的服務內容）</p>
+            <p class="hero-bento-note">（詳細資訊請查看「專案」區塊的服務內容）</p>
           </div>
         </article>
       </div>
@@ -2001,7 +2034,7 @@
       <div class="bento-grid">
         <article class="bento-card col-12">
           <div class="bento-header">
-            <span class="bento-icon">🌱</span>
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
             <h3 class="bento-title">姓名與背景</h3>
           </div>
           <div class="story-text">
@@ -2013,7 +2046,7 @@
 
         <article class="bento-card col-6">
           <div class="bento-header">
-            <span class="bento-icon">📈</span>
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
             <h3 class="bento-title">經歷與考試表現</h3>
           </div>
           <ul class="clean-list">
@@ -2026,7 +2059,7 @@
 
         <article class="bento-card col-6">
           <div class="bento-header">
-            <span class="bento-icon">📚</span>
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
             <h3 class="bento-title">教學與工作經驗</h3>
           </div>
           <div class="story-text">
@@ -2038,7 +2071,7 @@
 
         <article class="bento-card col-6">
           <div class="bento-header">
-            <span class="bento-icon">🪪</span>
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
             <h3 class="bento-title">專業證照</h3>
           </div>
           <div class="cert-grid">
@@ -2051,7 +2084,7 @@
 
         <article class="bento-card col-6">
           <div class="bento-header">
-            <span class="bento-icon">🤝</span>
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
             <h3 class="bento-title">人格特質</h3>
           </div>
           <div class="story-text">
@@ -2062,12 +2095,12 @@
 
         <article class="bento-card col-12">
           <div class="bento-header">
-            <span class="bento-icon">🛠️</span>
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
             <h3 class="bento-title">個人專長與服務</h3>
           </div>
           <div class="services-subgrid">
             <div class="service-box">
-              <h4>✏️ 學科家教</h4>
+              <h4><svg class="lucide lucide-sm" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg> 學科家教</h4>
               <p style="margin-bottom: 8px; font-weight: 600; color: var(--text-primary);">教學上我重視：</p>
               <ul class="clean-list">
                 <li><strong>快速搶分：</strong>以自身兼顧課業、重考與工作的經驗，幫助學生用最有效率的方式掌握考試重點。</li>
@@ -2078,7 +2111,7 @@
             </div>
 
             <div class="service-box">
-              <h4>💪 健身指導</h4>
+              <h4><svg class="lucide lucide-sm" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg> 健身指導</h4>
               <ul class="clean-list">
                 <li>確保不受傷的前提，改善體態和提升運動表現。</li>
                 <li>確實記錄，掌握進步成就感，超越過去的自己。</li>
@@ -2086,12 +2119,12 @@
             </div>
 
             <div class="service-box">
-              <h4>💻 網頁架設</h4>
+              <h4><svg class="lucide lucide-sm" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> 網頁架設</h4>
               <p>為個人品牌、工作室或專題團隊打造輕量化、高質感、免高額維護費的靜態與互動式網站。</p>
             </div>
 
             <div class="service-box">
-              <h4>🧭 策略與專案整合</h4>
+              <h4><svg class="lucide lucide-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> 策略與專案整合</h4>
               <p>只提供有效且負責的策略：會先評估一件事現在做是否划算，不符合期望的直接說明。整合的意思是，沒有人可以說「那不是我負責的」，透過負責任地安排計畫讓團隊發揮專長，完成委派任務。</p>
             </div>
           </div>
@@ -2116,18 +2149,18 @@
 
           <article class="bento-card col-12">
             <div class="bento-header">
-              <span class="bento-icon">🏛️</span>
+              <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M17 21v-8.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5V21"/></svg></span>
               <h3 class="bento-title">建圍理念與服務承諾</h3>
             </div>
             <div class="story-text">
-              <p>我們只提供有效且負責任的方案，會先評估一件事目標和預期結果；團隊若無力承攬或分析不符合期望會直接說明。</p>
-              <p class="highlight-quote">建圍工作室的理念是，「建」造「圍」繞需求的服務；整合的意思是沒有人可以說「那不是我負責的」，透過負責任地安排計畫借重每個人的專長，跨領域完成各類委託。</p>
+              <p>我們只提供有效且負責任的方案，會先評估一件事的目標和預期結果；團隊若無力承攬或分析不符合期望會直接說明。</p>
+              <p class="highlight-quote">建圍工作室的理念是，「建」造「圍」繞需求的服務；透過負責任地安排計畫借重每個人的專長，跨領域完成各類委託。</p>
             </div>
           </article>
 
           <article class="bento-card col-12">
             <div class="bento-header">
-              <span class="bento-icon">✨</span>
+              <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
               <h3 class="bento-title">本工作室提供以下服務</h3>
             </div>
             <div class="cert-grid">
@@ -2144,20 +2177,15 @@
 
           <article class="bento-card col-12" style="border-color: var(--accent);">
             <div class="bento-header">
-              <span class="bento-icon">🌐</span>
-              <h3 class="bento-title">AI 應手建圍辦公室</h3>
+              <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <h3 class="bento-title">AI 應手建圍辦公室（建置中）</h3>
             </div>
             <div class="story-text" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
               <p style="margin-bottom: 0; flex: 1 1 320px;">
-                (尚未架設完成 誤上傳資料避免遺失) 結合 AI 數位協作與跨領域專案整合的專屬線上空間，歡迎前往探索更多應用與服務入口。
+                結合 AI 數位協作與跨領域專案整合的專屬線上空間，目前進行內部架構測試中，預計近期對外開放。若您有 AI 流程導入或專案協作需求，歡迎先透過表單聯繫。
               </p>
-              <a
-                href="https://regular-yun.github.io/ai-ysjw-office/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                前往 AI 應手建圍辦公室 ↗
+              <a href="#contact" class="btn btn-primary">
+                預約討論 AI 應用 ↗
               </a>
             </div>
           </article>
@@ -2215,7 +2243,7 @@
               <span class="member-tag">短影音製作</span>
             </div>
             <div class="member-honors">
-              <strong>🏅 榮譽與獎學金</strong>
+              <strong>榮譽與獎學金</strong>
               <ul>
                 <li>115 品學兼優助學金</li>
                 <li>114 陽光青年真善美獎學金</li>
@@ -2262,7 +2290,7 @@
             </div>
 
             <div class="partner-awards">
-              <div class="partner-awards-title">🏅 榮譽與獎項</div>
+              <div class="partner-awards-title">榮譽與獎項</div>
               <ul>
                 <li>2026 ECC 優異成績獎學金（首學期新生前 10%）</li>
                 <li>2026 ECC 第一二學期 100% 全勤紀錄</li>
@@ -2311,14 +2339,14 @@
               <p><strong>交付成果：</strong>研究摘要、分析報告、意見諮詢</p>
             </div>
             <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
-              <h4>📊 實作案例：男生不適合一心二用是不是刻板印象</h4>
+              <h4>實作案例：男生不適合一心二用是不是刻板印象</h4>
               <p style="margin-top: 10px;">
                 <a href="https://drive.google.com/file/d/14hpkUqmMTEEwtbo8o-BnXLSX2CkuMMBP/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                  📄 查看專題簡報 ↗
+                  查看專題簡報 ↗
                 </a>
               </p>
               <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">
-                ※ 備註：為成員完成部分內容，不代表工作室成果。
+                ※ 團隊成員參與之專題實作案例（依實際合作需求客製調整）
               </p>
             </div>
           </div>
@@ -2349,19 +2377,19 @@
               <p>完整企劃書、實際作品、執行您的想法和創意</p>
               <div class="link-pill-group">
                 <a href="https://drive.google.com/file/d/1RYu150Xx9ydXTaRO9RrdKkLkVLZnTnEO/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="link-pill">
-                  👤 查看人物介紹 ↗
+                  查看人物介紹 ↗
                 </a>
               </div>
             </div>
             <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
-              <h4>📁 實作案例參考</h4>
+              <h4>實作案例參考</h4>
               <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
                 <a href="https://drive.google.com/file/d/1YdMu-GQZ0qYK9tcwJIF077P-mODbQzcp/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                  📄 校園專題競賽 ↗
+                  校園專題競賽 ↗
                 </a>
               </div>
               <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">
-                ※ 備註：由工作室完全出品，在專題競賽中取得特別獎並獲得參與學校創業計畫講習活動資格。
+                ※ 由工作室完全出品，在專題競賽中取得特別獎並獲得參與學校創業計畫講習活動資格。
               </p>
             </div>
           </div>
@@ -2393,13 +2421,13 @@
               <p>完整教案、主題式且可追蹤進步的課程教學、提升運動表現</p>
               <div class="link-pill-group">
                 <a href="https://drive.google.com/file/d/1J7vGvEY8nSV59DlYQwTtWVbpRVe0RVs5/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="link-pill">
-                  📄 查看教育和知識服務相關資料 ↗
+                  查看教育和知識服務相關資料 ↗
                 </a>
                 <a href="https://online.fliphtml5.com/kfnfi/lpya/" target="_blank" rel="noopener noreferrer" class="link-pill folder">
-                  📖 線上翻頁電子書（FlipHTML5） ↗
+                  線上翻頁電子書（FlipHTML5） ↗
                 </a>
                 <a href="https://issuu.com/zoe1101/docs/_6_25_" target="_blank" rel="noopener noreferrer" class="link-pill folder">
-                  📘 線上刊物與教材展示（Issuu） ↗
+                  線上刊物與教材展示（Issuu） ↗
                 </a>
               </div>
             </div>
@@ -2422,25 +2450,23 @@
                 <li>動物保定</li>
                 <li>活動佈置</li>
                 <li>勞務派遣媒合</li>
-                <li>皇室戰爭代打</li>
-                <li>草本科植物種植</li>
               </ul>
             </div>
             <div class="detail-block">
               <p><strong>交付成果：</strong>依照您的需求服務</p>
             </div>
             <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
-              <h4>🎨 實作案例參考</h4>
+              <h4>實作案例參考</h4>
               <p style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
                 <a href="https://drive.google.com/file/d/1VIuA_zc9D1bxtpmAWM59bDh0LSXkPZif/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                  🖼️ 海報製作 ↗
+                  海報製作 ↗
                 </a>
                 <a href="https://drive.google.com/file/d/13uERX4MDIX51J-RT6pMdmVEprclClOHu/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                  📊 簡報製作 ↗
+                  簡報製作 ↗
                 </a>
               </p>
               <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">
-                ※ 備註：展示海報有修改空間為案主提出需求，工作室尊重每位案主的想法。
+                ※ 展示海報依案主需求客製調整，工作室尊重每位合作夥伴的想法。
               </p>
             </div>
           </div>
@@ -2484,7 +2510,7 @@
       </div>
 
       <div class="award-sub-block">
-        <h3 class="award-sub-title">🏅 獎項</h3>
+        <h3 class="award-sub-title"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> 獎項</h3>
         <ul class="award-list">
           <li class="award-item">
             <div class="award-content">
@@ -2552,7 +2578,7 @@
               </div>
               <p class="award-detail" style="margin-top: 6px;">
                 <a href="https://share.google/nCnbsCYx7zaHwpJzL" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                  📰 我是剪報高手十周年：剪報培養自學力 契合新課綱精神 ─ 財團法人國語日報社 ↗
+                  我是剪報高手十周年：剪報培養自學力 契合新課綱精神 ─ 財團法人國語日報社 ↗
                 </a>
               </p>
               <img src="assets/剪報高手.jpg" alt="《國語日報》我是剪報高手參賽與特優獲獎作品彙整簡報" class="award-photo" onerror="this.style.display='none';" />
@@ -2562,7 +2588,7 @@
       </div>
 
       <div class="award-sub-block">
-        <h3 class="award-sub-title">🤝 合作紀錄</h3>
+        <h3 class="award-sub-title"><svg class="lucide" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 合作紀錄</h3>
         <ul class="award-list">
           <li class="award-item">
             <div class="award-content">
@@ -2584,7 +2610,7 @@
       </div>
 
       <p class="award-privacy-note">
-        備註：為保障團隊成員個資，詳細獲獎資訊證明有需要請聯絡我們索取
+        為保障團隊成員個資，正式獎狀影本不直接公開；若您為評審、學校單位或合作廠商需查驗，請透過【聯絡表單】註明「索取獲獎證明」，我們將於 24 小時內提供浮水印核驗版。
       </p>
     </div>
   </section>
@@ -2600,10 +2626,10 @@
       <div class="contact-grid">
         <div class="contact-card is-featured">
           <div>
-            <div class="contact-icon">📝</div>
+            <div class="contact-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
             <div class="contact-label">專案與合作諮詢</div>
             <div class="contact-value">線上填寫需求表單</div>
-            <p class="contact-desc">告訴我們您的想法與需求，我們會先評估可行性，再與您聯繫。</p>
+            <p class="contact-desc">簡述您的目標與期望時程，我們會誠實評估團隊能否做好，並於 1–2 個工作天內回覆您。</p>
           </div>
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSdaau-kkzvh5MTMRxlrd01HRqwuFoUoJOqEPdz6kNXDAfcnpw/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
             填寫表單 ↗
@@ -2612,10 +2638,10 @@
 
         <div class="contact-card is-featured">
           <div>
-            <div class="contact-icon">🏋️</div>
+            <div class="contact-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg></div>
             <div class="contact-label">健身諮詢</div>
             <div class="contact-value">體態調整與運動表現評估</div>
-            <p class="contact-desc">提供目前狀況與目標，協助規劃安全、可追蹤進步的訓練方向。</p>
+            <p class="contact-desc">提供目前狀況與目標，協助規劃安全、可追蹤進步的訓練方向，並於 1–2 個工作天內回覆您。</p>
           </div>
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSd3vxE8TIZ_pdagvDwpLh4L0L1x1wT0a0hIZdaOMau2U8hh5A/viewform?usp=sharing&ouid=116890475969416604977" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
             填寫健身表單 ↗
@@ -2624,8 +2650,8 @@
 
         <div class="contact-card">
           <div>
-            <div class="contact-icon">📧</div>
-            <div class="contact-label">Gmail 電子信箱</div>
+            <div class="contact-icon"><svg class="lucide" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+            <div class="contact-label">電子信箱</div>
             <a href="mailto:yunxingzhuang@gmail.com" class="contact-value">yunxingzhuang@gmail.com</a>
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="copy-email-btn">複製信箱</button>
@@ -2633,22 +2659,26 @@
 
         <div class="contact-card">
           <div>
-            <div class="contact-icon">💬</div>
-            <div class="contact-label">LINE ID</div>
-            <div class="contact-value">hollo11world</div>
+            <div class="contact-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div class="contact-label">即時通訊</div>
+            <div class="contact-value">請優先使用上方表單</div>
+            <p class="contact-desc">填表後我們將依需求提供公務聯繫管道。</p>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" id="copy-line-btn">複製 LINE ID</button>
         </div>
 
         <div class="contact-card">
           <div>
-            <div class="contact-icon">📸</div>
+            <div class="contact-icon"><svg class="lucide" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></div>
             <div class="contact-label">Instagram</div>
             <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="contact-value">@hi.charleeees</a>
           </div>
           <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">前往 IG ↗</a>
         </div>
       </div>
+
+      <p class="contact-privacy-note">
+        我們重視您的隱私，您填寫的資訊僅用於本次專案或訓練評估與聯繫，絕不對外轉售或濫用。
+      </p>
 
       <article class="bento-card contact-closing">
         <div class="story-text">
@@ -2687,7 +2717,7 @@
 
       <div class="resource-branch" id="resource-links">
         <div class="branch-header">
-          <h3 class="branch-title">🔗 連結</h3>
+          <h3 class="branch-title"><svg class="lucide" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 連結</h3>
         </div>
 
         <ul class="resource-list">
@@ -2725,7 +2755,7 @@
 
       <div class="resource-branch" id="resource-blog">
         <div class="branch-header">
-          <h3 class="branch-title">✍️ 專欄</h3>
+          <h3 class="branch-title"><svg class="lucide" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> 專欄</h3>
         </div>
 
         <div class="blog-switcher" role="tablist" aria-label="專欄文章列表">
@@ -2737,12 +2767,6 @@
           </button>
           <button type="button" class="btn btn-outline btn-sm blog-tab-btn" onclick="switchBlogPost('post-fivepeople', this)">
             3. 全國閱讀心得特優：《在天堂遇見的五個人》
-          </button>
-          <button type="button" class="btn btn-outline btn-sm blog-tab-btn" onclick="switchBlogPost('post-ai-pharmacy', this)">
-            4. 【預告】當臨床藥學遇見 AI
-          </button>
-          <button type="button" class="btn btn-outline btn-sm blog-tab-btn" onclick="switchBlogPost('post-study-logic', this)">
-            5. 【預告】從自學多益到跨科頂標
           </button>
         </div>
 
@@ -2811,45 +2835,20 @@
             ></iframe>
           </div>
         </article>
-
-        <article class="blog-standalone-article" id="post-ai-pharmacy">
-          <div class="blog-meta">
-            <span class="blog-category">藥學 × 跨領域觀察</span>
-            <span>2026.12.04</span>
-          </div>
-          <h4 class="blog-title">【專欄預告】當臨床藥學遇見 AI：我們如何打造接地氣的社區健康服務</h4>
-          <p class="blog-excerpt">從專題競賽與實務觀察出發，分享我們如何串聯藥局、長照與數位工具，讓專業知識真正走進生活。</p>
-          <div class="blog-article-body">
-            <p>（就說還沒放好了 小傻瓜）</p>
-            <p>未來再弄</p>
-          </div>
-        </article>
-
-        <article class="blog-standalone-article" id="post-study-logic">
-          <div class="blog-meta">
-            <span class="blog-category">學習策略 × 教學隨筆</span>
-            <span>2026.12.04</span>
-          </div>
-          <h4 class="blog-title">【專欄預告】從自學多益到跨科頂標：高效拆解考題的底層邏輯</h4>
-          <p class="blog-excerpt">整理多年教學與重考實戰經驗，談談如何跳脫死背框架，建立真正屬於自己的知識網路。</p>
-          <div class="blog-article-body">
-            <p>（小鯊瓜 就說還沒架設好）</p>
-          </div>
-        </article>
       </div>
 
       <div class="resource-branch" id="resource-sponsors">
         <div class="branch-header">
-          <h3 class="branch-title">🤝 贊助商廣告</h3>
+          <h3 class="branch-title"><svg class="lucide" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> 理念支持與品牌合作</h3>
         </div>
 
         <div class="sponsor-box">
           <span class="sponsor-badge">夥伴招募中 · Coming Soon</span>
-          <h4 class="sponsor-title">敬請期待，也歡迎小額贊助支持青年工作室</h4>
+          <h4 class="sponsor-title">敬請期待，也歡迎理念支持青年跨領域工作室</h4>
           <p class="sponsor-desc">
-            我們是一群結合醫藥健康、教育與數位科技的青年跨領域團隊。若您認同我們的理念，歡迎品牌合作洽談或小額贊助，支持我們持續產出優質內容與社會實踐專案！
+            我們是一群結合醫藥健康、教育與數位科技的青年跨領域團隊。若您認同我們的理念，歡迎品牌合作洽談或小額支持，陪伴我們持續產出優質內容與社會實踐專案！
           </p>
-          <a href="#contact" class="btn btn-primary btn-sm">洽談贊助與合作 →</a>
+          <a href="#contact" class="btn btn-primary btn-sm">洽談合作 →</a>
         </div>
       </div>
     </div>
@@ -2861,7 +2860,7 @@
     </div>
   </footer>
 
-<!-- 閒置 8 秒可愛柴犬 + 雲端內嵌播放器彩蛋 -->
+  <!-- 閒置 8 秒可愛柴犬 + 雲端內嵌播放器彩蛋 -->
   <div class="shiba-peek" id="shiba-peek">
     <div class="shiba-disc-card" id="shiba-disc-card" style="flex-direction: column; align-items: stretch; width: 290px; padding: 10px; gap: 8px; cursor: default;">
       <div style="display: flex; align-items: center; gap: 10px;">
@@ -2965,7 +2964,7 @@
         });
       });
 
-      // 4. 一鍵複製信箱與 LINE ID
+      // 4. 一鍵複製信箱
       function bindCopyButton(btnId, textToCopy) {
         const btn = document.getElementById(btnId);
         if (!btn) return;
@@ -2981,9 +2980,8 @@
       }
 
       bindCopyButton("copy-email-btn", "yunxingzhuang@gmail.com");
-      bindCopyButton("copy-line-btn", "hollo11world");
 
-     // 5. 閒置 8 秒可愛柴犬 + 雲端內嵌播放器彩蛋
+      // 5. 閒置 8 秒可愛柴犬 + 雲端內嵌播放器彩蛋
       const shiba = document.getElementById("shiba-peek");
       const shibaDogImg = document.getElementById("shiba-dog-img");
       const shibaBubble = document.getElementById("shiba-bubble");
