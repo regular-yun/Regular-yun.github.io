@@ -1065,6 +1065,85 @@
       font-weight: 900;
     }
 
+    /* 團隊顧問：張美玉 經歷與榮譽時間軸樣式 */
+    .advisor-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .advisor-honor-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .advisor-honor-item.is-featured {
+      border-left: 4px solid var(--accent-secondary);
+      background: linear-gradient(135deg, var(--warm-soft), transparent 70%), var(--bg-subtle);
+    }
+
+    .advisor-honor-item.has-media {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .advisor-honor-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1 1 260px;
+    }
+
+    .advisor-honor-year {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent-soft-text);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .advisor-honor-item.is-featured .advisor-honor-year {
+      color: var(--warm-text);
+      background: var(--warm-soft);
+    }
+
+    .advisor-honor-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .advisor-honor-media {
+      margin: 0;
+      flex: 0 0 260px;
+      max-width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      background: var(--bg-card);
+    }
+
+    .advisor-honor-media img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+    }
+
     /* =========================================
        6. 專案 (Projects)
        ========================================= */
@@ -1866,6 +1945,16 @@
         align-items: flex-start;
       }
 
+      .advisor-honor-item.has-media {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .advisor-honor-media {
+        width: 100%;
+        flex: 1 1 auto;
+      }
+
       .hero-dots {
         bottom: 8px;
       }
@@ -2300,10 +2389,10 @@
           </article>
         </div>
       </div>
+
       <!-- 團隊顧問 -->
       <div class="team-branch" id="team-advisors">
         <div class="branch-header">
-          <span class="branch-badge partner"></span>
           <h3 class="branch-title">團隊顧問</h3>
         </div>
 
@@ -2358,7 +2447,6 @@
                 <img
                   src="assets/請替換為元首合影檔名.jpg"
                   alt="張美玉榮獲教育部104年師鐸獎與元首合影"
-                  onerror="this.parentElement.style.display='none';"
                 />
               </figure>
             </div>
@@ -2389,7 +2477,6 @@
                 <img
                   src="assets/請替換為磐石獎照片檔名.jpg"
                   alt="張美玉榮獲教育部102年閱讀推手磐石獎照片"
-                  onerror="this.parentElement.style.display='none';"
                 />
               </figure>
             </div>
@@ -2543,7 +2630,7 @@
             <div class="detail-block">
               <h4>交付成果</h4>
               <p>完整教案、主題式且可追蹤進步的課程教學、提升運動表現</p>
-             <div class="link-pill-group" style="margin-top: 12px;">
+              <div class="link-pill-group" style="margin-top: 12px;">
                 <a
                   href="https://regular-yun.github.io/tomorrow-will-be-better/"
                   target="_blank"
@@ -2575,11 +2662,11 @@
                   class="link-pill folder"
                 >
                   📘 線上刊物與教材展示（Issuu） ↗
-               </a>
-      </div>
-    </div>
-  </div>
-</article>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <article class="project-card">
           <button type="button" class="project-header" aria-expanded="false">
