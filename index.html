@@ -2434,7 +2434,7 @@
             <span class="tag">教專輔導</span>
           </div>
 
-          <!-- 整合後的五項經歷與榮譽（嚴格依指定順序） -->
+         <!-- 整合後的經歷與榮譽（有照片保留重點框，無照片改為緊湊條列） -->
           <div class="partner-awards-title" style="margin-bottom: 12px;">🏅 經歷與榮譽</div>
           <div class="advisor-timeline">
             <!-- 1. 師鐸獎（視覺重點 + 元首合影） -->
@@ -2447,50 +2447,31 @@
                 <img
                   src="assets/截圖小馬 (2).jpg"
                   alt="張美玉榮獲教育部104年師鐸獎與元首合影"
-                  onerror="this.onerror=null;this.src='assets/%E6%88%AA%E5%9C%96%E5%B0%8F%E9%A6%AC%20(2).jpg';"
+                  onerror="this.parentElement.style.display='none';"
                 />
               </figure>
-            </div>
-
-            <!-- 2. 高雄市特殊優良教師 -->
-            <div class="advisor-honor-item">
-              <div class="advisor-honor-body">
-                <span class="advisor-honor-year">104 年</span>
-                <div class="advisor-honor-text">榮獲高雄市104年特殊優良教師</div>
-              </div>
-            </div>
-
-            <!-- 3. 環保署教案第一名 -->
-            <div class="advisor-honor-item">
-              <div class="advisor-honor-body">
-                <span class="advisor-honor-year">103 年</span>
-                <div class="advisor-honor-text">榮獲環保署103年「電影紀錄片『看見台灣』創意教案徵選活動」國小中低年級組第一名</div>
-              </div>
-            </div>
-
-            <!-- 4. 教育部閱讀推手（搭配磐石獎照片） -->
-            <div class="advisor-honor-item has-media">
-              <div class="advisor-honor-body">
-                <span class="advisor-honor-year">102 年</span>
-                <div class="advisor-honor-text">榮獲教育部102年閱讀推手</div>
-              </div>
-              <figure class="advisor-honor-media">
-                <img
-                  src="assets/請替換為磐石獎照片檔名.jpg"
-                  alt="張美玉榮獲教育部102年閱讀推手磐石獎照片"
-                />
-              </figure>
-            </div>
-
-            <!-- 5. 天下雜誌閱讀典範教師 -->
-            <div class="advisor-honor-item">
-              <div class="advisor-honor-body">
-                <span class="advisor-honor-year">2012 年</span>
-                <div class="advisor-honor-text">榮獲天下雜誌2012年閱讀典範教師</div>
-              </div>
             </div>
           </div>
 
+          <!-- 無照片項目改為緊湊雙欄列表，減少垂直留白 -->
+          <div class="advisor-compact-list">
+            <div class="advisor-compact-item">
+              <span class="advisor-compact-year">104 年</span>
+              <span>榮獲高雄市104年特殊優良教師</span>
+            </div>
+            <div class="advisor-compact-item">
+              <span class="advisor-compact-year">103 年</span>
+              <span>榮獲環保署103年「電影紀錄片『看見台灣』創意教案徵選活動」國小中低年級組第一名</span>
+            </div>
+            <div class="advisor-compact-item">
+              <span class="advisor-compact-year">102 年</span>
+              <span>榮獲教育部102年閱讀推手</span>
+            </div>
+            <div class="advisor-compact-item">
+              <span class="advisor-compact-year">2012 年</span>
+              <span>榮獲天下雜誌2012年閱讀典範教師</span>
+            </div>
+          </div>
           <!-- 外部參考連結與原始資料 -->
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <a
@@ -2718,26 +2699,45 @@
         <h2 class="section-title">登錄系統</h2>
       </div>
 
-      <div class="bento-card col-12">
-        <iframe
-          src="https://regular-yun.github.io/ai-ysjw-office/newshow.html"
-          title="應手建圍工作室登錄系統"
-          class="project-map-frame"
-          style="height: 680px; margin-top: 0;"
-          loading="lazy"
-        ></iframe>
-        <div class="project-map-note">
-          <span>※ 點擊後，後端平台需要一點時間處理存儲您的資料。若畫面無法正常顯示，請點擊右側按鈕於新分頁開啟。</span>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <a href="https://regular-yun.github.io/tomorrow-will-be-better/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              Tomorrow Will Be Better ↗
-            </a>
+      <div class="bento-grid">
+        <!-- 左側：應手建圍工作室登錄系統 -->
+        <div class="bento-card col-6">
+          <iframe
+            src="https://regular-yun.github.io/ai-ysjw-office/newshow.html"
+            title="應手建圍工作室登錄系統"
+            class="project-map-frame"
+            style="height: 680px; margin-top: 0;"
+            loading="lazy"
+          ></iframe>
+          <div class="project-map-note">
+            <span>※ 應手建圍工作室登錄系統。若無法顯示，請於新分頁開啟。</span>
             <a href="https://regular-yun.github.io/ai-ysjw-office/newshow.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
               前往登錄系統 ↗
             </a>
           </div>
         </div>
+
+        <!-- 右側：Tomorrow Will Be Better -->
+        <div class="bento-card col-6">
+          <iframe
+            src="https://regular-yun.github.io/tomorrow-will-be-better/"
+            title="Tomorrow Will Be Better"
+            class="project-map-frame"
+            style="height: 680px; margin-top: 0;"
+            loading="lazy"
+          ></iframe>
+          <div class="project-map-note">
+            <span>※ Tomorrow Will Be Better。若無法顯示，請於新分頁開啟。</span>
+            <a href="https://regular-yun.github.io/tomorrow-will-be-better/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              前往 Tomorrow Will Be Better ↗
+            </a>
+          </div>
+        </div>
       </div>
+
+      <p class="project-map-note" style="margin-top: 16px; justify-content: center;">
+        <span>※ 點擊後，後端平台需要一點時間處理存儲您的資料。</span>
+      </p>
     </div>
   </section>
   <!-- 榮譽 -->
