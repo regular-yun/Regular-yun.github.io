@@ -2740,6 +2740,18 @@
       </p>
     </div>
   </section>
+  <!-- 近期活動與紀錄（自動從 Google 試算表載入） -->
+  <section id="activities">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Activities</span>
+        <h2 class="section-title">近期活動與紀錄</h2>
+      </div>
+      <div id="activity-list" class="bento-grid">
+        <p style="grid-column: span 12; color: var(--text-muted);">載入活動資料中...</p>
+      </div>
+    </div>
+  </section>
   <!-- 榮譽 -->
   <section id="awards">
     <div class="container">
@@ -3340,6 +3352,39 @@
           el.classList.add("reveal");
           io.observe(el);
         });
+      }
+      // 9. 自動從 Google 試算表 API 載入活動紀錄
+      const ACTIVITY_API_URL = "https://script.google.com/macros/s/AKfycbyPi3c30xYxaT93pFP_2SBjmWG5OXZ5Ah86Vn5i6Z9Ss2X2WKusVEmrtAbvtvF1IjCxPg/exec";
+      const activityListEl = document.getElementById("activity-list");
+
+      if (activityListEl && ACTIVITY_API_URL) {
+        fetch(ACTIVITY_API_URL)
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            const events = data.events || [];
+            if (events.length === 0) {
+              activityListEl.innerHTML = '<p style="grid-column: span 12; color: var(--text-muted);">目前尚無已發布的活動紀錄。</p>';
+              return;
+            }
+            activityListEl.innerHTML = events.map(function (item) {
+              const title = item.title || item["活動名稱"] || item["標題"] || "未命名活動";
+              const date = item.date || item["日期"] || "";
+              const desc = item.description || item["內容"] || item["說明"] || "";
+              return (
+                '<article class="bento-card col-6">' +
+                  '<div class="bento-header">' +
+                    '<h3 class="bento-title">' + title + '</h3>' +
+                  '</div>' +
+                  (date ? '<p style="font-size: 0.85rem; color: var(--accent); font-weight: 700; margin-bottom: 8px;">' + date + '</p>' : '') +
+                  '<div class="story-text"><p>' + desc + '</p></div>' +
+                '</article>'
+              );
+            }).join("");
+          })
+          .catch(function (err) {
+            console.error("載入活動失敗：", err);
+            activityListEl.innerHTML = '<p style="grid-column: span 12; color: var(--danger);">暫時無法載入活動紀錄，請稍後再試。</p>';
+          });
       }
     })();
   </script>
