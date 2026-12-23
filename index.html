@@ -3353,22 +3353,31 @@
           io.observe(el);
         });
       }
-      // 9. 自動從 Google 試算表 API 載入活動紀錄
+    // 9. 自動從 Google 試算表 API 載入活動紀錄
       const ACTIVITY_API_URL = "https://script.google.com/macros/s/AKfycbyPi3c30xYxaT93pFP_2SBjmWG5OXZ5Ah86Vn5i6Z9Ss2X2WKusVEmrtAbvtvF1IjCxPg/exec";
       const activityListEl = document.getElementById("activity-list");
 
       if (activityListEl && ACTIVITY_API_URL) {
         fetch(ACTIVITY_API_URL)
-          .then(function (res) { return res.json(); })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP 錯誤碼：" + res.status);
+            return res.json();
+          })
           .then(function (data) {
-            const events = data.events || [];
-            if (events.length === 0) {
-              activityListEl.innerHTML = '<p style="grid-column: span 12; color: var(--text-muted);">目前尚無已發布的活動紀錄。</p>';
+            // 相容直接回傳陣列 [...] 或包在物件裡的格式
+            const events = Array.isArray(data)
+              ? data
+              : (data.events || data.data || data.items || data.records || []);
+
+            if (!Array.isArray(events) || events.length === 0) {
+              activityListEl.innerHTML =
+                '<p style="grid-column: span 12; color: var(--text-muted);">目前尚無已發布的活動紀錄。</p>';
               return;
             }
+
             activityListEl.innerHTML = events.map(function (item) {
               const title = item.title || item["活動名稱"] || item["標題"] || "未命名活動";
-              const date = item.date || item["日期"] || "";
+              const date = item.date || item["日期"] || item["時間"] || "";
               const desc = item.description || item["內容"] || item["說明"] || "";
               return (
                 '<article class="bento-card col-6">' +
@@ -3383,7 +3392,8 @@
           })
           .catch(function (err) {
             console.error("載入活動失敗：", err);
-            activityListEl.innerHTML = '<p style="grid-column: span 12; color: var(--danger);">暫時無法載入活動紀錄，請稍後再試。</p>';
+            activityListEl.innerHTML =
+              '<p style="grid-column: span 12; color: var(--danger);">載入失敗：' + err.message + '（請確認 Apps Script 權限是否設為「所有人」）</p>';
           });
       }
     })();
