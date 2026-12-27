@@ -1,0 +1,3168 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta name="google-site-verification" content="kLLyu1BoJBTkYr53qNI38nm0BZLFfAjT9gkH3f4WxZQ" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>應手建圍工作室 | 跨領域整合・研究顧問・學科健身教學</title>
+  <meta name="description" content="結合臨床藥學、職能治療、護理長照、教育、健身與 AI 的跨領域整合團隊，陪家長、地方單位與合作夥伴把想法確實落地。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="應手建圍工作室 | 跨領域整合服務" />
+  <meta property="og:description" content="連結藥學、教育、健身與 AI 的跨領域學生團隊，陪家長、地方單位與合作夥伴把想法確實落地。" />
+  <meta property="og:url" content="https://regular-yun.github.io/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       1. 主題變數與基礎設定 (莫蘭迪編輯風)
+       ========================================= */
+    :root {
+      --bg-primary: #F5F3EF;
+      --bg-secondary: #ECE9E2;
+      --bg-card: #FCFBFA;
+      --bg-subtle: #F1EFEA;
+      --bg-tag: #E6E3DB;
+      --text-primary: #262C2A;
+      --text-secondary: #535E5B;
+      --text-muted: #78827F;
+      --accent: #5C7C72;
+      --accent-hover: #49665D;
+      --accent-secondary: #B98E4B;
+      --accent-soft: #E0E7E4;
+      --accent-soft-text: #3B544C;
+      --warm-soft: rgba(185, 142, 75, 0.14);
+      --warm-text: #7D5C26;
+      --border: #DBD8D0;
+      --border-hover: #8FA89F;
+      --danger: #B85D5D;
+      --shadow-sm: 0 2px 8px rgba(38, 44, 42, 0.04);
+      --shadow: 0 12px 32px -12px rgba(38, 44, 42, 0.08);
+      --shadow-hover: 0 18px 40px -14px rgba(92, 124, 114, 0.16);
+      --nav-bg: rgba(245, 243, 239, 0.88);
+      --radius-lg: 20px;
+      --radius: 14px;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: "Noto Serif TC", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #181C1A;
+      --bg-secondary: #1F2422;
+      --bg-card: #252B28;
+      --bg-subtle: #2B322F;
+      --bg-tag: #323A36;
+      --text-primary: #EDEBE6;
+      --text-secondary: #C2C5BF;
+      --text-muted: #8E9590;
+      --accent: #8AB0A3;
+      --accent-hover: #A3C4B8;
+      --accent-secondary: #D4AF6E;
+      --accent-soft: rgba(138, 176, 163, 0.14);
+      --accent-soft-text: #B4D1C6;
+      --warm-soft: rgba(212, 175, 110, 0.14);
+      --warm-text: #E6C88C;
+      --border: #363E3A;
+      --border-hover: rgba(138, 176, 163, 0.45);
+      --danger: #D47A7A;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+      --shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.4);
+      --shadow-hover: 0 18px 38px -12px rgba(138, 176, 163, 0.15);
+      --nav-bg: rgba(24, 28, 26, 0.88);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color var(--transition), transform var(--transition);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:nth-of-type(even) {
+      background-color: var(--bg-secondary);
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-soft-text);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .lucide {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .lucide-sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* =========================================
+       2. 導覽列 (Navbar) & 下拉選單
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.18rem;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-secondary);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: all var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-soft-text);
+      background: var(--accent-soft);
+    }
+
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 150px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: var(--shadow);
+      list-style: none;
+      z-index: 120;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-dropdown-menu a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-btn,
+    .menu-btn {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+    }
+
+    .theme-btn:hover,
+    .menu-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* =========================================
+       3. Hero 區塊（統一編輯風排版）
+       ========================================= */
+    .hero {
+      padding: 96px 0 88px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 60%);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.35rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle-group {
+      margin: 0 auto 36px;
+      max-width: 680px;
+    }
+
+    .hero-tagline-zh {
+      font-family: var(--font-sans);
+      font-size: 1.08rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .hero-motto-en {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+      font-weight: 600;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      margin: 18px auto 0;
+      padding: 10px 24px;
+      display: inline-block;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px -4px rgba(92, 124, 114, 0.45);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #181C1A;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    [data-theme="dark"] .btn-primary:hover {
+      color: #181C1A;
+    }
+
+    .btn-outline {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+    }
+
+    .hero-showcase {
+      position: relative;
+      width: 100%;
+      max-width: 880px;
+      aspect-ratio: 16 / 9;
+      margin: 48px auto 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-showcase-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+      pointer-events: none;
+    }
+
+    .hero-showcase-slide.is-active {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .hero-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(38, 44, 42, 0.45);
+      color: #ffffff;
+      font-size: 1.4rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-nav-btn:hover {
+      background: rgba(38, 44, 42, 0.78);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .hero-nav-prev { left: 14px; }
+    .hero-nav-next { right: 14px; }
+
+    .hero-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .hero-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .hero-dots span.is-active {
+      background: #ffffff;
+      transform: scale(1.35);
+    }
+
+    .hero-bento-grid {
+      margin-top: 48px;
+      text-align: left;
+    }
+
+    .hero-bento-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-bento-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       4. Bento Grid 與關於區塊
+       ========================================= */
+    .profile-card {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .profile-photo {
+      width: 168px;
+      height: 168px;
+      border-radius: 24px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      margin: 0 auto;
+    }
+
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .profile-role-badge {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--warm-soft);
+      color: var(--warm-text);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .profile-bio {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--bg-tag);
+      color: var(--text-secondary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-6 { grid-column: span 6; }
+
+    .bento-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .bento-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bento-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .story-text p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .story-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-quote {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      color: var(--text-primary) !important;
+      font-weight: 500;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .clean-list strong {
+      color: var(--text-primary);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cert-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.89rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cert-check {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .services-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .service-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .service-box h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-soft-text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .service-box p,
+    .service-box li {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .about-studio-divider {
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-key-visual {
+      margin-top: 24px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--bg-card);
+    }
+
+    .section-key-visual img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* =========================================
+       5. 團隊 (Members) & 顧問樣式
+       ========================================= */
+    .member-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .member-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .member-photo {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      object-fit: cover;
+      margin: 0 auto 16px;
+      border: 2px solid var(--border);
+    }
+
+    .member-name {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .member-role {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .role-tech-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-soft-text);
+      margin-bottom: 12px;
+    }
+
+    .member-quote {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .member-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .member-tag {
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-tag);
+      color: var(--text-secondary);
+    }
+
+    .member-honors {
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .member-honors strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      font-size: 0.83rem;
+    }
+
+    .member-honors ul {
+      padding-left: 16px;
+      margin: 0;
+    }
+
+    .member-honors li {
+      margin-bottom: 2px;
+    }
+
+    .member-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .team-branch {
+      margin-bottom: 44px;
+    }
+
+    .team-branch:last-child {
+      margin-bottom: 0;
+    }
+
+    .branch-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .branch-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .member-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .partner-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .partner-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .partner-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .partner-photo {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .partner-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-soft-text);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .partner-bio {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.75;
+    }
+
+    .partner-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .partner-awards {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .partner-awards-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .partner-awards ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .partner-awards li {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .partner-awards li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-secondary);
+      font-weight: 900;
+    }
+
+    /* 團隊顧問：張美玉 經歷與榮譽樣式（含補齊的 compact-list） */
+    .advisor-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .advisor-honor-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .advisor-honor-item.is-featured {
+      border-left: 4px solid var(--accent-secondary);
+      background: linear-gradient(135deg, var(--warm-soft), transparent 70%), var(--bg-subtle);
+    }
+
+    .advisor-honor-item.has-media {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .advisor-honor-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1 1 260px;
+    }
+
+    .advisor-honor-year {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--warm-text);
+      background: var(--warm-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .advisor-honor-text {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .advisor-honor-media {
+      margin: 0;
+      flex: 0 0 260px;
+      max-width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      background: var(--bg-card);
+    }
+
+    .advisor-honor-media img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+    }
+
+    .advisor-compact-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .advisor-compact-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .advisor-compact-year {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-soft-text);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* =========================================
+       6. 專案 (Projects) & 登錄入口
+       ========================================= */
+    .project-thesis {
+      background: var(--bg-card);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .project-thesis-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-thesis p {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.8;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .project-card.is-open {
+      border-color: var(--accent);
+    }
+
+    .project-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      padding: 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .project-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .project-toggle-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+
+    .project-card.is-open .project-toggle-icon {
+      transform: rotate(45deg);
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .project-hint {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .project-details {
+      display: none;
+      padding: 18px 24px 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .project-card.is-open .project-details {
+      display: block;
+    }
+
+    .detail-block {
+      margin-bottom: 16px;
+    }
+
+    .detail-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-block h4 {
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .detail-list {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .detail-list li {
+      margin-bottom: 4px;
+    }
+
+    .link-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: var(--accent);
+      color: #ffffff;
+      transition: all var(--transition);
+    }
+
+    [data-theme="dark"] .link-pill {
+      color: #181C1A;
+    }
+
+    .link-pill:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .link-pill.folder {
+      background: var(--warm-soft);
+      color: var(--warm-text);
+      border: 1px solid rgba(185, 142, 75, 0.35);
+    }
+
+    .link-pill.folder:hover {
+      background: var(--accent-secondary);
+      color: #ffffff;
+    }
+
+    /* 登錄系統入口卡片（取代大型 iframe 捲動陷阱） */
+    .portal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .portal-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .portal-card.is-primary {
+      background: linear-gradient(135deg, var(--accent-soft), transparent 65%), var(--bg-card);
+      border-color: var(--border-hover);
+    }
+
+    .portal-note {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* =========================================
+       7. 榮譽 (Awards)
+       ========================================= */
+    .award-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .award-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .award-list > .award-item:first-child {
+      border-left: 4px solid var(--accent-secondary);
+    }
+
+    .award-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .award-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .award-year {
+      font-weight: 700;
+      color: var(--accent-soft-text);
+      background: var(--accent-soft);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .award-badge {
+      font-weight: 700;
+      color: var(--warm-text);
+      background: var(--warm-soft);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .award-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text-primary);
+    }
+
+    .award-detail {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    .award-photo {
+      margin-top: 12px;
+      max-width: 380px;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .award-privacy-note {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .award-sub-block {
+      margin-bottom: 36px;
+    }
+
+    .award-sub-block:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .award-sub-title {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =========================================
+       8. 聯絡 (Contact) & 資源 (Resources)
+       ========================================= */
+    #contact {
+      background: linear-gradient(180deg, var(--bg-primary), var(--accent-soft));
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+    }
+
+    .contact-card {
+      grid-column: span 2;
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card.is-featured {
+      grid-column: span 3;
+      background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--bg-card);
+      border-color: var(--accent);
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .contact-card.is-featured .contact-icon {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .contact-card.is-featured .contact-icon {
+      color: #181C1A;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      word-break: break-all;
+      color: var(--text-primary);
+    }
+
+    a.contact-value:hover {
+      color: var(--accent);
+    }
+
+    .contact-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    .contact-card .btn {
+      align-self: flex-start;
+    }
+
+    .contact-privacy-note {
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .contact-closing {
+      margin-top: 32px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .resource-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .resource-item a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .resource-item a:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .resource-name {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .resource-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .resource-arrow {
+      color: var(--accent);
+      font-weight: 700;
+      margin-left: 12px;
+    }
+
+    .resource-branch {
+      margin-bottom: 44px;
+    }
+
+    .resource-branch:last-child {
+      margin-bottom: 0;
+    }
+
+    .blog-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .blog-tab-btn.is-active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    [data-theme="dark"] .blog-tab-btn.is-active {
+      color: #181C1A;
+    }
+
+    .blog-standalone-article {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .blog-standalone-article.is-active {
+      display: block;
+    }
+
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .blog-category {
+      color: var(--accent-soft-text);
+      background: var(--accent-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .blog-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .blog-excerpt {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .blog-article-body {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sponsor-box {
+      background: var(--bg-card);
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sponsor-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--warm-text);
+      background: var(--warm-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .sponsor-title {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .sponsor-desc {
+      max-width: 580px;
+      margin: 0 auto 20px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* 捲動淡入動畫 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* =========================================
+       9. 手機版單列響應式設計 (<= 768px)
+       ========================================= */
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 16px 22px;
+        gap: 8px;
+        align-items: flex-start;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-dropdown-menu {
+        position: static;
+        display: none;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        padding: 4px 0 4px 16px;
+      }
+
+      .nav-dropdown.is-open .nav-dropdown-menu {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .hero {
+        padding: 72px 0 64px;
+      }
+
+      .cta-group {
+        flex-direction: column;
+      }
+
+      .cta-group .btn {
+        width: 100%;
+      }
+
+      .profile-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 26px 20px;
+      }
+
+      .profile-name,
+      .tag-list {
+        justify-content: center;
+      }
+
+      .profile-photo {
+        width: 140px;
+        height: 140px;
+      }
+
+      .bento-card {
+        padding: 22px 18px;
+      }
+
+      .col-6,
+      .col-12 {
+        grid-column: span 12;
+      }
+
+      .cert-grid,
+      .services-subgrid,
+      .member-grid-2,
+      .project-grid,
+      .contact-grid,
+      .resource-list,
+      .advisor-compact-list {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card,
+      .contact-card.is-featured {
+        grid-column: auto;
+      }
+
+      .award-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .advisor-honor-item.has-media {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .advisor-honor-media {
+        width: 100%;
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-dot"></span>
+        <span>應手建圍工作室</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">首頁</a></li>
+        <li class="nav-dropdown">
+          <a href="#about">關於 ▾</a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="#about-me">關於我</a></li>
+            <li><a href="#about-studio">關於工作室</a></li>
+            <li><a href="#team">團隊成員</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects">專案</a></li>
+        <li><a href="#login-system">登錄系統</a></li>
+        <li><a href="#activities">近期活動</a></li>
+        <li><a href="#awards">榮譽</a></li>
+        <li><a href="#contact">聯絡</a></li>
+        <li class="nav-dropdown">
+          <a href="#resources">資源 ▾</a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="#resource-links">連結</a></li>
+            <li><a href="#resource-blog">專欄</a></li>
+            <li><a href="#resource-sponsors">理念支持</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="切換深色或淺色主題">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-text">深色</span>
+        </button>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-label="開啟選單" aria-expanded="false">
+          選單
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero 區塊 -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-pill">
+        <span class="hero-pill-dot"></span>
+        <span>得心應手 × 圍繞需求 × 跨領域實踐</span>
+      </div>
+      <h1><span>應手建圍</span>工作室</h1>
+      <div class="hero-subtitle-group">
+        <p class="hero-tagline-zh">連結藥學、教育、健身與 AI 的跨領域團隊，陪家長、地方單位與合作夥伴把想法確實落地。</p>
+        <p class="hero-motto-en">Build Around Needs. Connect Across Disciplines.</p>
+      </div>
+      <div class="cta-group">
+        <a href="#contact" class="btn btn-primary">預約諮詢／合作洽談</a>
+        <a href="#projects" class="btn btn-outline">瀏覽服務與案例</a>
+      </div>
+
+      <!-- 照片輪播框 -->
+      <div class="hero-showcase">
+        <img src="assets/背景4.jpg" alt="應手建圍工作室展示照片 1" class="hero-showcase-slide is-active" />
+        <img src="assets/背景2.jpg" alt="應手建圍工作室展示照片 2" class="hero-showcase-slide" />
+        <img src="assets/背景3.jpg" alt="應手建圍工作室展示照片 3" class="hero-showcase-slide" />
+        <img src="assets/主視覺.jpg" alt="應手建圍工作室主視覺" class="hero-showcase-slide" />
+
+        <button type="button" class="hero-nav-btn hero-nav-prev" id="hero-prev" aria-label="上一張照片">‹</button>
+        <button type="button" class="hero-nav-btn hero-nav-next" id="hero-next" aria-label="下一張照片">›</button>
+      </div>
+
+      <!-- 首頁四大核心卡片 -->
+      <div class="bento-grid hero-bento-grid">
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M12 22v-9"/><path d="M12 13a7 7 0 0 1 7-7 7 7 0 0 1-7 7"/><path d="M12 13a7 7 0 0 0-7-7 7 7 0 0 0 7 7"/></svg></span>
+            <h2 class="bento-title">起源</h2>
+          </div>
+          <div class="story-text">
+            <p>創辦人在求學生涯發現，競賽或專題中許多有價值的想法，往往因為缺乏跨領域整合而無法落地。「萬事都互相效力，讓每個人能得益處」，我們成立工作室，就是為了成為串聯資源、讓專業真正發揮影響力的橋樑。</p>
+          </div>
+        </article>
+
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+            <h2 class="bento-title">使命</h2>
+          </div>
+          <div class="story-text">
+            <p>科技不應該高高在上，應該服務每一個有需要的人；建圍工作室讓專業知識理論能夠落地，產出實際價值。</p>
+          </div>
+        </article>
+
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+            <h2 class="bento-title">願景</h2>
+          </div>
+          <div class="story-text">
+            <p>連結人才、學術與產業需求，成為具有研究能力、企劃力與創新思維的跨領域工作室。</p>
+          </div>
+        </article>
+
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+            <h2 class="bento-title">業務</h2>
+          </div>
+          <div class="story-text">
+            <ul class="hero-bento-list">
+              <li>研究計畫・策略思考</li>
+              <li>跨域整合・實務執行</li>
+              <li>數位科技・AI 應用</li>
+              <li>人文創新・地方創生</li>
+            </ul>
+            <p class="hero-bento-note">（詳細資訊請查看下方「專案」區塊）</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 關於 -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header" id="about-me">
+        <span class="section-label">Profile</span>
+        <h2 class="section-title">關於我</h2>
+      </div>
+
+      <div class="profile-card">
+        <img
+          src="assets/1790747903462.jpg"
+          alt="莊云行照片"
+          class="profile-photo"
+          style="object-position: center 25%;"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23e2e8f0%22/><circle cx=%22100%22 cy=%2276%22 r=%2236%22 fill=%22%2394a3b8%22/><path d=%22M40 180c0-33 27-56 60-56s60 23 60 56%22 fill=%22%2394a3b8%22/></svg>';"
+        />
+        <div>
+          <h3 class="profile-name">
+            <span>莊云行</span>
+            <span class="profile-role-badge">臨床藥學組 · 跨領域實踐者</span>
+          </h3>
+          <p class="profile-bio">
+            從台灣南部出發，橫跨職能治療、護理、健身運動與學科教學的臨床藥學組學生。致力縮短南北資源落差，用接地氣且負責任的策略整合，提供家教、體適能、網頁架設與專案媒合服務。
+          </p>
+          <div class="tag-list">
+            <span class="tag">臨床藥學</span>
+            <span class="tag">國高中數理家教</span>
+            <span class="tag">C級體適能指導</span>
+            <span class="tag">AI 與網頁架設</span>
+            <span class="tag">跨領域專案整合</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card col-12">
+          <div class="bento-header">
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <h3 class="bento-title">姓名與背景</h3>
+          </div>
+          <div class="story-text">
+            <p>我是<strong>莊云行</strong>，在台灣南部長大的小孩，曾經在職能治療、護理、健身運動產業學習和發展，有著斜槓人生。</p>
+            <p>在車水馬龍的街上發過傳單、在餐廳端盤子，曾經在跨國大公司擔任勞務派遣，在工地搬過磚頭也做過籃球和健身教練。</p>
+            <p class="highlight-quote">目前重考後就讀於臨床藥學組，因應時代浪潮和南北資源差異創辦了這個網站，我們相信科技不該是高高在上，應該要能服務每個人，促進社會整體的發展。</p>
+          </div>
+        </article>
+
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+            <h3 class="bento-title">經歷與考試表現</h3>
+          </div>
+          <ul class="clean-list">
+            <li><strong>多益 TOEIC 800 分</strong>（從 395 分自學大幅進步）</li>
+            <li><strong>115 學測：</strong>國文 14 級分、英文 13 級分、自然 13 級分、社會 13 級分</li>
+            <li><strong>114 統測：</strong>國文 14 級分（作品獲大考中心範圍佳作）、數學 A 滿分 100 分、英文 15 級分（94.5）</li>
+            <li><strong>高中競賽：</strong>全國小論文競賽特優、全國閱讀心得競賽特優、全國高中男子乙級籃球聯賽</li>
+          </ul>
+        </article>
+
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+            <h3 class="bento-title">教學與工作經驗</h3>
+          </div>
+          <div class="story-text">
+            <p>曾於補習班打工數年，累積國高中課輔與一對一教學經驗，任教於 <strong>0達文理補習班、百0數學、奧林0亞補習班</strong>等。</p>
+            <p>主要輔導國、高中英文、數學、生物、理化，<strong>專精國中理化與數學</strong>，熟悉學生常見盲點與各類題型考試方向。</p>
+            <p>另曾任<strong>連鎖健身工作室巡場教練</strong>，具備體適能指導與健身教學經驗。</p>
+          </div>
+        </article>
+
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+            <h3 class="bento-title">專業證照</h3>
+          </div>
+          <div class="cert-grid">
+            <div class="cert-item"><span class="cert-check">✓</span>體適能健身 C 級指導員證照</div>
+            <div class="cert-item"><span class="cert-check">✓</span>基本救命術（BLS）合格證</div>
+            <div class="cert-item"><span class="cert-check">✓</span>職業安全衛生教育訓練證書</div>
+            <div class="cert-item"><span class="cert-check">✓</span>AED 證照</div>
+          </div>
+        </article>
+
+        <article class="bento-card col-6">
+          <div class="bento-header">
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <h3 class="bento-title">人格特質</h3>
+          </div>
+          <div class="story-text">
+            <p>勇於接受挑戰。高中時期擔任動保志工、圖書志工、籃球校隊與體育幹部，培養出耐心、溝通協調、團隊合作與抗壓能力。</p>
+            <p>對醫藥衛生與生命照護領域充滿熱忱，期許結合臨床藥學專業與溝通力、責任感與同理心，成為穩定可靠且具備跨領域視野的專業工作者。</p>
+          </div>
+        </article>
+
+        <article class="bento-card col-12">
+          <div class="bento-header">
+            <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+            <h3 class="bento-title">個人專長與服務</h3>
+          </div>
+          <div class="services-subgrid">
+            <div class="service-box">
+              <h4><svg class="lucide lucide-sm" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg> 學科家教</h4>
+              <ul class="clean-list">
+                <li><strong>快速搶分：</strong>幫助學生用最有效率的方式掌握考試重點。</li>
+                <li><strong>確實學會：</strong>針對錯誤題目設計延伸練習，確認真正理解。</li>
+                <li><strong>邏輯引導：</strong>自然組背景，跨考社會科亦取得頂標，建立正確思維。</li>
+                <li><strong>良好溝通：</strong>課後預留時間與家長討論學習狀況並調整進度。</li>
+              </ul>
+            </div>
+
+            <div class="service-box">
+              <h4><svg class="lucide lucide-sm" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg> 健身指導</h4>
+              <ul class="clean-list">
+                <li>確保不受傷的前提，改善體態和提升運動表現。</li>
+                <li>確實記錄，掌握進步成就感，超越過去的自己。</li>
+              </ul>
+            </div>
+
+            <div class="service-box">
+              <h4><svg class="lucide lucide-sm" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> 網頁架設</h4>
+              <p>為個人品牌、工作室或專題團隊打造輕量化、高質感、免高額維護費的靜態與互動式網站。</p>
+            </div>
+
+            <div class="service-box">
+              <h4><svg class="lucide lucide-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> 策略與專案整合</h4>
+              <p>只提供有效且負責的策略：先評估投入效益，不符合期望直接說明。透過負責任地安排計畫讓團隊發揮專長，完成委派任務。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 關於工作室 -->
+      <div id="about-studio" class="about-studio-divider">
+        <div class="section-header">
+          <span class="section-label">About Studio</span>
+          <h2 class="section-title">關於工作室</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card col-12">
+            <div class="bento-header">
+              <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M17 21v-8.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5V21"/></svg></span>
+              <h3 class="bento-title">建圍理念與服務承諾</h3>
+            </div>
+            <div class="story-text">
+              <p>我們只提供有效且負責任的方案，會先評估一件事的目標和預期結果；團隊若無力承攬或分析不符合期望會直接說明。</p>
+              <p class="highlight-quote">建圍工作室的理念是，「建」造「圍」繞需求的服務；透過負責任地安排計畫借重每個人的專長，跨領域完成各類委託。</p>
+            </div>
+          </article>
+
+          <article class="bento-card col-12">
+            <div class="bento-header">
+              <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+              <h3 class="bento-title">本工作室提供以下服務</h3>
+            </div>
+            <div class="cert-grid">
+              <div class="cert-item"><span class="cert-check">✓</span>各類學科教學</div>
+              <div class="cert-item"><span class="cert-check">✓</span>接案派遣</div>
+              <div class="cert-item"><span class="cert-check">✓</span>健身指導</div>
+              <div class="cert-item"><span class="cert-check">✓</span>網頁架設</div>
+              <div class="cert-item"><span class="cert-check">✓</span>各種跨領域合作交流</div>
+              <div class="cert-item"><span class="cert-check">✓</span>地方創生和產業互助</div>
+              <div class="cert-item"><span class="cert-check">✓</span>策略與專案整合</div>
+              <div class="cert-item"><span class="cert-check">✓</span>各式各樣客製化服務</div>
+            </div>
+          </article>
+
+          <article class="bento-card col-12" style="border-color: var(--accent);">
+            <div class="bento-header">
+              <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <h3 class="bento-title">AI 應手建圍辦公室（建置中）</h3>
+            </div>
+            <div class="story-text" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+              <p style="margin-bottom: 0; flex: 1 1 320px;">
+                結合 AI 數位協作與跨領域專案整合的專屬線上空間，目前進行內部架構測試中，預計近期對外開放。若您有 AI 流程導入或專案協作需求，歡迎先透過表單聯繫。
+              </p>
+              <a href="#contact" class="btn btn-primary btn-sm">預約討論 AI 應用 ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 團隊 -->
+  <section id="team">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Members</span>
+        <h2 class="section-title">團隊</h2>
+      </div>
+
+      <div class="team-branch">
+        <div class="branch-header">
+          <h3 class="branch-title">團隊成員</h3>
+        </div>
+
+        <div class="member-grid-2">
+          <article class="member-card">
+            <img
+              src="assets/1790747903462.jpg"
+              alt="莊云行照片"
+              class="member-photo"
+              style="object-position: center 25%;"
+              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
+            />
+            <h3 class="member-name">莊云行</h3>
+            <p class="member-role">創辦人 / 臨床藥學・家教・健身教練・AI</p>
+            <p class="member-quote">工作室負責人，統籌跨領域資源整合與專案執行。</p>
+            <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="member-link">個人頁面 ↗</a>
+          </article>
+
+          <article class="member-card">
+            <img
+              src="assets/小唐.jpg"
+              alt="楊巧薇照片"
+              class="member-photo"
+              style="object-position: center 45%;"
+              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
+            />
+            <h3 class="member-name">楊巧薇</h3>
+            <p class="member-role">AI 領域・數位科技領域工程師</p>
+            <span class="role-tech-pill">Python · Web Coding · AI Tech</span>
+            <p class="member-quote">
+              就讀應用外語暨智慧商務系，求學階段斜槓零售門市與傳產實務，具備良好溝通協調力。協助人事安排、網站升級、技術支援與短影音數位操作需求。
+            </p>
+            <div class="member-tags">
+              <span class="member-tag">Python 程式編程</span>
+              <span class="member-tag">網頁美工與架構</span>
+              <span class="member-tag">HTML 外接網站整合</span>
+              <span class="member-tag">短影音製作</span>
+            </div>
+            <div class="member-honors">
+              <strong>榮譽與獎學金</strong>
+              <ul>
+                <li>115 品學兼優助學金</li>
+                <li>114 陽光青年真善美獎學金</li>
+                <li>114 學年度入學深耕園區獎學金</li>
+                <li>繁星計畫錄取</li>
+              </ul>
+            </div>
+            <a href="#contact" class="member-link">技術合作聯繫 →</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="team-branch">
+        <div class="branch-header">
+          <h3 class="branch-title">合作夥伴</h3>
+        </div>
+
+        <div class="member-grid-2">
+          <article class="partner-card">
+            <div class="partner-top">
+              <img
+                src="assets/member-3.jpg"
+                alt="Cherng Dean Kee 照片"
+                class="partner-photo"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23e2e8f0%22/><circle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%2394a3b8%22/><path d=%22M20 90c0-17 13-28 30-28s30 11 30 28%22 fill=%22%2394a3b8%22/></svg>';"
+              />
+              <div>
+                <h3 class="member-name">Cherng Dean Kee</h3>
+                <p class="member-role" style="margin-bottom: 0;">護理健康領域・澳洲長照與社區支援實務</p>
+              </div>
+            </div>
+
+            <span class="partner-pill">Nursing · Clinical Care · Bilingual Support</span>
+
+            <p class="partner-bio">
+              就讀澳洲 Edith Cowan College 護理健康科學，2027 銜接 ECU 護理學士，具備長照機構 80 小時臨床實習與社區獨立支援經驗，熟悉中英雙語溝通。協助日常照護、生活支持與跨文化協調需求。
+            </p>
+
+            <div class="partner-skills">
+              <span class="tag">基礎臨床照護</span>
+              <span class="tag">長照與社區支援</span>
+              <span class="tag">CPR 與安全移位</span>
+              <span class="tag">中英雙語溝通</span>
+            </div>
+
+            <div class="partner-awards">
+              <div class="partner-awards-title">榮譽與獎項</div>
+              <ul>
+                <li>2026 ECC 優異成績獎學金（首學期新生前 10%）</li>
+                <li>2026 ECC 第一二學期 100% 全勤紀錄</li>
+                <li>2026 ECC 學生桌球錦標賽 亞軍</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 團隊顧問 -->
+      <div class="team-branch" id="team-advisors">
+        <div class="branch-header">
+          <h3 class="branch-title">團隊顧問</h3>
+        </div>
+
+        <article class="partner-card">
+          <div class="partner-top">
+            <img
+              src="assets/張美玉.jpg"
+              alt="張美玉教育顧問照片"
+              class="partner-photo"
+              style="object-position: center 20%;"
+              onerror="this.style.display='none';"
+            />
+            <div>
+              <h4 style="font-family: var(--font-display); font-size: 1.32rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">張美玉</h4>
+              <p style="font-size: 0.92rem; font-weight: 600; color: var(--accent);">教育顧問</p>
+              <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 2px;">屏東教育大學教育研究所碩士</p>
+            </div>
+          </div>
+
+          <span class="partner-pill">社群經營 · 閱讀教學 · 教育理念「真善美愛」</span>
+
+          <p class="partner-bio">
+            秉持「<strong>真善美愛</strong>」教育理念：教學研究要求真、利他共善盡心服務、精進教學臻致完美、經營班級要用愛。結合鼓勵閱讀法與 PBL 問題導向學習法，致力於社群共好、城鄉反饋教學與知識分享。
+          </p>
+
+          <div class="partner-skills">
+            <span class="tag">社群經營</span>
+            <span class="tag">閱讀教學</span>
+            <span class="tag">PBL 問題導向學習</span>
+            <span class="tag">遠距教學課程</span>
+            <span class="tag">教專輔導</span>
+          </div>
+
+          <div class="partner-awards-title">經歷與榮譽</div>
+          <div class="advisor-timeline">
+            <div class="advisor-honor-item is-featured has-media">
+              <div class="advisor-honor-body">
+                <span class="advisor-honor-year">104 年</span>
+                <div class="advisor-honor-text">榮獲教育部 104 年師鐸獎</div>
+              </div>
+              <figure class="advisor-honor-media">
+                <img
+                  src="assets/截圖小馬 (2).jpg"
+                  alt="張美玉榮獲教育部104年師鐸獎與元首合影"
+                  onerror="this.parentElement.style.display='none';"
+                />
+              </figure>
+            </div>
+          </div>
+
+          <div class="advisor-compact-list">
+            <div class="advisor-compact-item">
+              <span class="advisor-compact-year">104 年</span>
+              <span>榮獲高雄市 104 年特殊優良教師</span>
+            </div>
+            <div class="advisor-compact-item">
+              <span class="advisor-compact-year">103 年</span>
+              <span>榮獲環保署「電影紀錄片『看見台灣』創意教案徵選活動」國小中低年級組第一名</span>
+            </div>
+            <div class="advisor-compact-item">
+              <span class="advisor-compact-year">102 年</span>
+              <span>榮獲教育部 102 年閱讀推手</span>
+            </div>
+            <div class="advisor-compact-item">
+              <span class="advisor-compact-year">2012 年</span>
+              <span>榮獲天下雜誌 2012 年閱讀典範教師</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="https://excellentteacher.moe.edu.tw/2015/teacher3_29.htm" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              查看教育部師鐸獎介紹 ↗
+            </a>
+            <a href="assets/張美玉.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              開啟原始照片檔 (PDF) ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 專案 -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Projects</span>
+        <h2 class="section-title">專案與服務</h2>
+      </div>
+
+      <div class="project-thesis">
+        <div class="project-thesis-label">核心主軸</div>
+        <p>只提供有效且負責的方案：先評估投入與預期效益，不符合期望直接說明。我們只接有能力做好的案子；若評估後無力承攬，會直接告知並推薦更適合的人選給您。</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <button type="button" class="project-header" aria-expanded="false">
+            <div class="project-header-top">
+              <h3 class="project-title">研究資料分析</h3>
+              <span class="project-toggle-icon" aria-hidden="true">+</span>
+            </div>
+            <span class="project-hint">點擊展開詳情</span>
+          </button>
+
+          <div class="project-details">
+            <div class="detail-block">
+              <ul class="detail-list">
+                <li>文獻搜尋</li>
+                <li>市場調查研究</li>
+                <li>問題分析</li>
+                <li>顧問服務</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p><strong>交付成果：</strong>研究摘要、分析報告、意見諮詢</p>
+            </div>
+            <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
+              <h4>實作案例：男生不適合一心二用是不是刻板印象</h4>
+              <p style="margin-top: 10px;">
+                <a href="https://drive.google.com/file/d/14hpkUqmMTEEwtbo8o-BnXLSX2CkuMMBP/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  查看專題簡報 ↗
+                </a>
+              </p>
+              <p style="margin-top: 8px; font-size: 0.82rem; color: var(--text-muted);">
+                ※ 團隊成員參與之專題實作案例（依實際合作需求客製調整）
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <button type="button" class="project-header" aria-expanded="false">
+            <div class="project-header-top">
+              <h3 class="project-title">專案承攬和商業提案</h3>
+              <span class="project-toggle-icon" aria-hidden="true">+</span>
+            </div>
+            <span class="project-hint">點擊展開詳情</span>
+          </button>
+
+          <div class="project-details">
+            <div class="detail-block">
+              <h4>服務項目</h4>
+              <ul class="detail-list">
+                <li>企劃與內容製作</li>
+                <li>短影音製作剪輯</li>
+                <li>美工和產品優化</li>
+                <li>網站架構</li>
+                <li>想法落地執行</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4>交付成果</h4>
+              <p>完整企劃書、實際作品、執行您的想法和創意</p>
+              <div class="link-pill-group">
+                <a href="https://drive.google.com/file/d/1RYu150Xx9ydXTaRO9RrdKkLkVLZnTnEO/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="link-pill">
+                  查看人物介紹 ↗
+                </a>
+              </div>
+            </div>
+            <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
+              <h4>實作案例參考</h4>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                <a href="https://drive.google.com/file/d/1YdMu-GQZ0qYK9tcwJIF077P-mODbQzcp/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  校園專題競賽 ↗
+                </a>
+              </div>
+              <p style="margin-top: 8px; font-size: 0.82rem; color: var(--text-muted);">
+                ※ 由工作室完全出品，在專題競賽中取得特別獎並獲創業計畫講習活動資格。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <button type="button" class="project-header" aria-expanded="false">
+            <div class="project-header-top">
+              <h3 class="project-title">教育和知識服務</h3>
+              <span class="project-toggle-icon" aria-hidden="true">+</span>
+            </div>
+            <span class="project-hint">點擊展開詳情</span>
+          </button>
+
+          <div class="project-details">
+            <div class="detail-block">
+              <h4>服務項目</h4>
+              <ul class="detail-list">
+                <li>學科教學</li>
+                <li>客製化學習</li>
+                <li>教材和課程內容設計</li>
+                <li>學習歷程與後續追蹤記錄</li>
+                <li>健身教學指導</li>
+                <li>競技運動</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <h4>交付成果</h4>
+              <p>完整教案、主題式且可追蹤進步的課程教學、提升運動表現</p>
+              <div class="link-pill-group">
+                <a href="https://regular-yun.github.io/tomorrow-will-be-better/" target="_blank" rel="noopener noreferrer" class="link-pill">
+                  Tomorrow Will Be Better ↗
+                </a>
+                <a href="https://drive.google.com/file/d/1J7vGvEY8nSV59DlYQwTtWVbpRVe0RVs5/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="link-pill">
+                  健身科普圖卡 ↗
+                </a>
+                <a href="https://online.fliphtml5.com/kfnfi/lpya/" target="_blank" rel="noopener noreferrer" class="link-pill folder">
+                  線上翻頁電子書 (FlipHTML5) ↗
+                </a>
+                <a href="https://issuu.com/zoe1101/docs/_6_25_" target="_blank" rel="noopener noreferrer" class="link-pill folder">
+                  線上刊物與教材 (Issuu) ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <button type="button" class="project-header" aria-expanded="false">
+            <div class="project-header-top">
+              <h3 class="project-title">其他內容</h3>
+              <span class="project-toggle-icon" aria-hidden="true">+</span>
+            </div>
+            <span class="project-hint">點擊展開詳情</span>
+          </button>
+
+          <div class="project-details">
+            <div class="detail-block">
+              <ul class="detail-list">
+                <li>衛教宣導</li>
+                <li>動物保定</li>
+                <li>活動佈置</li>
+                <li>勞務派遣媒合</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p><strong>交付成果：</strong>依照您的需求服務</p>
+            </div>
+            <div class="detail-block" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);">
+              <h4>實作案例參考</h4>
+              <p style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+                <a href="https://drive.google.com/file/d/1VIuA_zc9D1bxtpmAWM59bDh0LSXkPZif/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  海報製作 ↗
+                </a>
+                <a href="https://drive.google.com/file/d/13uERX4MDIX51J-RT6pMdmVEprclClOHu/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  簡報製作 ↗
+                </a>
+              </p>
+              <p style="margin-top: 8px; font-size: 0.82rem; color: var(--text-muted);">
+                ※ 展示海報依案主需求客製調整，工作室尊重每位合作夥伴的想法。
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 登錄系統（改為精緻入口卡片，移除卡頓的大型 iframe） -->
+  <section id="login-system">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Login System</span>
+        <h2 class="section-title">登錄系統</h2>
+      </div>
+
+      <div class="bento-grid">
+        <article class="portal-card is-primary col-6">
+          <div>
+            <div class="bento-header" style="margin-bottom: 12px;">
+              <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <h3 class="bento-title">應手建圍工作室登錄系統</h3>
+            </div>
+            <p style="font-size: 0.94rem; color: var(--text-secondary);">
+              團隊成員與合作夥伴專屬入口，提供專案資料登錄與後續追蹤管理。點擊後將另開視窗前往獨立系統頁面。
+            </p>
+          </div>
+          <div>
+            <a href="https://regular-yun.github.io/ai-ysjw-office/newshow.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              前往登錄系統 ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="portal-card col-6">
+          <div>
+            <div class="bento-header" style="margin-bottom: 12px;">
+              <span class="bento-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+              <h3 class="bento-title">Tomorrow Will Be Better</h3>
+            </div>
+            <p style="font-size: 0.94rem; color: var(--text-secondary);">
+              延伸教育與學習資源平台入口，提供學生自主學習與相關教材內容存取。點擊後於新分頁開啟完整介面。
+            </p>
+          </div>
+          <div>
+            <a href="https://regular-yun.github.io/tomorrow-will-be-better/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              前往平台 ↗
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <p class="portal-note">※ 提交資料後，後端平台需要數秒處理儲存，請耐心等候。</p>
+    </div>
+  </section>
+
+  <!-- 近期活動與紀錄（自動從 Google 試算表載入） -->
+  <section id="activities">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Activities</span>
+        <h2 class="section-title">近期活動與紀錄</h2>
+      </div>
+      <div id="activity-list" class="bento-grid">
+        <p style="grid-column: span 12; color: var(--text-muted);">載入活動資料中...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 榮譽 -->
+  <section id="awards">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Awards</span>
+        <h2 class="section-title">獲獎榮譽</h2>
+      </div>
+
+      <div class="award-sub-block">
+        <h3 class="award-sub-title"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> 獎項</h3>
+        <ul class="award-list">
+          <li class="award-item">
+            <div class="award-content">
+              <div class="award-top">
+                <span class="award-year">115 年度</span>
+                <span class="award-badge">特別獎</span>
+                <span class="award-title">115年度實務專題暨創新創業競賽</span>
+              </div>
+              <p class="award-detail"><strong>領域：</strong>數位科技與人文創新</p>
+              <p class="award-detail"><strong>作品名稱：</strong>靜聽藥語節制用AI——社區藥局跨域整合助聽器服務之創新模式結合護理長照、地方經濟與永續發展</p>
+            </div>
+          </li>
+
+          <li class="award-item">
+            <div class="award-content">
+              <div class="award-top">
+                <span class="award-year">全國競賽</span>
+                <span class="award-badge">全國特優</span>
+                <span class="award-title">全國高級中等學校小論文寫作比賽</span>
+              </div>
+              <p class="award-detail"><strong>作品：</strong>高中學生對新冠肺炎突破性感染的認知與探討－莊云行</p>
+              <img src="assets/競賽1.jpg" alt="全國高級中等學校小論文寫作比賽獲獎證明" class="award-photo" onerror="this.style.display='none';" />
+            </div>
+          </li>
+
+          <li class="award-item">
+            <div class="award-content">
+              <div class="award-top">
+                <span class="award-year">全國競賽</span>
+                <span class="award-badge">全國特優</span>
+                <span class="award-title">全國高級中等學校閱讀心得寫作比賽</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="award-item">
+            <div class="award-content">
+              <div class="award-top">
+                <span class="award-year">教育部競賽</span>
+                <span class="award-badge">全國高中職組第一名</span>
+                <span class="award-title">教育部校園實施動物保護教育活動：「用寵愛記錄生命篇章」校園動物故事競賽</span>
+              </div>
+              <img src="assets/競賽2.jpg" alt="教育部校園動物故事競賽第一名獲獎證明" class="award-photo" onerror="this.style.display='none';" />
+            </div>
+          </li>
+
+          <li class="award-item">
+            <div class="award-content">
+              <div class="award-top">
+                <span class="award-year">2015 / 2016 / 2018</span>
+                <span class="award-badge">特優獲獎</span>
+                <span class="award-title">《國語日報》「我是剪報高手」參賽與特優獲獎作品彙整</span>
+              </div>
+              <p class="award-detail" style="margin-top: 4px;">
+                <a href="https://share.google/nCnbsCYx7zaHwpJzL" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  我是剪報高手十周年報導 ↗
+                </a>
+              </p>
+              <img src="assets/剪報高手.jpg" alt="《國語日報》我是剪報高手參賽與特優獲獎作品彙整簡報" class="award-photo" onerror="this.style.display='none';" />
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="award-sub-block">
+        <h3 class="award-sub-title"><svg class="lucide" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 合作紀錄</h3>
+        <ul class="award-list">
+          <li class="award-item">
+            <div class="award-content">
+              <div class="award-top">
+                <span class="award-year">115 學年</span>
+                <span class="award-badge">籃球亞軍</span>
+                <span class="award-title">大仁科技大學「115學年“仁”者風範運動風氣提升計畫一系列活動II-班際球類競賽」</span>
+              </div>
+              <p class="award-detail"><strong>競賽項目：</strong>班際籃球賽亞軍</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <p class="award-privacy-note">
+        為保障團隊成員個資，正式獎狀影本不直接公開；若您為評審、學校單位或合作廠商需查驗，請透過【聯絡表單】註明「索取獲獎證明」，我們將於 24 小時內提供浮水印核驗版。
+      </p>
+    </div>
+  </section>
+
+  <!-- 聯絡 -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Contact</span>
+        <h2 class="section-title">聯絡方式</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card is-featured">
+          <div>
+            <div class="contact-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <div class="contact-label">專案與合作諮詢</div>
+            <div class="contact-value">線上填寫需求表單</div>
+            <p class="contact-desc">簡述您的目標與期望時程，我們會誠實評估團隊能否做好，並於 1–2 個工作天內回覆您。</p>
+          </div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdaau-kkzvh5MTMRxlrd01HRqwuFoUoJOqEPdz6kNXDAfcnpw/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            填寫表單 ↗
+          </a>
+        </div>
+
+        <div class="contact-card is-featured">
+          <div>
+            <div class="contact-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg></div>
+            <div class="contact-label">健身諮詢</div>
+            <div class="contact-value">體態調整與運動表現評估</div>
+            <p class="contact-desc">提供目前狀況與目標，協助規劃安全、可追蹤進步的訓練方向，並於 1–2 個工作天內回覆您。</p>
+          </div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSd3vxE8TIZ_pdagvDwpLh4L0L1x1wT0a0hIZdaOMau2U8hh5A/viewform?usp=sharing&ouid=116890475969416604977" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            填寫健身表單 ↗
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="contact-icon"><svg class="lucide" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+            <div class="contact-label">電子信箱</div>
+            <a href="mailto:yunxingzhuang@gmail.com" class="contact-value">yunxingzhuang@gmail.com</a>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="copy-email-btn">複製信箱</button>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="contact-icon"><svg class="lucide" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div class="contact-label">即時通訊</div>
+            <div class="contact-value">請優先使用上方表單</div>
+            <p class="contact-desc">填表後我們將依需求提供公務聯繫管道。</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="contact-icon"><svg class="lucide" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></div>
+            <div class="contact-label">Instagram</div>
+            <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="contact-value">@hi.charleeees</a>
+          </div>
+          <a href="https://www.instagram.com/hi.charleeees" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">前往 IG ↗</a>
+        </div>
+      </div>
+
+      <p class="contact-privacy-note">
+        我們重視您的隱私，您填寫的資訊僅用於本次專案或訓練評估與聯繫，絕不對外轉售或濫用。
+      </p>
+
+      <article class="bento-card contact-closing">
+        <div class="story-text">
+          <p>
+            對於個體工作室，這是最壞的時代，在有了 AI 之後，似乎大部分的任務都能生成與模仿；然而，這也是最好的時代，站在巨人的肩膀上，使我們能有效率地打造更高水準的成果，更精確地替委託人實踐理想。
+          </p>
+          <p>
+            我們以「建圍」為名，建立一個以需求為核心、以專業為基礎的工作室。「建」是建立、建構與創新；「圍」是圍繞需求、凝聚跨領域團隊的力量。建有所本，圍有所需，期待有機會替您服務。
+          </p>
+          <p style="text-align: right; font-weight: 700; font-size: 1rem; color: var(--text-primary); margin-top: 18px; margin-bottom: 0;">
+            應手建圍工作室 創辦人 莊云行
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 資源 -->
+  <section id="resources" style="border-bottom: none;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Resources</span>
+        <h2 class="section-title">資源</h2>
+      </div>
+
+      <div class="resource-branch" id="resource-links">
+        <div class="branch-header">
+          <h3 class="branch-title"><svg class="lucide" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> 連結</h3>
+        </div>
+
+        <ul class="resource-list">
+          <li class="resource-item">
+            <a href="https://www.fda.gov.tw/" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="resource-name">衛生福利部食品藥物管理署</span>
+                <span class="resource-desc">藥品許可證、用藥安全與法規查詢資料庫</span>
+              </div>
+              <span class="resource-arrow">↗</span>
+            </a>
+          </li>
+
+          <li class="resource-item">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="resource-name">PubMed 實證醫學文獻庫</span>
+                <span class="resource-desc">生醫、藥理與運動科學同儕審查文獻檢索</span>
+              </div>
+              <span class="resource-arrow">↗</span>
+            </a>
+          </li>
+
+          <li class="resource-item">
+            <a href="https://regular-yun.github.io/ai-ysjw-office/newshow.html" target="_blank" rel="noopener noreferrer">
+              <div>
+                <span class="resource-name">應手建圍工作室登錄系統</span>
+                <span class="resource-desc">AI 應手建圍辦公室線上系統入口</span>
+              </div>
+              <span class="resource-arrow">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="resource-branch" id="resource-blog">
+        <div class="branch-header">
+          <h3 class="branch-title"><svg class="lucide" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> 專欄</h3>
+        </div>
+
+        <div class="blog-switcher" role="tablist" aria-label="專欄文章列表">
+          <button type="button" class="btn btn-outline btn-sm blog-tab-btn is-active" onclick="switchBlogPost('post-xiaobu', this)">
+            1. 〈再見小布〉校園動物故事全國第一名
+          </button>
+          <button type="button" class="btn btn-outline btn-sm blog-tab-btn" onclick="switchBlogPost('post-covid', this)">
+            2. 全國小論文特優：新冠肺炎突破性感染探討
+          </button>
+          <button type="button" class="btn btn-outline btn-sm blog-tab-btn" onclick="switchBlogPost('post-fivepeople', this)">
+            3. 全國閱讀心得特優：《在天堂遇見的五個人》
+          </button>
+        </div>
+
+        <article class="blog-standalone-article is-active" id="post-xiaobu">
+          <div class="blog-meta">
+            <span class="blog-category">生命教育 × 校園故事</span>
+            <span>110 學年度</span>
+          </div>
+          <h4 class="blog-title">【獲獎作品】〈再見小布〉——教育部「用寵愛記錄生命篇章」校園動物故事競賽全國第一名</h4>
+          <p class="blog-excerpt">記錄與國立鳳山高級中學校狗「小布」相伴、照顧到告別的生命歷程，獲國教署校園動物故事競賽高中職組第一名。</p>
+          <div class="blog-article-body">
+            <a href="https://drive.google.com/file/d/1I4LLkaZkgmp7H0tJ0ngfCw25Me3HDIkA/view" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              開啟完整作品與獎狀 (PDF) ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="blog-standalone-article" id="post-covid">
+          <div class="blog-meta">
+            <span class="blog-category">生醫公衛 × 專題研究</span>
+            <span>110 學年度</span>
+          </div>
+          <h4 class="blog-title">【全國小論文特優】高中學生對新冠肺炎突破性感染的認知之探討</h4>
+          <p class="blog-excerpt">全國高級中等學校小論文寫作比賽（1110315 梯次）二年級特優作品，透過問卷實證分析高中生對疫苗突破性感染的認知程度與衛教資訊來源。</p>
+          <div class="blog-article-body">
+            <a href="https://drive.google.com/file/d/1itkdQQZbpwnmKY0BLT3i6hxbNForhV2e/view" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              開啟完整小論文與獎狀 (PDF) ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="blog-standalone-article" id="post-fivepeople">
+          <div class="blog-meta">
+            <span class="blog-category">閱讀心得 × 生命省思</span>
+            <span>110 學年度</span>
+          </div>
+          <h4 class="blog-title">【全國閱讀心得特優】《在天堂遇見的五個人》觀後感</h4>
+          <p class="blog-excerpt">全國高級中等學校閱讀心得寫作比賽（1101010 梯次）二年級特優作品，從「傳承、犧牲、寬恕、愛與歸屬」五個人生課題探討生命連結與存在的價值。</p>
+          <div class="blog-article-body">
+            <a href="https://drive.google.com/file/d/17qlfBJD1IthTtaoyFMmbO5rTYYYaHY21/view" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              開啟完整閱讀心得與獎狀 (PDF) ↗
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="resource-branch" id="resource-sponsors">
+        <div class="branch-header">
+          <h3 class="branch-title"><svg class="lucide" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> 理念支持與品牌合作</h3>
+        </div>
+
+        <div class="sponsor-box">
+          <span class="sponsor-badge">夥伴招募中 · Coming Soon</span>
+          <h4 class="sponsor-title">敬請期待，也歡迎理念支持青年跨領域工作室</h4>
+          <p class="sponsor-desc">
+            我們是一群結合醫藥健康、教育與數位科技的青年跨領域團隊。若您認同我們的理念，歡迎品牌合作洽談或小額支持，陪伴我們持續產出優質內容與社會實踐專案。
+          </p>
+          <a href="#contact" class="btn btn-primary btn-sm">洽談合作 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="current-year"></span> 應手建圍工作室 · 跨領域整合服務</p>
+    </div>
+  </footer>
+
+  <script>
+    function switchBlogPost(postId, btnEl) {
+      const container = document.getElementById("resource-blog");
+      if (!container) return;
+
+      container.querySelectorAll(".blog-standalone-article").forEach(function (article) {
+        article.classList.toggle("is-active", article.id === postId);
+      });
+
+      container.querySelectorAll(".blog-tab-btn").forEach(function (btn) {
+        btn.classList.toggle("is-active", btn === btnEl);
+      });
+    }
+
+    (function () {
+      // 1. 深色／淺色主題切換與記憶
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeIcon = document.getElementById("theme-icon");
+      const themeText = document.getElementById("theme-text");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (theme === "dark") {
+          themeIcon.textContent = "☀️";
+          themeText.textContent = "淺色";
+        } else {
+          themeIcon.textContent = "🌙";
+          themeText.textContent = "深色";
+        }
+      }
+
+      const savedTheme = localStorage.getItem("studio-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        applyTheme(savedTheme);
+      }
+
+      themeToggle.addEventListener("click", function () {
+        const current = root.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        applyTheme(next);
+        localStorage.setItem("studio-theme", next);
+      });
+
+      // 2. 手機版漢堡選單與子分支開合
+      const menuToggle = document.getElementById("menu-toggle");
+      const navLinks = document.getElementById("nav-links");
+
+      function closeAllMobileMenus() {
+        navLinks.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        document.querySelectorAll(".nav-dropdown.is-open").forEach(function (dd) {
+          dd.classList.remove("is-open");
+        });
+      }
+
+      menuToggle.addEventListener("click", function () {
+        const isOpen = navLinks.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        if (!isOpen) closeAllMobileMenus();
+      });
+
+      document.querySelectorAll(".nav-dropdown > a").forEach(function (trigger) {
+        trigger.addEventListener("click", function (e) {
+          if (window.innerWidth <= 768) {
+            e.preventDefault();
+            const parent = trigger.parentElement;
+            const willOpen = !parent.classList.contains("is-open");
+            document.querySelectorAll(".nav-dropdown.is-open").forEach(function (other) {
+              if (other !== parent) other.classList.remove("is-open");
+            });
+            parent.classList.toggle("is-open", willOpen);
+          }
+        });
+      });
+
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        if (link.parentElement.classList.contains("nav-dropdown")) return;
+        link.addEventListener("click", function () {
+          closeAllMobileMenus();
+        });
+      });
+
+      // 3. 專案卡片展開與收起
+      document.querySelectorAll(".project-header").forEach(function (header) {
+        header.addEventListener("click", function () {
+          const card = header.closest(".project-card");
+          const hint = header.querySelector(".project-hint");
+          const isOpen = card.classList.toggle("is-open");
+          header.setAttribute("aria-expanded", String(isOpen));
+          if (hint) {
+            hint.textContent = isOpen ? "點擊收起內容" : "點擊展開詳情";
+          }
+        });
+      });
+
+      // 4. 一鍵複製信箱
+      const copyBtn = document.getElementById("copy-email-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          navigator.clipboard.writeText("yunxingzhuang@gmail.com").then(function () {
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = "已複製 ✓";
+            setTimeout(function () {
+              copyBtn.textContent = originalText;
+            }, 1800);
+          });
+        });
+      }
+
+      // 5. 自動更新頁尾年份
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+
+      // 6. 首頁照片輪播與圓點指示
+      const show = document.querySelector(".hero-showcase");
+      if (show) {
+        const slides = Array.from(show.querySelectorAll(".hero-showcase-slide"));
+        const prevBtn = document.getElementById("hero-prev");
+        const nextBtn = document.getElementById("hero-next");
+        let currentIndex = 0;
+        let autoTimer;
+
+        const dots = document.createElement("div");
+        dots.className = "hero-dots";
+        const dotEls = slides.map(function (_, idx) {
+          const dot = document.createElement("span");
+          dot.setAttribute("aria-label", "切換到第 " + (idx + 1) + " 張照片");
+          dot.addEventListener("click", function () {
+            goToSlide(idx);
+          });
+          dots.appendChild(dot);
+          return dot;
+        });
+        show.appendChild(dots);
+
+        function updateSlides() {
+          slides.forEach(function (slide, idx) {
+            slide.classList.toggle("is-active", idx === currentIndex);
+          });
+          dotEls.forEach(function (dot, idx) {
+            dot.classList.toggle("is-active", idx === currentIndex);
+          });
+        }
+
+        function resetAutoPlay() {
+          clearInterval(autoTimer);
+          autoTimer = setInterval(function () {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateSlides();
+          }, 8000);
+        }
+
+        function goToSlide(index) {
+          currentIndex = (index + slides.length) % slides.length;
+          updateSlides();
+          resetAutoPlay();
+        }
+
+        if (prevBtn) prevBtn.addEventListener("click", function () { goToSlide(currentIndex - 1); });
+        if (nextBtn) nextBtn.addEventListener("click", function () { goToSlide(currentIndex + 1); });
+
+        updateSlides();
+        resetAutoPlay();
+      }
+
+      document.querySelectorAll("img").forEach(function (img) {
+        if (!img.closest(".hero-showcase")) img.setAttribute("loading", "lazy");
+      });
+
+      // 7. 捲動淡入動畫
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const targets = document.querySelectorAll(
+          ".bento-card, .member-card, .partner-card, .project-card, .portal-card, .award-item, .contact-card, .resource-item, .sponsor-box"
+        );
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.classList.add("is-visible");
+            io.unobserve(el);
+            setTimeout(function () {
+              el.classList.remove("reveal", "is-visible");
+            }, 650);
+          });
+        }, { threshold: 0.1 });
+
+        targets.forEach(function (el) {
+          el.classList.add("reveal");
+          io.observe(el);
+        });
+      }
+
+      // 8. 自動從 Google 試算表 API 載入活動紀錄
+      const ACTIVITY_API_URL = "https://script.google.com/macros/s/AKfycbyPi3c30xYxaT93pFP_2SBjmWG5OXZ5Ah86Vn5i6Z9Ss2X2WKusVEmrtAbvtvF1IjCxPg/exec";
+      const activityListEl = document.getElementById("activity-list");
+
+      function toDriveImageUrl(url) {
+        if (!url) return "";
+        const match = String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/) || String(url).match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (match && match[1]) {
+          return "https://drive.google.com/thumbnail?id=" + match[1] + "&sz=w1000";
+        }
+        return String(url).trim();
+      }
+
+      if (activityListEl && ACTIVITY_API_URL) {
+        fetch(ACTIVITY_API_URL)
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP 錯誤碼：" + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            const events = Array.isArray(data)
+              ? data
+              : (data.events || data.data || data.items || data.records || []);
+
+            const visibleEvents = events.filter(function (item) {
+              const status = String(item["公開狀態"] || "").trim();
+              return status === "" || status === "公開上官網";
+            });
+
+            if (visibleEvents.length === 0) {
+              activityListEl.innerHTML =
+                '<p style="grid-column: span 12; color: var(--text-muted);">目前尚無已發布的活動紀錄。</p>';
+              return;
+            }
+
+            activityListEl.innerHTML = visibleEvents.map(function (item) {
+              const title = item["活動／紀錄標題"] || item.title || "未命名活動";
+              const category = item["活動分類"] || "";
+              const rawDate = item["活動日期（開始日期）"] || item.date || "";
+              const dateText = rawDate ? String(rawDate).slice(0, 10) : "";
+              const location = item["活動地點／形式"] || "";
+              const award = item["名次／獎項"] || "";
+              const desc = item["詳細活動敘述"] || item.description || "";
+              const tagsRaw = item["標籤（tags）"] || item["標籤（Tags）"] || "";
+              const tags = tagsRaw
+                ? String(tagsRaw).split(",").map(function (t) { return t.trim(); }).filter(Boolean)
+                : [];
+
+              const allPhotosRaw = [item["照片"], item["照片連結（可貼多張）"]].filter(Boolean).join(",");
+              const photoUrls = allPhotosRaw
+                ? allPhotosRaw.split(",").map(function (u) { return toDriveImageUrl(u.trim()); }).filter(Boolean)
+                : [];
+
+              const photosHtml = photoUrls.length > 0
+                ? '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 14px;">' +
+                    photoUrls.map(function (src) {
+                      return '<img src="' + src + '" alt="' + title + ' 活動照片" style="width: 100%; height: 180px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border);" loading="lazy" onerror="this.style.display=\'none\';" />';
+                    }).join("") +
+                  '</div>'
+                : "";
+
+              const tagsHtml = tags.length > 0
+                ? '<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;">' +
+                    tags.map(function (tag) {
+                      return '<span style="font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-soft-text); font-weight: 600;">#' + tag + '</span>';
+                    }).join("") +
+                  '</div>'
+                : "";
+
+              const metaParts = [category, dateText, location, award].filter(Boolean);
+
+              return (
+                '<article class="bento-card col-6">' +
+                  '<div class="bento-header" style="margin-bottom: 8px;">' +
+                    '<h3 class="bento-title">' + title + '</h3>' +
+                  '</div>' +
+                  (metaParts.length > 0
+                    ? '<p style="font-size: 0.84rem; color: var(--accent); font-weight: 600; margin-bottom: 10px;">' + metaParts.join("｜") + '</p>'
+                    : "") +
+                  '<div class="story-text"><p>' + desc + '</p></div>' +
+                  tagsHtml +
+                  photosHtml +
+                '</article>'
+              );
+            }).join("");
+          })
+          .catch(function (err) {
+            console.error("載入活動失敗：", err);
+            activityListEl.innerHTML =
+              '<p style="grid-column: span 12; color: var(--danger);">載入失敗：' + err.message + '</p>';
+          });
+      }
+    })();
+  </script>
+</body>
+</html>
